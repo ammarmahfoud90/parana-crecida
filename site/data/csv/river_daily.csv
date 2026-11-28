@@ -7007,7 +7007,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-11-24,26294,San Fernando,estuary,,1.17,m,54.1,tide_affected unrouted
 2026-11-25,26294,San Fernando,estuary,,1.66,m,84.0,tide_affected unrouted
 2026-11-26,26294,San Fernando,estuary,,1.86,m,91.5,tide_affected unrouted
-2026-11-27,26294,San Fernando,estuary,,0.93,m,30.4,tide_affected unrouted
+2026-11-27,26294,San Fernando,estuary,,0.98,m,35.9,tide_affected unrouted
 2026-06-01,26296,Olivos,estuary,,0.9,m,58.3,tide_affected unrouted
 2026-06-02,26296,Olivos,estuary,,1.1,m,75.0,tide_affected unrouted
 2026-06-03,26296,Olivos,estuary,,0.8,m,43.8,tide_affected unrouted
