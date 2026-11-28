@@ -1977,7 +1977,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-11-24,26684,Yacyreta afluente,main,,24500.0,m3/s,100.0,flow regulated
 2026-11-25,26684,Yacyreta afluente,main,,25700.0,m3/s,100.0,flow regulated
 2026-11-26,26684,Yacyreta afluente,main,,25700.0,m3/s,99.9,flow regulated
-2026-11-27,26684,Yacyreta afluente,main,,26500.0,m3/s,97.5,flow regulated
+2026-11-27,26684,Yacyreta afluente,main,,26700.0,m3/s,97.7,flow regulated
 2026-06-01,26685,Yacyreta efluente,main,,8900.0,m3/s,13.5,flow regulated
 2026-06-02,26685,Yacyreta efluente,main,,9700.0,m3/s,18.9,flow regulated
 2026-06-03,26685,Yacyreta efluente,main,,9600.0,m3/s,17.9,flow regulated
@@ -2157,7 +2157,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-11-24,26685,Yacyreta efluente,main,,22100.0,m3/s,94.6,flow regulated
 2026-11-25,26685,Yacyreta efluente,main,,24200.0,m3/s,99.1,flow regulated
 2026-11-26,26685,Yacyreta efluente,main,,27500.0,m3/s,100.0,flow regulated
-2026-11-27,26685,Yacyreta efluente,main,,27500.0,m3/s,100.0,flow regulated
+2026-11-27,26685,Yacyreta efluente,main,,27800.0,m3/s,100.0,flow regulated
 2026-06-01,26690,Confluencia,main,,8640.87,m3/s,23.6,bad_snap flow
 2026-06-02,26690,Confluencia,main,,8847.76,m3/s,26.0,bad_snap flow
 2026-06-03,26690,Confluencia,main,,8470.5,m3/s,21.8,bad_snap flow
@@ -2337,7 +2337,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-11-24,26690,Confluencia,main,,19060.5,m3/s,95.1,bad_snap flow
 2026-11-25,26690,Confluencia,main,,16954.3,m3/s,89.7,bad_snap flow
 2026-11-26,26690,Confluencia,main,,22532.5,m3/s,99.6,bad_snap flow
-2026-11-27,26690,Confluencia,main,,18383.1,m3/s,92.2,bad_snap flow
+2026-11-27,26690,Confluencia,main,,24387.1,m3/s,100.0,bad_snap flow
 2026-06-01,26261,Corrientes,main,659.8,2.55,m,25.6,
 2026-06-02,26261,Corrientes,main,659.8,2.38,m,21.4,
 2026-06-03,26261,Corrientes,main,659.8,2.22,m,17.6,
