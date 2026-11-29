@@ -7007,7 +7007,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-11-25,26294,San Fernando,estuary,,1.66,m,84.0,tide_affected unrouted
 2026-11-26,26294,San Fernando,estuary,,1.86,m,91.5,tide_affected unrouted
 2026-11-27,26294,San Fernando,estuary,,0.98,m,35.9,tide_affected unrouted
-2026-11-28,26294,San Fernando,estuary,,1.06,m,44.3,tide_affected unrouted
+2026-11-28,26294,San Fernando,estuary,,1.13,m,51.3,tide_affected unrouted
 2026-06-02,26296,Olivos,estuary,,1.1,m,75.0,tide_affected unrouted
 2026-06-03,26296,Olivos,estuary,,0.8,m,43.8,tide_affected unrouted
 2026-06-04,26296,Olivos,estuary,,0.6,m,33.3,tide_affected unrouted
@@ -8084,6 +8084,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-11-25,26442,Puerto Formosa,tributary,,4.62,m,71.9,bad_snap
 2026-11-26,26442,Puerto Formosa,tributary,,4.68,m,74.8,bad_snap
 2026-11-27,26442,Puerto Formosa,tributary,,4.8,m,76.0,bad_snap
+2026-11-28,26442,Puerto Formosa,tributary,,4.96,m,77.2,bad_snap
 2026-06-02,26300,Bermejo,tributary,,3.4,m,24.3,
 2026-06-03,26300,Bermejo,tributary,,3.25,m,22.1,
 2026-06-04,26300,Bermejo,tributary,,3.35,m,23.5,
