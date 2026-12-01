@@ -1,9 +1,7 @@
-ina thresholds - 2026-11-30T00:26:00-03:00
+ina thresholds - 2026-11-30T23:43:16-03:00
 
-  2026-11-30: HTTP 404, 195 bytes
-  2026-11-29: HTTP 404, 195 bytes
-  2026-11-28: HTTP 404, 195 bytes
-  2026-11-27: 2703 KB -> reporte_diario_2026-11-27.pdf
+  2026-12-01: HTTP 404, 195 bytes
+  2026-11-30: 2754 KB -> reporte_diario_2026-11-30.pdf
 parsed 25 rows from the report's threshold tables
 
 15 gauges in scope have official levels:
@@ -39,4 +37,4 @@ parsed 25 rows from the report's threshold tables
   Concepción del Uruguay, Boca Gualeguaychú, Guaíra Porto
   Represa Itaipú
 
-thresholds -> data/ina_thresholds.csv  (check it against reporte_diario_2026-11-27.pdf)
+thresholds -> data/ina_thresholds.csv  (check it against reporte_diario_2026-11-30.pdf)
