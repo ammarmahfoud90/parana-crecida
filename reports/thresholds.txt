@@ -1,4 +1,4 @@
-ina thresholds - 2026-12-02T08:00:34-03:00
+ina thresholds - 2026-12-02T12:11:29-03:00
 
   2026-12-02: HTTP 404, 195 bytes
   2026-12-01: 2774 KB -> reporte_diario_2026-12-01.pdf
