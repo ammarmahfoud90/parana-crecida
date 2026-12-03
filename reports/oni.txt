@@ -1,10 +1,9 @@
-oni - 2026-12-03T16:41:39-03:00
+oni - 2026-12-03T18:33:13-03:00
 
-921 seasons, 1950 to 2026
-latest: ASO 2026  ONI +2.51  (el_nino_very_strong)
+922 seasons, 1950 to 2026
+latest: SON 2026  ONI +2.73  (el_nino_very_strong)
 
 last 8 seasons:
-  JFM 2026  -0.21
   FMA 2026  +0.11
   MAM 2026  +0.46
   AMJ 2026  +0.95
@@ -12,5 +11,6 @@ last 8 seasons:
   JJA 2026  +1.80
   JAS 2026  +2.16
   ASO 2026  +2.51
+  SON 2026  +2.73
 
 oni -> data/oni.json
