@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-03T12:10:51-03:00",
+ "generated_at": "2026-12-03T16:42:32-03:00",
  "window": {
   "start": "2025-12-03",
   "end": "2026-12-03"
@@ -5241,8 +5241,8 @@
    "station": "Guaíra Porto",
    "river": "Paraná",
    "unit": "m3/s",
-   "value": 13700.0,
-   "trend": "rising",
+   "value": 13600.0,
+   "trend": "falling",
    "alert": 20000.0,
    "evacuation": 25000.0
   },
@@ -5250,13 +5250,13 @@
    "station": "Represa Itaipú",
    "river": "Paraná",
    "unit": "m3/s",
-   "value": 17700.0,
-   "trend": "rising",
+   "value": 15900.0,
+   "trend": "falling",
    "alert": 20000.0,
    "evacuation": 25000.0
   }
  ],
- "report_date": "2026-12-02",
+ "report_date": "2026-12-03",
  "rainfall": {
   "source": "NASA/GPM_L3/IMERG_V07",
   "fetched_on": "2026-12-03",
