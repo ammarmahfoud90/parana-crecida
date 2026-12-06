@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-06T00:14:59-03:00",
+ "generated_at": "2026-12-06T17:45:46-03:00",
  "last_data_day": "2026-12-05",
  "data_age_days": 1,
  "freshness": "1 day behind",
@@ -704,8 +704,8 @@
    ],
    "unit": "m",
    "day": "2026-12-05",
-   "value": 1.11,
-   "change": 0.19,
+   "value": 1.09,
+   "change": 0.17,
    "change_days": 1,
    "alert": null,
    "evacuation": null,
@@ -753,12 +753,7 @@
    "from": "Hernandarias",
    "to": "Diamante"
   },
-  "front": {
-   "gauge": "Rosario",
-   "day": "2026-11-24",
-   "confirmed": false,
-   "river_km": 1390.5
-  },
+  "front": null,
   "water": {
    "km2": 10461.5,
    "day": "2026-12-04",
