@@ -1,3 +1,5 @@
-river film - 2026-12-05T17:44:18-03:00
+river film - 2026-12-05T21:22:59-03:00
 
-newest cycle 2026-11-22 is already drawn; nothing to render
+31 frames over 1,477 km
+last frame 2026-12-04, 10,462 km2
+film -> media/river.gif
