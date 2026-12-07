@@ -1,11 +1,11 @@
-rainfall - 2026-12-06T17:45:15-03:00
+rainfall - 2026-12-06T21:24:46-03:00
 
 source NASA/GPM_L3/IMERG_V07
-window 2026-06-07 to 2026-12-04
+window 2026-06-08 to 2026-12-05
 
   alto_parana     115 sub-basins    834,192 km2 (published 834,184)
-       181 days, max 23.5 mm/day, last 7 days 53.8 mm
+       181 days, max 23.5 mm/day, last 7 days 59.2 mm
   iguazu            9 sub-basins     67,536 km2 (published 67,537)
-       181 days, max 88.6 mm/day, last 7 days 41.5 mm
+       181 days, max 88.6 mm/day, last 7 days 36.8 mm
 
 rainfall -> data/rainfall.json
