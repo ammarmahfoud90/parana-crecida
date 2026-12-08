@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-08T04:41:22-03:00",
+ "generated_at": "2026-12-08T20:40:21-03:00",
  "last_data_day": "2026-12-07",
  "data_age_days": 1,
  "freshness": "1 day behind",
@@ -704,8 +704,8 @@
    ],
    "unit": "m",
    "day": "2026-12-07",
-   "value": 1.4,
-   "change": 0.4,
+   "value": 1.44,
+   "change": 0.44,
    "change_days": 1,
    "alert": null,
    "evacuation": null,
