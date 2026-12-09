@@ -1,4 +1,4 @@
-rainfall - 2026-12-09T00:50:04-03:00
+rainfall - 2026-12-09T03:44:18-03:00
 
 source NASA/GPM_L3/IMERG_V07
 window 2026-06-10 to 2026-12-07

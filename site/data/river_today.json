@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-09T00:50:43-03:00",
+ "generated_at": "2026-12-09T03:44:48-03:00",
  "last_data_day": "2026-12-08",
  "data_age_days": 1,
  "freshness": "1 day behind",
@@ -753,7 +753,12 @@
    "from": "Hernandarias",
    "to": "San Lorenzo"
   },
-  "front": null,
+  "front": {
+   "gauge": "Rosario",
+   "day": "2026-11-24",
+   "confirmed": false,
+   "river_km": 1390.5
+  },
   "water": {
    "km2": 10461.5,
    "day": "2026-12-04",
