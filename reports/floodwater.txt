@@ -1,7 +1,7 @@
-water surface - 2026-12-11T08:34:38-03:00
+water surface - 2026-12-12T02:59:36-03:00
 
 VH < -25.0 dB, HAND <= 10.0 m, 12-day composites
-newest usable pass: 2026-12-09
+newest usable pass: 2026-12-10
   Puerto Iguazú -> Libertador: 31 cycles, 2025-12-09 to 2026-12-04, latest 204 km2
   Libertador -> Posadas: 31 cycles, 2025-12-09 to 2026-12-04, latest 350 km2
   Posadas -> Itá Ibaté: 31 cycles, 2025-11-27 to 2026-12-04, latest 1,873 km2
