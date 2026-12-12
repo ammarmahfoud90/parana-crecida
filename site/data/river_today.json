@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-12T02:59:46-03:00",
+ "generated_at": "2026-12-12T06:47:26-03:00",
  "last_data_day": "2026-12-11",
  "data_age_days": 1,
  "freshness": "1 day behind",
@@ -753,12 +753,7 @@
    "from": "Paraná",
    "to": "San Lorenzo"
   },
-  "front": {
-   "gauge": "Rosario",
-   "day": "2026-11-24",
-   "confirmed": false,
-   "river_km": 1390.5
-  },
+  "front": null,
   "water": {
    "km2": 10461.5,
    "day": "2026-12-04",
