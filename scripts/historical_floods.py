@@ -20,7 +20,7 @@ def choose(coverage):
     return max(coverage, key=lambda d: (coverage[d][0] >= MIN_CLEAR, coverage[d][1], -d))
 
 
-def compare(reach, start, end):
+def compare(reach, start, end, *, coverage_only=False):
     import ee
     from parana_crecida import floodwater as fw, flooded as fl
 
@@ -86,6 +86,8 @@ def compare(reach, start, end):
                   clear_fraction=clear, approx_area_km2=round(paired, 3))
     if not paired:
         return dict(result, status="no_overlap")
+    if coverage_only:
+        return dict(result, status="selected")
     ref = reference(day)
     lag = radar_day.subtract(day).abs()
     smooth = dual.mosaic().focal_median(fl.SPECKLE_RADIUS_M, "circle", "meters").clip(region)

@@ -29,7 +29,7 @@ def summarize(groups):
     return result
 
 
-def diagnose(row, reach, *, distribution=None):
+def diagnose(row, reach, *, distribution=None, model_data=None):
     import ee
     from parana_crecida import floodwater as fw, flooded as fl
 
@@ -72,10 +72,11 @@ def diagnose(row, reach, *, distribution=None):
             return None
         return scenes.map(tag).mosaic()
 
-    before, center, after = [mosaic(start + timedelta(days=d), end + timedelta(days=d))
-                             for d in (-OFFSET, 0, OFFSET)]
+    offsets = (-OFFSET, 0) if model_data is not None else (-OFFSET, 0, OFFSET)
+    images = [mosaic(start + timedelta(days=d), end + timedelta(days=d)) for d in offsets]
+    before, center = images[:2]
     meta = dict(key=row["key"], optical_day=str(target), end=str(end))
-    if any(x is None for x in (before, center, after)):
+    if any(x is None for x in images):
         return dict(meta, status="missing_window")
 
     def smooth(img):
@@ -95,16 +96,21 @@ def diagnose(row, reach, *, distribution=None):
     same = raw.map(dual_tag).mosaic().eq(fw._vh(region, start, end).map(native_tag).mosaic())
     lag = center.select("day").subtract((target - date(1970, 1, 1)).days).abs()
     valid = ref.mask().And(lag.lte(MAX_LAG)).And(same).And(fw.permanent_water().Not())
-    for other, shift in ((before, -OFFSET), (after, OFFSET)):
+    for other, shift in zip(images, offsets):
+        if shift == 0:
+            continue
         valid = (valid.And(other.select("orbit").eq(center.select("orbit")))
                  .And(other.select("day").subtract(center.select("day")).eq(shift)))
 
-    series = [smooth(img) for img in (before, center, after)]
+    series = [smooth(img) for img in images]
     for sm in series:
         valid = valid.And(sm.mask().reduce(ee.Reducer.min()))
-    a, b, c = [sm.select("VH") for sm in series]
+    b = series[1].select("VH")
     pred = fw.water_mask(region, start, end)
     valid = valid.And(pred.mask()).And(ee.Image(fw.HAND).select("hnd").mask())
+    if model_data is not None:
+        return model_data(region, valid, ref, pred, series[0], series[1])
+    a, c = series[0].select("VH"), series[2].select("VH")
     category = ref.multiply(2).add(pred).toInt()
     if distribution is not None:
         return distribution(region, valid, category, b, series[1].select("VV"))
