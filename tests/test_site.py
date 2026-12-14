@@ -571,6 +571,24 @@ def test_the_film_labels_each_window_with_the_published_figure():
         assert frame["water_km2"] == river.get(frame["end"]), frame["end"]
 
 
+def test_map_totals_match_published_union_including_gaps():
+    index, water = SITE / "data/map_frames.json", SITE / "data/floodwater.json"
+    if not index.exists() or not water.exists():
+        pytest.skip("nothing exported yet")
+    radar = json.loads(index.read_text(encoding="utf-8"))
+    published = json.loads(water.read_text(encoding="utf-8"))
+    keys = {s["key"] for s in radar["stretches"]}
+    totals = {
+        (r["window_start"], r["day"]): r["water_km2"]
+        for r in published.get("river") or []
+        if set(r["stretches"]) == keys
+    }
+    for frame in radar["frames"]:
+        window = frame["start"], frame["end"]
+        assert frame["total_overlaps"] is False, window
+        assert frame["total_km2"] == totals.get(window), window
+
+
 def test_the_chart_breaks_rather_than_drawing_across_a_gap():
     """A cycle nobody measured must not be rendered as a straight line."""
     text = (SITE / "index.html").read_text(encoding="utf-8")

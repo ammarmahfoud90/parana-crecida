@@ -201,6 +201,18 @@ def render(
         )
         log.info("rendered %s to %s (%d KB)", start, end, len(response.content) // 1024)
 
+    # The daily job renders before exporting the site. Apply the same
+    # publication checks to the fresh union measurements as the front page.
+    from .export import _river_series
+
+    totals = {}
+    if with_areas:
+        river, _, _ = _river_series(fw.load(), {s.key for s in stretches})
+        totals = {
+            (row.get("window_start"), row["day"]): row["water_km2"]
+            for row in river
+        }
+
     payload = {
         "schema": 1,
         "note": (
@@ -217,16 +229,9 @@ def render(
                 "end": f.end.isoformat(),
                 "image": f"media/map/{f.path.name}",
                 "km2": {k: round(v, 1) for k, v in f.km2.items()},
-                # The total covers the stretches drawn, and those are the
-                # stretches that were scored. Anything withheld is absent
-                # from the frame, so it cannot slip into the sum.
-                # Every stretch in f.km2 is one that cleared the skill
-                # floor, so there is nothing left to filter: the old
-                # `if k in calibrated` was a no-op named after a retired
-                # rule. The total is still a sum over overlapping
-                # corridors and is marked as such.
-                "total_km2": (round(sum(f.km2.values()), 1) if f.km2 else None),
-                "total_overlaps": True,
+                # Overlapping stretch areas cannot be added, even for gaps.
+                "total_km2": totals.get((f.start.isoformat(), f.end.isoformat())),
+                "total_overlaps": False,
             }
             for f in frames
         ],
