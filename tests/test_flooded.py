@@ -266,17 +266,9 @@ def test_the_threshold_still_reproduces_jrc_permanent_water():
 
 @pytest.mark.skipif(not COMMITTED, reason="no committed flooded area")
 def test_the_map_total_counts_only_what_the_map_draws():
-    """A stretch that claims no area is in no total either.
-
-    This used to name the three stretches it expected to be withheld - the
-    two gorge reaches and the Delta - which encoded a result rather than
-    the rule. When the mask was revalidated against optical water the gorge
-    turned out to score best on the river and started publishing, and a
-    test written that way has to be argued with rather than re-run.
-
-    The rule survives the change: whatever set of stretches the frame
-    draws, the total is the sum of exactly those and nothing else.
-    """
+    """Only a union measured across exactly the drawn reaches can label the map."""
+    water = json.loads(Path("site/data/floodwater.json").read_text(encoding="utf-8"))
+    measured = {row["day"]: set(row["stretches"]) for row in water.get("river") or []}
     frames = json.loads(
         Path("site/data/map_frames.json").read_text(encoding="utf-8")
     )
@@ -284,14 +276,10 @@ def test_the_map_total_counts_only_what_the_map_draws():
     assert drawn, "the map draws no stretch at all"
 
     for frame in frames["frames"]:
-        if frame["total_km2"] is None:
-            continue
         extra = set(frame["km2"]) - drawn
         assert not extra, f"{frame['end']}: areas for undrawn {sorted(extra)}"
-        counted = sum(v for k, v in frame["km2"].items() if k in drawn)
-        assert frame["total_km2"] == pytest.approx(counted, abs=0.5), (
-            f"{frame['end']}: the total does not match the stretches drawn"
-        )
+        if frame["total_km2"] is not None:
+            assert measured.get(frame["end"]) == drawn, frame["end"]
 
 
 @pytest.mark.skipif(not COMMITTED, reason="no committed flooded area")
