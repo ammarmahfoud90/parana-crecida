@@ -62,7 +62,7 @@ def compare(region, start, end, fw):
 
     def reduce(image, scale):
         return image.multiply(ee.Image.pixelArea()).reduceRegion(
-            reducer=ee.Reducer.sum(), geometry=region, crs="EPSG:6933",
+            reducer=ee.Reducer.sum(), geometry=region, crs="EPSG:4326",
             scale=scale, maxPixels=100_000_000, tileScale=4)
 
     def optical(image):

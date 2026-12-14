@@ -23,7 +23,7 @@ website or publication decisions. The GitHub pilot saves a run artifact.
   days of that optical day. The date describes the central pixel before
   spatial filtering. The matched subset may represent little of the reach.
   Read paired_km2 and outside_km2_evaluated alongside each score.
-- At 60 m on EPSG:6933, compute area-weighted confusion terms for all open
+- At 60 m on EPSG:4326, compute area-weighted confusion terms for all open
   water, then exclude the same permanent-water mask from **both** sensors.
   Bias is radar minus optical km² on the matched footprint. A null metric
   means undefined. No-data windows are retained with a status.
