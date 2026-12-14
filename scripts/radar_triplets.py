@@ -29,7 +29,7 @@ def summarize(groups):
     return result
 
 
-def diagnose(row, reach):
+def diagnose(row, reach, *, distribution=None):
     import ee
     from parana_crecida import floodwater as fw, flooded as fl
 
@@ -106,6 +106,8 @@ def diagnose(row, reach):
     pred = fw.water_mask(region, start, end)
     valid = valid.And(pred.mask()).And(ee.Image(fw.HAND).select("hnd").mask())
     category = ref.multiply(2).add(pred).toInt()
+    if distribution is not None:
+        return distribution(region, valid, category, b, series[1].select("VV"))
     pre, now, post = a.lt(-25), b.lt(-25), c.lt(-25)
     drop = a.subtract(b).gte(3)
     images = [ee.Image.constant(1), a, b, c, *(sm.select("VV") for sm in series),
