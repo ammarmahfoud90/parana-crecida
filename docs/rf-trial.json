@@ -1,0 +1,926 @@
+{
+  "commit": "98c0d8c9271642321ce2f8b098f1149d428259e8",
+  "source_run": 49378976029,
+  "training": [
+    [
+      "posadas_ita_ibate",
+      "2017-06-30",
+      1200,
+      16
+    ],
+    [
+      "ita_ibate_corrientes",
+      "2017-06-30",
+      1200,
+      41
+    ],
+    [
+      "la_paz_parana",
+      "2018-02-01",
+      1200,
+      168
+    ],
+    [
+      "parana_villa_constitucion",
+      "2018-02-01",
+      1200,
+      135
+    ],
+    [
+      "posadas_ita_ibate",
+      "2018-02-13",
+      749,
+      4
+    ],
+    [
+      "posadas_ita_ibate",
+      "2023-03-19",
+      1200,
+      13
+    ],
+    [
+      "corrientes_goya",
+      "2023-03-19",
+      1117,
+      10
+    ],
+    [
+      "posadas_ita_ibate",
+      "2023-03-31",
+      1200,
+      8
+    ],
+    [
+      "posadas_ita_ibate",
+      "2023-11-26",
+      1200,
+      84
+    ],
+    [
+      "posadas_ita_ibate",
+      "2024-04-30",
+      1200,
+      38
+    ],
+    [
+      "ita_ibate_corrientes",
+      "2023-11-26",
+      1200,
+      117
+    ],
+    [
+      "corrientes_goya",
+      "2024-04-30",
+      1200,
+      9
+    ],
+    [
+      "goya_la_paz",
+      "2024-04-30",
+      1200,
+      23
+    ],
+    [
+      "la_paz_parana",
+      "2024-04-30",
+      1200,
+      18
+    ],
+    [
+      "parana_villa_constitucion",
+      "2024-04-30",
+      518,
+      26
+    ]
+  ],
+  "tests": [
+    {
+      "key": "posadas_ita_ibate",
+      "start": "2025-09-17",
+      "end": "2025-09-28",
+      "optical_day": "2025-09-24",
+      "clear_fraction": 0.986652573303151,
+      "approx_area_km2": 3779.704,
+      "status": "limited",
+      "area_km2": 208.765,
+      "current": {
+        "tp_km2": 0.7767,
+        "fp_km2": 0.0382,
+        "fn_km2": 0.3184,
+        "optical_km2": 1.0951,
+        "radar_km2": 0.8149,
+        "bias_km2": -0.2802,
+        "iou": 0.68535,
+        "precision": 0.95311,
+        "recall": 0.70927
+      },
+      "blend": {
+        "tp_km2": 0.8308,
+        "fp_km2": 0.0478,
+        "fn_km2": 0.2643,
+        "optical_km2": 1.0951,
+        "radar_km2": 0.8786,
+        "bias_km2": -0.2165,
+        "iou": 0.72697,
+        "precision": 0.94564,
+        "recall": 0.75868
+      },
+      "forest": {
+        "tp_km2": 0.8213,
+        "fp_km2": 0.0701,
+        "fn_km2": 0.2738,
+        "optical_km2": 1.0951,
+        "radar_km2": 0.8914,
+        "bias_km2": -0.2037,
+        "iou": 0.70485,
+        "precision": 0.92137,
+        "recall": 0.74996
+      }
+    },
+    {
+      "key": "ita_ibate_corrientes",
+      "start": "2025-09-17",
+      "end": "2025-09-28",
+      "optical_day": "2025-09-24",
+      "clear_fraction": 0.6806594229323858,
+      "approx_area_km2": 3677.23,
+      "status": "no_matches"
+    },
+    {
+      "key": "corrientes_goya",
+      "start": "2025-09-17",
+      "end": "2025-09-28",
+      "optical_day": "2025-09-22",
+      "clear_fraction": 0.9876154842863042,
+      "approx_area_km2": 3124.327,
+      "status": "no_matches"
+    },
+    {
+      "key": "goya_la_paz",
+      "start": "2025-09-17",
+      "end": "2025-09-28",
+      "optical_day": "2025-09-22",
+      "clear_fraction": 0.9898421011789336,
+      "approx_area_km2": 2080.582,
+      "status": "no_matches"
+    },
+    {
+      "key": "la_paz_parana",
+      "start": "2025-09-17",
+      "end": "2025-09-28",
+      "optical_day": "2025-09-17",
+      "clear_fraction": 0.7769383881551487,
+      "approx_area_km2": 1873.946,
+      "status": "no_matches"
+    },
+    {
+      "key": "parana_villa_constitucion",
+      "start": "2025-09-17",
+      "end": "2025-09-28",
+      "optical_day": "2025-09-22",
+      "clear_fraction": 0.9873052410422671,
+      "approx_area_km2": 870.995,
+      "status": "no_matches"
+    },
+    {
+      "key": "posadas_ita_ibate",
+      "start": "2026-04-09",
+      "end": "2026-04-20",
+      "optical_day": "2026-04-19",
+      "clear_fraction": 0.9998780552878505,
+      "approx_area_km2": 3623.438,
+      "status": "undefined",
+      "area_km2": 0.029,
+      "current": {
+        "tp_km2": 0,
+        "fp_km2": 0,
+        "fn_km2": 0,
+        "optical_km2": 0,
+        "radar_km2": 0,
+        "bias_km2": 0,
+        "iou": null,
+        "precision": null,
+        "recall": null
+      },
+      "blend": {
+        "tp_km2": 0,
+        "fp_km2": 0,
+        "fn_km2": 0,
+        "optical_km2": 0,
+        "radar_km2": 0,
+        "bias_km2": 0,
+        "iou": null,
+        "precision": null,
+        "recall": null
+      },
+      "forest": {
+        "tp_km2": 0,
+        "fp_km2": 0,
+        "fn_km2": 0,
+        "optical_km2": 0,
+        "radar_km2": 0,
+        "bias_km2": 0,
+        "iou": null,
+        "precision": null,
+        "recall": null
+      }
+    },
+    {
+      "key": "ita_ibate_corrientes",
+      "start": "2026-04-09",
+      "end": "2026-04-20",
+      "optical_day": "2026-04-19",
+      "clear_fraction": 0.695614512509381,
+      "approx_area_km2": 3737.716,
+      "status": "no_matches"
+    },
+    {
+      "key": "corrientes_goya",
+      "start": "2026-04-09",
+      "end": "2026-04-20",
+      "optical_day": "2026-04-10",
+      "clear_fraction": 0.9149343301138366,
+      "approx_area_km2": 1712.932,
+      "status": "primary",
+      "area_km2": 4546.954,
+      "current": {
+        "tp_km2": 56.2227,
+        "fp_km2": 10.8373,
+        "fn_km2": 48.4459,
+        "optical_km2": 104.6686,
+        "radar_km2": 67.06,
+        "bias_km2": -37.6086,
+        "iou": 0.48675,
+        "precision": 0.83839,
+        "recall": 0.53715
+      },
+      "blend": {
+        "tp_km2": 61.0183,
+        "fp_km2": 12.7816,
+        "fn_km2": 43.6503,
+        "optical_km2": 104.6686,
+        "radar_km2": 73.7998,
+        "bias_km2": -30.8687,
+        "iou": 0.51952,
+        "precision": 0.82681,
+        "recall": 0.58297
+      },
+      "forest": {
+        "tp_km2": 60.227,
+        "fp_km2": 13.0842,
+        "fn_km2": 44.4416,
+        "optical_km2": 104.6686,
+        "radar_km2": 73.3112,
+        "bias_km2": -31.3574,
+        "iou": 0.51147,
+        "precision": 0.82153,
+        "recall": 0.57541
+      }
+    },
+    {
+      "key": "goya_la_paz",
+      "start": "2026-04-09",
+      "end": "2026-04-20",
+      "optical_day": "2026-04-10",
+      "clear_fraction": 0.9980527238883015,
+      "approx_area_km2": 1851.548,
+      "status": "primary",
+      "area_km2": 5822.841,
+      "current": {
+        "tp_km2": 42.3443,
+        "fp_km2": 6.7777,
+        "fn_km2": 73.2378,
+        "optical_km2": 115.5822,
+        "radar_km2": 49.1221,
+        "bias_km2": -66.4601,
+        "iou": 0.34606,
+        "precision": 0.86202,
+        "recall": 0.36636
+      },
+      "blend": {
+        "tp_km2": 48.3013,
+        "fp_km2": 8.251,
+        "fn_km2": 67.2809,
+        "optical_km2": 115.5822,
+        "radar_km2": 56.5523,
+        "bias_km2": -59.0298,
+        "iou": 0.39005,
+        "precision": 0.8541,
+        "recall": 0.4179
+      },
+      "forest": {
+        "tp_km2": 47.9488,
+        "fp_km2": 10.7389,
+        "fn_km2": 67.6333,
+        "optical_km2": 115.5822,
+        "radar_km2": 58.6877,
+        "bias_km2": -56.8945,
+        "iou": 0.37958,
+        "precision": 0.81702,
+        "recall": 0.41485
+      }
+    },
+    {
+      "key": "la_paz_parana",
+      "start": "2026-04-09",
+      "end": "2026-04-20",
+      "optical_day": "2026-04-10",
+      "clear_fraction": 0.9976974201600429,
+      "approx_area_km2": 2392.822,
+      "status": "primary",
+      "area_km2": 4233.839,
+      "current": {
+        "tp_km2": 35.3414,
+        "fp_km2": 8.3781,
+        "fn_km2": 72.2053,
+        "optical_km2": 107.5467,
+        "radar_km2": 43.7195,
+        "bias_km2": -63.8271,
+        "iou": 0.30486,
+        "precision": 0.80837,
+        "recall": 0.32861
+      },
+      "blend": {
+        "tp_km2": 40.844,
+        "fp_km2": 7.2664,
+        "fn_km2": 66.7027,
+        "optical_km2": 107.5467,
+        "radar_km2": 48.1103,
+        "bias_km2": -59.4363,
+        "iou": 0.35574,
+        "precision": 0.84896,
+        "recall": 0.37978
+      },
+      "forest": {
+        "tp_km2": 41.0522,
+        "fp_km2": 8.0687,
+        "fn_km2": 66.4944,
+        "optical_km2": 107.5467,
+        "radar_km2": 49.1209,
+        "bias_km2": -58.4258,
+        "iou": 0.35508,
+        "precision": 0.83574,
+        "recall": 0.38172
+      }
+    },
+    {
+      "key": "parana_villa_constitucion",
+      "start": "2026-04-09",
+      "end": "2026-04-20",
+      "optical_day": "2026-04-10",
+      "clear_fraction": 0.9999440567510978,
+      "approx_area_km2": 4017.938,
+      "status": "primary",
+      "area_km2": 6779.222,
+      "current": {
+        "tp_km2": 57.5364,
+        "fp_km2": 9.7806,
+        "fn_km2": 97.8223,
+        "optical_km2": 155.3587,
+        "radar_km2": 67.317,
+        "bias_km2": -88.0417,
+        "iou": 0.34841,
+        "precision": 0.85471,
+        "recall": 0.37035
+      },
+      "blend": {
+        "tp_km2": 64.4792,
+        "fp_km2": 10.515,
+        "fn_km2": 90.8796,
+        "optical_km2": 155.3587,
+        "radar_km2": 74.9941,
+        "bias_km2": -80.3646,
+        "iou": 0.38872,
+        "precision": 0.85979,
+        "recall": 0.41503
+      },
+      "forest": {
+        "tp_km2": 64.2477,
+        "fp_km2": 13.3234,
+        "fn_km2": 91.111,
+        "optical_km2": 155.3587,
+        "radar_km2": 77.5711,
+        "bias_km2": -77.7877,
+        "iou": 0.38088,
+        "precision": 0.82824,
+        "recall": 0.41354
+      }
+    },
+    {
+      "key": "posadas_ita_ibate",
+      "start": "2026-08-19",
+      "end": "2026-08-30",
+      "optical_day": "2026-08-25",
+      "clear_fraction": 0.9999624647003528,
+      "approx_area_km2": 2312.202,
+      "status": "primary",
+      "area_km2": 2476.878,
+      "current": {
+        "tp_km2": 11.4598,
+        "fp_km2": 29.6265,
+        "fn_km2": 11.7102,
+        "optical_km2": 23.17,
+        "radar_km2": 41.0863,
+        "bias_km2": 17.9163,
+        "iou": 0.21706,
+        "precision": 0.27892,
+        "recall": 0.4946
+      },
+      "blend": {
+        "tp_km2": 11.8022,
+        "fp_km2": 18.0487,
+        "fn_km2": 11.3677,
+        "optical_km2": 23.17,
+        "radar_km2": 29.8509,
+        "bias_km2": 6.681,
+        "iou": 0.28633,
+        "precision": 0.39537,
+        "recall": 0.50938
+      },
+      "forest": {
+        "tp_km2": 11.5156,
+        "fp_km2": 11.8187,
+        "fn_km2": 11.6544,
+        "optical_km2": 23.17,
+        "radar_km2": 23.3343,
+        "bias_km2": 0.1643,
+        "iou": 0.32912,
+        "precision": 0.49351,
+        "recall": 0.49701
+      }
+    },
+    {
+      "key": "ita_ibate_corrientes",
+      "start": "2026-08-19",
+      "end": "2026-08-30",
+      "optical_day": "2026-08-23",
+      "clear_fraction": 0.602778890747255,
+      "approx_area_km2": 3263.32,
+      "status": "primary",
+      "area_km2": 4293.891,
+      "current": {
+        "tp_km2": 40.5729,
+        "fp_km2": 37.2857,
+        "fn_km2": 44.126,
+        "optical_km2": 84.6989,
+        "radar_km2": 77.8586,
+        "bias_km2": -6.8403,
+        "iou": 0.33261,
+        "precision": 0.52111,
+        "recall": 0.47903
+      },
+      "blend": {
+        "tp_km2": 39.8882,
+        "fp_km2": 29.1118,
+        "fn_km2": 44.8107,
+        "optical_km2": 84.6989,
+        "radar_km2": 69,
+        "bias_km2": -15.6989,
+        "iou": 0.35048,
+        "precision": 0.57809,
+        "recall": 0.47094
+      },
+      "forest": {
+        "tp_km2": 38.0478,
+        "fp_km2": 22.4065,
+        "fn_km2": 46.6511,
+        "optical_km2": 84.6989,
+        "radar_km2": 60.4542,
+        "bias_km2": -24.2447,
+        "iou": 0.35524,
+        "precision": 0.62936,
+        "recall": 0.44921
+      }
+    },
+    {
+      "key": "corrientes_goya",
+      "start": "2026-08-19",
+      "end": "2026-08-30",
+      "optical_day": "2026-08-23",
+      "clear_fraction": 0.9985997361024518,
+      "approx_area_km2": 3449.517,
+      "status": "primary",
+      "area_km2": 6640.01,
+      "current": {
+        "tp_km2": 87.102,
+        "fp_km2": 22.6393,
+        "fn_km2": 75.3152,
+        "optical_km2": 162.4172,
+        "radar_km2": 109.7413,
+        "bias_km2": -52.6759,
+        "iou": 0.47068,
+        "precision": 0.7937,
+        "recall": 0.53629
+      },
+      "blend": {
+        "tp_km2": 91.9106,
+        "fp_km2": 19.8068,
+        "fn_km2": 70.5066,
+        "optical_km2": 162.4172,
+        "radar_km2": 111.7174,
+        "bias_km2": -50.6997,
+        "iou": 0.50438,
+        "precision": 0.82271,
+        "recall": 0.56589
+      },
+      "forest": {
+        "tp_km2": 89.1768,
+        "fp_km2": 20.0495,
+        "fn_km2": 73.2404,
+        "optical_km2": 162.4172,
+        "radar_km2": 109.2262,
+        "bias_km2": -53.1909,
+        "iou": 0.48873,
+        "precision": 0.81644,
+        "recall": 0.54906
+      }
+    },
+    {
+      "key": "goya_la_paz",
+      "start": "2026-08-19",
+      "end": "2026-08-30",
+      "optical_day": "2026-08-23",
+      "clear_fraction": 0.9192619012003161,
+      "approx_area_km2": 1513.085,
+      "status": "primary",
+      "area_km2": 5134.415,
+      "current": {
+        "tp_km2": 53.3536,
+        "fp_km2": 22.1979,
+        "fn_km2": 90.5813,
+        "optical_km2": 143.9349,
+        "radar_km2": 75.5515,
+        "bias_km2": -68.3834,
+        "iou": 0.32115,
+        "precision": 0.70619,
+        "recall": 0.37068
+      },
+      "blend": {
+        "tp_km2": 59.2073,
+        "fp_km2": 22.8106,
+        "fn_km2": 84.7277,
+        "optical_km2": 143.9349,
+        "radar_km2": 82.0178,
+        "bias_km2": -61.9171,
+        "iou": 0.35508,
+        "precision": 0.72188,
+        "recall": 0.41135
+      },
+      "forest": {
+        "tp_km2": 54.6157,
+        "fp_km2": 20.5018,
+        "fn_km2": 89.3192,
+        "optical_km2": 143.9349,
+        "radar_km2": 75.1175,
+        "bias_km2": -68.8175,
+        "iou": 0.33214,
+        "precision": 0.72707,
+        "recall": 0.37945
+      }
+    },
+    {
+      "key": "la_paz_parana",
+      "start": "2026-08-19",
+      "end": "2026-08-30",
+      "optical_day": "2026-08-23",
+      "clear_fraction": 0.8650314360950372,
+      "approx_area_km2": 2021.102,
+      "status": "primary",
+      "area_km2": 3437.019,
+      "current": {
+        "tp_km2": 57.2096,
+        "fp_km2": 14.5181,
+        "fn_km2": 81.6726,
+        "optical_km2": 138.8821,
+        "radar_km2": 71.7277,
+        "bias_km2": -67.1545,
+        "iou": 0.37294,
+        "precision": 0.79759,
+        "recall": 0.41193
+      },
+      "blend": {
+        "tp_km2": 61.9537,
+        "fp_km2": 15.4189,
+        "fn_km2": 76.9284,
+        "optical_km2": 138.8821,
+        "radar_km2": 77.3727,
+        "bias_km2": -61.5095,
+        "iou": 0.40151,
+        "precision": 0.80072,
+        "recall": 0.44609
+      },
+      "forest": {
+        "tp_km2": 56.4214,
+        "fp_km2": 13.6796,
+        "fn_km2": 82.4607,
+        "optical_km2": 138.8821,
+        "radar_km2": 70.101,
+        "bias_km2": -68.7811,
+        "iou": 0.36983,
+        "precision": 0.80486,
+        "recall": 0.40625
+      }
+    },
+    {
+      "key": "parana_villa_constitucion",
+      "start": "2026-08-19",
+      "end": "2026-08-30",
+      "optical_day": "2026-08-23",
+      "clear_fraction": 0.9990324101818917,
+      "approx_area_km2": 4016.099,
+      "status": "primary",
+      "area_km2": 6774.706,
+      "current": {
+        "tp_km2": 198.9011,
+        "fp_km2": 156.6201,
+        "fn_km2": 126.5752,
+        "optical_km2": 325.4762,
+        "radar_km2": 355.5211,
+        "bias_km2": 30.0449,
+        "iou": 0.41258,
+        "precision": 0.55946,
+        "recall": 0.61111
+      },
+      "blend": {
+        "tp_km2": 202.9865,
+        "fp_km2": 102.8898,
+        "fn_km2": 122.4897,
+        "optical_km2": 325.4762,
+        "radar_km2": 305.8764,
+        "bias_km2": -19.5999,
+        "iou": 0.47386,
+        "precision": 0.66362,
+        "recall": 0.62366
+      },
+      "forest": {
+        "tp_km2": 191.769,
+        "fp_km2": 82.1329,
+        "fn_km2": 133.7072,
+        "optical_km2": 325.4762,
+        "radar_km2": 273.902,
+        "bias_km2": -51.5742,
+        "iou": 0.47047,
+        "precision": 0.70014,
+        "recall": 0.5892
+      }
+    },
+    {
+      "key": "posadas_ita_ibate",
+      "start": "2026-11-23",
+      "end": "2026-12-04",
+      "optical_day": "2026-11-28",
+      "clear_fraction": 0.819320451860342,
+      "approx_area_km2": 2091.238,
+      "status": "primary",
+      "area_km2": 2656.505,
+      "current": {
+        "tp_km2": 79.8063,
+        "fp_km2": 10.0892,
+        "fn_km2": 212.0505,
+        "optical_km2": 291.8568,
+        "radar_km2": 89.8955,
+        "bias_km2": -201.9613,
+        "iou": 0.26431,
+        "precision": 0.88777,
+        "recall": 0.27344
+      },
+      "blend": {
+        "tp_km2": 72.0462,
+        "fp_km2": 6.7457,
+        "fn_km2": 219.8107,
+        "optical_km2": 291.8568,
+        "radar_km2": 78.7918,
+        "bias_km2": -213.065,
+        "iou": 0.24128,
+        "precision": 0.91439,
+        "recall": 0.24685
+      },
+      "forest": {
+        "tp_km2": 70.678,
+        "fp_km2": 5.1692,
+        "fn_km2": 221.1788,
+        "optical_km2": 291.8568,
+        "radar_km2": 75.8472,
+        "bias_km2": -216.0097,
+        "iou": 0.23795,
+        "precision": 0.93185,
+        "recall": 0.24217
+      }
+    },
+    {
+      "key": "ita_ibate_corrientes",
+      "start": "2026-11-23",
+      "end": "2026-12-04",
+      "optical_day": "2026-11-28",
+      "clear_fraction": 0.669421790833463,
+      "approx_area_km2": 3697.942,
+      "status": "primary",
+      "area_km2": 4662.092,
+      "current": {
+        "tp_km2": 204.1719,
+        "fp_km2": 25.7985,
+        "fn_km2": 253.1768,
+        "optical_km2": 457.3486,
+        "radar_km2": 229.9703,
+        "bias_km2": -227.3783,
+        "iou": 0.42259,
+        "precision": 0.88782,
+        "recall": 0.44643
+      },
+      "blend": {
+        "tp_km2": 200.459,
+        "fp_km2": 21.4367,
+        "fn_km2": 256.8897,
+        "optical_km2": 457.3486,
+        "radar_km2": 221.8957,
+        "bias_km2": -235.453,
+        "iou": 0.41868,
+        "precision": 0.90339,
+        "recall": 0.43831
+      },
+      "forest": {
+        "tp_km2": 196.4106,
+        "fp_km2": 16.7661,
+        "fn_km2": 260.9381,
+        "optical_km2": 457.3486,
+        "radar_km2": 213.1767,
+        "bias_km2": -244.1719,
+        "iou": 0.41427,
+        "precision": 0.92135,
+        "recall": 0.42945
+      }
+    },
+    {
+      "key": "corrientes_goya",
+      "start": "2026-11-23",
+      "end": "2026-12-04",
+      "optical_day": "2026-11-28",
+      "clear_fraction": 0.7808219513904034,
+      "approx_area_km2": 4123.836,
+      "status": "primary",
+      "area_km2": 6669.157,
+      "current": {
+        "tp_km2": 506.75,
+        "fp_km2": 84.9186,
+        "fn_km2": 376.1573,
+        "optical_km2": 882.9073,
+        "radar_km2": 591.6686,
+        "bias_km2": -291.2387,
+        "iou": 0.5236,
+        "precision": 0.85648,
+        "recall": 0.57396
+      },
+      "blend": {
+        "tp_km2": 531.7698,
+        "fp_km2": 91.3954,
+        "fn_km2": 351.1375,
+        "optical_km2": 882.9073,
+        "radar_km2": 623.1652,
+        "bias_km2": -259.7421,
+        "iou": 0.5458,
+        "precision": 0.85334,
+        "recall": 0.60229
+      },
+      "forest": {
+        "tp_km2": 493.2244,
+        "fp_km2": 77.4305,
+        "fn_km2": 389.6829,
+        "optical_km2": 882.9073,
+        "radar_km2": 570.6549,
+        "bias_km2": -312.2524,
+        "iou": 0.51359,
+        "precision": 0.86431,
+        "recall": 0.55864
+      }
+    },
+    {
+      "key": "goya_la_paz",
+      "start": "2026-11-23",
+      "end": "2026-12-04",
+      "optical_day": "2026-11-28",
+      "clear_fraction": 0.9290480205661769,
+      "approx_area_km2": 3333.672,
+      "status": "primary",
+      "area_km2": 5574.767,
+      "current": {
+        "tp_km2": 522.5106,
+        "fp_km2": 78.6366,
+        "fn_km2": 497.376,
+        "optical_km2": 1019.8866,
+        "radar_km2": 601.1473,
+        "bias_km2": -418.7393,
+        "iou": 0.47565,
+        "precision": 0.86919,
+        "recall": 0.51232
+      },
+      "blend": {
+        "tp_km2": 546.6152,
+        "fp_km2": 65.5109,
+        "fn_km2": 473.2714,
+        "optical_km2": 1019.8866,
+        "radar_km2": 612.1261,
+        "bias_km2": -407.7605,
+        "iou": 0.50361,
+        "precision": 0.89298,
+        "recall": 0.53596
+      },
+      "forest": {
+        "tp_km2": 501.9148,
+        "fp_km2": 59.6608,
+        "fn_km2": 517.9718,
+        "optical_km2": 1019.8866,
+        "radar_km2": 561.5756,
+        "bias_km2": -458.311,
+        "iou": 0.46493,
+        "precision": 0.89376,
+        "recall": 0.49213
+      }
+    },
+    {
+      "key": "la_paz_parana",
+      "start": "2026-11-23",
+      "end": "2026-12-04",
+      "optical_day": "2026-11-28",
+      "clear_fraction": 0.9399342254080119,
+      "approx_area_km2": 1777.906,
+      "status": "primary",
+      "area_km2": 2051.557,
+      "current": {
+        "tp_km2": 63.7988,
+        "fp_km2": 47.7254,
+        "fn_km2": 86.1591,
+        "optical_km2": 149.958,
+        "radar_km2": 111.5242,
+        "bias_km2": -38.4337,
+        "iou": 0.32273,
+        "precision": 0.57206,
+        "recall": 0.42544
+      },
+      "blend": {
+        "tp_km2": 68.1802,
+        "fp_km2": 34.4117,
+        "fn_km2": 81.7777,
+        "optical_km2": 149.958,
+        "radar_km2": 102.5919,
+        "bias_km2": -47.366,
+        "iou": 0.3698,
+        "precision": 0.66458,
+        "recall": 0.45466
+      },
+      "forest": {
+        "tp_km2": 62.0082,
+        "fp_km2": 50.1666,
+        "fn_km2": 87.9497,
+        "optical_km2": 149.958,
+        "radar_km2": 112.1749,
+        "bias_km2": -37.7831,
+        "iou": 0.30985,
+        "precision": 0.55278,
+        "recall": 0.4135
+      }
+    },
+    {
+      "key": "parana_villa_constitucion",
+      "start": "2026-11-23",
+      "end": "2026-12-04",
+      "optical_day": "2026-11-28",
+      "clear_fraction": 0.9477467435075082,
+      "approx_area_km2": 877.583,
+      "status": "primary",
+      "area_km2": 1805.084,
+      "current": {
+        "tp_km2": 535.5287,
+        "fp_km2": 133.9628,
+        "fn_km2": 84.5235,
+        "optical_km2": 620.0522,
+        "radar_km2": 669.4915,
+        "bias_km2": 49.4393,
+        "iou": 0.71024,
+        "precision": 0.7999,
+        "recall": 0.86368
+      },
+      "blend": {
+        "tp_km2": 452.9168,
+        "fp_km2": 88.8075,
+        "fn_km2": 167.1354,
+        "optical_km2": 620.0522,
+        "radar_km2": 541.7242,
+        "bias_km2": -78.3279,
+        "iou": 0.63894,
+        "precision": 0.83607,
+        "recall": 0.73045
+      },
+      "forest": {
+        "tp_km2": 431.2704,
+        "fp_km2": 81.169,
+        "fn_km2": 188.7818,
+        "optical_km2": 620.0522,
+        "radar_km2": 512.4394,
+        "bias_km2": -107.6128,
+        "iou": 0.61503,
+        "precision": 0.8416,
+        "recall": 0.69554
+      }
+    }
+  ]
+}
