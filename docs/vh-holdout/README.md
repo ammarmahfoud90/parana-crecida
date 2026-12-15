@@ -4,6 +4,8 @@
 
 ![Cambios en la intersección sobre la unión para ocho bajantes](changes.svg)
 
+[Análisis posterior por cobertura del suelo y ángulo](../vh-cover/README.md)
+
 ## Qué cambia en bajante
 
 | Ajuste frente a −25 dB | Mejoró / empeoró | Cambio mediano de IoU | Solo radar retirado | Coincidencia perdida |
