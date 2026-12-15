@@ -1,0 +1,134 @@
+{
+  "source": "docs/historical-floods.json",
+  "run": 49368436115,
+  "rows": [
+    {
+      "key": "posadas_ita_ibate",
+      "optical_day": "2017-06-23",
+      "area_km2": 5769.578,
+      "current": {
+        "tp_km2": 44.6822,
+        "fp_km2": 17.9632,
+        "fn_km2": 46.5613,
+        "optical_km2": 91.2435,
+        "radar_km2": 62.6454,
+        "bias_km2": -28.5981,
+        "iou": 0.40915,
+        "precision": 0.71326,
+        "recall": 0.4897
+      }
+    },
+    {
+      "key": "ita_ibate_corrientes",
+      "optical_day": "2017-06-23",
+      "area_km2": 4856.413,
+      "current": {
+        "tp_km2": 84.2358,
+        "fp_km2": 45.4737,
+        "fn_km2": 84.2565,
+        "optical_km2": 168.4924,
+        "radar_km2": 129.7095,
+        "bias_km2": -38.7829,
+        "iou": 0.39369,
+        "precision": 0.64942,
+        "recall": 0.49994
+      }
+    },
+    {
+      "key": "la_paz_parana",
+      "optical_day": "2018-01-22",
+      "area_km2": 3702.642,
+      "current": {
+        "tp_km2": 245.1402,
+        "fp_km2": 10.9682,
+        "fn_km2": 243.8655,
+        "optical_km2": 489.0057,
+        "radar_km2": 256.1084,
+        "bias_km2": -232.8973,
+        "iou": 0.49031,
+        "precision": 0.95717,
+        "recall": 0.5013
+      }
+    },
+    {
+      "key": "parana_villa_constitucion",
+      "optical_day": "2018-01-22",
+      "area_km2": 6312.37,
+      "current": {
+        "tp_km2": 463.888,
+        "fp_km2": 10.3009,
+        "fn_km2": 278.7795,
+        "optical_km2": 742.6675,
+        "radar_km2": 474.1889,
+        "bias_km2": -268.4786,
+        "iou": 0.61608,
+        "precision": 0.97828,
+        "recall": 0.62462
+      }
+    },
+    {
+      "key": "posadas_ita_ibate",
+      "optical_day": "2018-02-03",
+      "area_km2": 1171.995,
+      "current": {
+        "tp_km2": 2.8203,
+        "fp_km2": 0.4458,
+        "fn_km2": 3.6973,
+        "optical_km2": 6.5176,
+        "radar_km2": 3.2661,
+        "bias_km2": -3.2515,
+        "iou": 0.40501,
+        "precision": 0.8635,
+        "recall": 0.43272
+      }
+    },
+    {
+      "key": "posadas_ita_ibate",
+      "optical_day": "2023-03-09",
+      "area_km2": 2887.664,
+      "current": {
+        "tp_km2": 19.0047,
+        "fp_km2": 56.9638,
+        "fn_km2": 17.9367,
+        "optical_km2": 36.9413,
+        "radar_km2": 75.9685,
+        "bias_km2": 39.0271,
+        "iou": 0.20238,
+        "precision": 0.25016,
+        "recall": 0.51446
+      }
+    },
+    {
+      "key": "corrientes_goya",
+      "optical_day": "2023-03-12",
+      "area_km2": 2172.349,
+      "current": {
+        "tp_km2": 5.9258,
+        "fp_km2": 40.7022,
+        "fn_km2": 10.4266,
+        "optical_km2": 16.3524,
+        "radar_km2": 46.628,
+        "bias_km2": 30.2756,
+        "iou": 0.10386,
+        "precision": 0.12709,
+        "recall": 0.36238
+      }
+    },
+    {
+      "key": "posadas_ita_ibate",
+      "optical_day": "2023-03-29",
+      "area_km2": 2472.734,
+      "current": {
+        "tp_km2": 7.3171,
+        "fp_km2": 7.0311,
+        "fn_km2": 6.2472,
+        "optical_km2": 13.5643,
+        "radar_km2": 14.3482,
+        "bias_km2": 0.7839,
+        "iou": 0.35528,
+        "precision": 0.50997,
+        "recall": 0.53944
+      }
+    }
+  ]
+}

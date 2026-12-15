@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Superficie, tramo por tramo · Crecida del Paraná</title>
-<meta name="description" content="La superficie de agua medida por radar en cada tramo del Paraná, pasada por pasada, con el puntaje de validación de cada uno.">
+<meta name="description" content="La superficie de agua medida por radar en cada tramo del Paraná, en ciclos de doce días, con cobertura y comparaciones ópticas.">
 <meta name="theme-color" content="#0c1214">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Imbue:opsz,wght@10..100,400&family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="flood.css">
 <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -27,16 +28,8 @@
       <button type="button" data-lang="en" aria-pressed="false">EN</button>
     </div>
 </header>
-<div class="strip" aria-hidden="true">
-  <div><img src="media/basemap/corrientes_goya.webp" width="806" height="2048" alt="" decoding="async"></div>
-  <div class="f1"></div>
-  <div><img src="media/basemap/ita_ibate_corrientes.webp" width="2048" height="682" alt="" decoding="async"></div>
-  <div><img src="media/basemap/goya_la_paz.webp" width="734" height="2048" alt="" decoding="async"></div>
-  <div class="f2"></div>
-  <div><img src="media/basemap/posadas_ita_ibate.webp" width="2048" height="664" alt="" decoding="async"></div>
-</div>
 <div class="wrap">
-  <div class="pagehead">
+  <div class="radar-title">
     <h1 data-t="title"></h1>
     <p class="sub" data-t="subtitle"></p>
   </div>
@@ -51,39 +44,83 @@
 
   <div id="error" class="err" role="alert" hidden></div>
 
-  <p class="pickrow">
-    <label for="pick" data-t="pickLabel"></label>
-    <select id="pick"></select>
-  </p>
+  <section id="panel" hidden tabindex="-1" aria-labelledby="panelTitle">
+    <div class="panel-head">
+      <h2 id="panelTitle" data-t="panelTitle"></h2>
+      <a id="export" download="radar.csv" data-t="csv"></a>
+    </div>
+    <div class="controls">
+      <label><span data-t="pickLabel"></span><select id="pick"></select></label>
+      <label><span data-t="passLabel"></span><select id="cycle"></select></label>
+      <button type="button" id="latest" data-t="latest"></button>
+    </div>
+    <div class="radar-grid">
+      <div class="plot">
+        <div class="floodkeys" id="keys">
+          <span><i class="water"></i><span data-t="keyWater"></span></span>
+          <span><i class="flood"></i><span data-t="keyFlood"></span></span>
+        </div>
+        <div class="chartbox">
+          <svg id="chart" class="floodchart" role="img" aria-labelledby="chartTitle chartDesc">
+            <title id="chartTitle"></title><desc id="chartDesc"></desc>
+          </svg>
+        </div>
+        <input type="range" id="cursor" min="0" step="1" data-t-aria="passLabel">
+        <p data-t="chartGuide"></p>
+      </div>
+      <aside id="measurement" role="status">
+        <strong id="passDay"></strong>
+        <span id="ageNote"></span>
+        <dl>
+          <dt data-t="keyWater"></dt><dd id="area"></dd>
+          <dt data-t="keyFlood"></dt><dd id="outside"></dd>
+          <dt data-t="coverage"></dt><dd id="coverage"></dd>
+        </dl>
+        <p id="capture"></p>
+        <p id="gap"></p>
+      </aside>
+    </div>
+    <p class="note"><span data-t="coverageHelp"></span> <span data-t="floorNote"></span></p>
+  </section>
 
-  <div class="headline lede" id="headline" hidden>
-    <span class="big" id="area">–</span>
-    <span class="unit" id="areaCap"></span>
-    <p class="say" id="areaNote"></p>
-    <p class="say" id="ageNote"></p>
-    <dl class="facts" id="meta" hidden>
-      <div><dt data-t="reachLabel"></dt><dd id="reach"></dd></div>
-      <div><dt data-t="passLabel"></dt><dd id="passDay"></dd></div>
-      <div><dt data-t="scoreLabel"></dt><dd id="score"></dd></div>
-    </dl>
-  </div>
-
-  <div class="chartbox">
-    <svg id="chart" class="floodchart" role="img" aria-labelledby="chartTitle chartDesc">
-      <title id="chartTitle"></title>
-      <desc id="chartDesc"></desc>
-    </svg>
-  </div>
-  <div class="floodkeys" id="keys" hidden>
-    <span><i class="water"></i><span data-t="keyWater"></span></span>
-    <span><i class="flood"></i><span data-t="keyFlood"></span></span>
-  </div>
-
-  <p class="cap measure"
-     id="skillLine"></p>
-  <p class="cap measure" data-t="skillCaveat"
-    ></p>
-  <p class="cap measure" data-t="floorNote"></p>
+  <section id="quality" hidden aria-labelledby="qualityTitle">
+    <h2 id="qualityTitle" data-t="qualityTitle"></h2>
+    <p class="context" id="reference"></p>
+    <div class="metrics">
+      <div><span data-t="scoreLabel"></span><strong id="score"></strong><p data-t="iouHelp"></p></div>
+      <div><span data-t="omission"></span><strong id="omission"></strong><p data-t="missHelp"></p></div>
+      <div><span data-t="commission"></span><strong id="commission"></strong><p data-t="extraHelp"></p></div>
+    </div>
+    <p class="note" data-t="skillCaveat"></p>
+    <h3 data-t="historical"></h3>
+    <p id="caseNote"></p>
+    <div class="tablewrap" id="caseBox" hidden>
+      <table class="legs">
+        <thead><tr>
+          <th data-t="opticalDate"></th><th data-t="commonArea"></th>
+          <th data-t="opticalWater"></th><th data-t="radarWater"></th>
+          <th data-t="difference"></th><th>IoU</th>
+        </tr></thead>
+        <tbody id="caseRows"></tbody>
+      </table>
+    </div>
+    <p class="note" data-t="caseLimits"></p>
+    <a href="https://github.com/ammarmahfoud90/parana-crecida/blob/main/docs/RADAR_ERRORS.md" data-t="maps"></a>
+  </section>
+  <section id="compare" hidden aria-labelledby="compareTitle">
+    <h2 id="compareTitle" data-t="compareTitle"></h2>
+    <p id="compareDate"></p>
+    <div class="tablewrap">
+      <table class="legs">
+        <thead><tr>
+          <th data-t="pickLabel"></th><th data-t="waterKm"></th><th data-t="outsideKm"></th>
+          <th data-t="coverage"></th><th data-t="scoreLabel"></th>
+        </tr></thead>
+        <tbody id="allRows"></tbody>
+      </table>
+    </div>
+    <p class="note" data-t="overlap"></p>
+  </section>
 
   <section id="withheld" hidden>
     <h2 class="section major" data-t="withheldHeading"></h2>
@@ -127,9 +164,41 @@
 
 const T = {
   es: {
+    panelTitle: "Agua detectada por Sentinel-1",
+    csv: "Descargar serie CSV ↓",
+    latest: "Último ciclo",
+    coverage: "Cobertura radar",
+    chartGuide: "Elegí un punto o mové el control para ver el compuesto de 12 días. El sombreado gris marca ciclos sin medición publicada.",
+    qualityTitle: "¿Dónde se equivoca el radar?",
+    omission: "Omisión",
+    commission: "Comisión",
+    iouHelp: "Área de agua común dividida por el área marcada como agua por cualquiera de los dos sensores.",
+    missHelp: "Del agua que identificó Sentinel-2, esta proporción quedó fuera de la detección radar.",
+    extraHelp: "Del agua que marcó el radar, esta proporción quedó fuera de la referencia óptica.",
+    historical: "Casos históricos fuera del agua permanente",
+    opticalDate: "Fecha óptica",
+    commonArea: "Área común (km²)",
+    opticalWater: "Óptico (km²)",
+    radarWater: "Radar (km²)",
+    difference: "Radar − óptico (km²)",
+    caseLimits: "El ensayo exigió al menos 60 % de cobertura óptica, 1.000 km² comunes fuera del agua permanente y hasta tres días entre sensores. Los errores de esos casos no permiten asignar un margen de ± km² al ciclo elegido.",
+    maps: "Ver mapas de desacuerdos y diagnóstico ↗",
+    compareTitle: "Todos los tramos en la misma ventana",
+    waterKm: "Agua total (km²)",
+    outsideKm: "Fuera del cauce (km²)",
+    overlap: "Los corredores se superponen. Sumar sus superficies contaría algunas zonas dos veces. La IoU corresponde a la fecha de calibración.",
+    unavailable: "Sin medición",
+    noScore: "Sin evaluación",
+    noCases: "El ensayo histórico no tuvo pares aptos para este tramo.",
+    caseError: "No se pudieron cargar los casos históricos.",
+    caseHelp: "El signo positivo indica que el radar marcó más agua que Sentinel-2. El negativo indica que marcó menos.",
+    scenes: "Escenas",
+    minimum: "Cobertura mínima",
+    tuning: "Calibración de agua total con Sentinel-2",
+    coverageHelp: "Porcentaje del corredor observado por radar. La cobertura no mide el acierto.",
     htmlLang: "es", locale: "es-AR",
     title: "Superficie, tramo por tramo",
-    subtitle: "Lo que mide el radar en cada tramo del río, pasada por pasada",
+    subtitle: "Evolución del agua abierta y calidad de la detección",
     langGroup: "Idioma", viewsNav: "Vistas",
     skipLink: "Saltar al contenido",
     viewSpace: "Desde el espacio", viewMap: "Mapa",
@@ -138,56 +207,77 @@ const T = {
     noticeBody: "Este sitio mide; no avisa, no pronostica y no es un mapa oficial de riesgo. Las alertas, las evacuaciones y los pronósticos oficiales los publica el Instituto Nacional del Agua:",
     officialLink: "Sistema de Alerta Hidrológico del INA",
 
-    pickLabel: "Tramo:",
-    areaCap: "km² de agua abierta detectada por radar en este tramo",
-    areaNote: (from_, to, extra, low, lowDay) =>
-      `Compuesto de doce días del ${from_} al ${to}. Son ${extra} km² más que en la ` +
-      `pasada más baja del registro de un año (${low} km², ${lowDay}).`,
-    areaNoteFlat: (from_, to) => `Compuesto de doce días del ${from_} al ${to}.`,
-    ageNote: (n) =>
-      n <= 1 ? "Medición de ayer." :
-      `Medido hace ${n} días. Se actualiza cuando hay una pasada válida, no a diario.`,
+    pickLabel: "Tramo",
+    ageNote: n => n === 0 ? "Cierre de hoy" : n === 1 ? "Cierre de ayer" : `Cierre hace ${n} días`,
     reachLabel: "Largo del tramo", passLabel: "Ventana medida",
-    scoreLabel: "IoU contra agua óptica",
+    scoreLabel: "IoU de calibración",
     reachValue: (km) => `${km} km`,
 
-    chartTitle: "Superficie de agua del tramo por pasada del satélite",
+    chartTitle: "Agua abierta por ciclo de 12 días",
     chartDesc: (name, first, last, lo, hi) =>
       `Serie de superficie de agua en ${name}, entre ${first} y ${last}. ` +
       `El mínimo es ${lo} km² y el máximo ${hi} km².`,
-    keyWater: "Toda el agua", keyFlood: "Sin el cauce permanente",
+    keyWater: "Agua total detectada", keyFlood: "Fuera del cauce permanente",
     axisKm2: "km²",
 
-    skillCaveat: "El umbral se ajustó contra esa misma fecha, así que esto es qué tan bien ajusta y no una prueba independiente; y se puntúa el agua total, de la cual el cauce permanente es la mayor parte. El agua fuera del cauce, que es la línea punteada de arriba, no se puntuó.",
-    skillLine: (iou, recall, precision) =>
-      `Este tramo se midió contra agua óptica de Sentinel-2 en una fecha de ` +
-      `crecida: encontró el ${recall}% del agua que el óptico ve, y el ${precision}% ` +
-      `de lo que llamó agua lo era. IoU ${iou}.`,
-    floorNote: "El radar no ve el agua bajo los árboles, así que toda cifra acá es un piso y no un total. Cada punto es un compuesto de doce días, no un instante.",
+    skillCaveat: "El umbral se ajustó con esta misma referencia óptica. Estas métricas describen el ajuste del agua total en esa fecha. No evalúan por separado el agua fuera del cauce ni la exactitud de cada ciclo.",
+    floorNote: "La vegetación puede ocultar agua y otras superficies pueden confundirse con ella. El agua abierta detectada fuera del cauce puede incluir lagunas y humedales.",
 
     withheldHeading: "Tramos que no publican cifra",
     withheldItem: (name, why) => `${name}: ${why}.`,
     whyUnscored: "nunca se pudo medir contra agua óptica, así que no se sabe si la máscara anda ahí",
-    whyLow: "se midió y no llegó al piso de 0,45",
+    whyLow: "su IoU quedó por debajo del mínimo de publicación",
 
     alsoHeading: "Más",
-    alsoSpace: "El río entero", alsoSpaceWhy: "la suma de estos tramos, y el año completo en una animación.",
+    alsoSpace: "El río entero", alsoSpaceWhy: "superficie conjunta sin duplicar zonas y animación anual.",
     alsoGauges: "El río hoy", alsoGaugesWhy: "la altura medida en la estación de cada punta de este tramo.",
     alsoMethod: "Método y límites", alsoMethodWhy: "cómo se mide el agua, y la tabla de validación completa.",
 
     provHeading: "De dónde sale cada número",
     provMeasuredLabel: "Medido", provCalculatedLabel: "Calculado acá", provMissingLabel: "Sin dato",
     provMeasured: "La retrodispersión del radar Sentinel-1 de la ESA, y el agua óptica de Sentinel-2 contra la que se validó.",
-    provCalculated: "La superficie de agua por tramo y por pasada, y el puntaje de cada tramo.",
+    provCalculated: "Superficies de agua por ciclo, cobertura del corredor y métricas de comparación óptica.",
     provMissing: "Los tramos de abajo, que están medidos y no publicados.",
 
-    method: "Sentinel-1 GRD (VH), compuestos de 12 días, 60 m. Validado contra Sentinel-2 MNDWI. Altura sobre el drenaje: MERIT Hydro. Agua permanente: JRC Global Surface Water.",
+    method: "Sentinel-1 GRD (VH), compuestos de 12 días, 60 m. Comparado con Sentinel-2 MNDWI. Altura sobre el drenaje: MERIT Hydro. Agua permanente: JRC Global Surface Water.",
     credits: "Datos de la ESA (Copernicus), el JRC y el INA. Código abierto.",
   },
   en: {
+    panelTitle: "Water detected by Sentinel-1",
+    csv: "Download CSV series ↓",
+    latest: "Latest cycle",
+    coverage: "Radar coverage",
+    chartGuide: "Choose a point or use the slider to inspect a 12-day composite. Grey shading marks cycles without a published measurement.",
+    qualityTitle: "Where does radar disagree?",
+    omission: "Omission",
+    commission: "Commission",
+    iouHelp: "Shared water area divided by the area mapped as water by either sensor.",
+    missHelp: "Share of Sentinel-2 water missed by radar.",
+    extraHelp: "Share of radar water outside the optical reference.",
+    historical: "Historical cases outside permanent water",
+    opticalDate: "Optical date",
+    commonArea: "Common area (km²)",
+    opticalWater: "Optical (km²)",
+    radarWater: "Radar (km²)",
+    difference: "Radar − optical (km²)",
+    caseLimits: "The study required at least 60% optical coverage, 1,000 km² of common area outside permanent water and at most three days between sensors. These cases cannot establish an error margin in km² for the selected cycle.",
+    maps: "See disagreement maps and diagnostics ↗",
+    compareTitle: "All reaches in the same window",
+    waterKm: "Total water (km²)",
+    outsideKm: "Outside channel (km²)",
+    overlap: "Corridors overlap. Adding areas would count some zones twice. IoU refers to the calibration date.",
+    unavailable: "Not measured",
+    noScore: "Not evaluated",
+    noCases: "No pairs for this reach met the historical study criteria.",
+    caseError: "Historical cases could not be loaded.",
+    caseHelp: "Positive differences mean radar mapped more water than Sentinel-2. Negative values mean it mapped less.",
+    scenes: "Scenes",
+    minimum: "Minimum coverage",
+    tuning: "Total-water calibration against Sentinel-2",
+    coverageHelp: "Share of the corridor observed by radar. Coverage does not measure accuracy.",
     htmlLang: "en", locale: "en-GB",
     title: "Surface, stretch by stretch",
-    subtitle: "What the radar measures on each reach of the river, pass by pass",
+    subtitle: "Open water trends and detection quality",
     langGroup: "Language", viewsNav: "Views",
     skipLink: "Skip to content",
     viewSpace: "From space", viewMap: "Map",
@@ -196,50 +286,39 @@ const T = {
     noticeBody: "This site measures; it does not warn, does not forecast, and is not an official risk map. Alerts, evacuations and official forecasts are published by Argentina's Instituto Nacional del Agua:",
     officialLink: "INA's hydrological alert system",
 
-    pickLabel: "Stretch:",
-    areaCap: "km² of open water detected by radar on this stretch",
-    areaNote: (from_, to, extra, low, lowDay) =>
-      `A twelve-day composite, ${from_} to ${to}. That is ${extra} km² more than the lowest ` +
-      `pass on the record (${low} km², ${lowDay}).`,
-    areaNoteFlat: (from_, to) => `A twelve-day composite, ${from_} to ${to}.`,
-    ageNote: (n) =>
-      n <= 1 ? "Measured yesterday." :
-      `Measured ${n} days ago. Updated when a valid observation becomes available, not daily.`,
+    pickLabel: "Reach",
+    ageNote: n => n === 0 ? "Closed today" : n === 1 ? "Closed yesterday" : `Closed ${n} days ago`,
     reachLabel: "Length of reach", passLabel: "Window measured",
-    scoreLabel: "IoU against optical water",
+    scoreLabel: "Calibration IoU",
     reachValue: (km) => `${km} km`,
 
-    chartTitle: "Water surface of the stretch by satellite pass",
+    chartTitle: "Open water by 12-day cycle",
     chartDesc: (name, first, last, lo, hi) =>
-      `Water surface on ${name}, from ${first} to ${last}. The lowest pass is ` +
+      `Water surface on ${name}, from ${first} to ${last}. The minimum is ` +
       `${lo} km² and the highest ${hi} km².`,
-    keyWater: "All water", keyFlood: "Without the permanent channel",
+    keyWater: "Total detected water", keyFlood: "Outside the permanent channel",
     axisKm2: "km²",
 
-    skillCaveat: "The threshold was tuned against that same date, so this is goodness-of-fit rather than an independent test; and what is scored is total water, of which the permanent channel is most. The water beyond the channel - the dashed line above - was not scored.",
-    skillLine: (iou, recall, precision) =>
-      `This stretch was scored against Sentinel-2 optical water on a flood date: ` +
-      `it found ${recall}% of the water optical sees, and ${precision}% of what it ` +
-      `called water was water. IoU ${iou}.`,
-    floorNote: "Radar does not see water under trees, so every figure here is a floor and not a total. Each point is a twelve-day composite, not an instant.",
+    skillCaveat: "The threshold was tuned on this optical reference. These figures describe total-water agreement on that date. They do not evaluate water outside the channel separately or establish accuracy for individual cycles.",
+    floorNote: "Vegetation may hide water and other surfaces may resemble it. Open water outside the channel may include lakes and wetlands.",
 
     withheldHeading: "Stretches that publish no figure",
     withheldItem: (name, why) => `${name}: ${why}.`,
     whyUnscored: "never scored against optical water, so whether the mask works there is unknown",
-    whyLow: "scored, and did not clear the floor of 0.45",
+    whyLow: "IoU below the publication threshold",
 
     alsoHeading: "More",
-    alsoSpace: "The whole river", alsoSpaceWhy: "the sum of these stretches, and the full year as an animation.",
+    alsoSpace: "The whole river", alsoSpaceWhy: "combined area without double counting and the annual animation.",
     alsoGauges: "The river today", alsoGaugesWhy: "the stage measured at the gauge on each end of this reach.",
     alsoMethod: "Method and limits", alsoMethodWhy: "how the water is measured, and the full validation table.",
 
     provHeading: "Where each number comes from",
     provMeasuredLabel: "Measured", provCalculatedLabel: "Worked out here", provMissingLabel: "No data",
     provMeasured: "Backscatter from ESA's Sentinel-1 radar, and the Sentinel-2 optical water it was validated against.",
-    provCalculated: "The water surface per stretch and per pass, and each stretch's score.",
+    provCalculated: "Water areas per cycle, corridor coverage and optical agreement metrics.",
     provMissing: "The stretches below, which are measured but not published.",
 
-    method: "Sentinel-1 GRD (VH), 12-day composites, 60 m. Validated against Sentinel-2 MNDWI. Height above drainage: MERIT Hydro. Permanent water: JRC Global Surface Water.",
+    method: "Sentinel-1 GRD (VH), 12-day composites, 60 m. Compared with Sentinel-2 MNDWI. Height above drainage: MERIT Hydro. Permanent water: JRC Global Surface Water.",
     credits: "Data from ESA (Copernicus), the JRC and INA. Open source.",
   },
 };
@@ -326,18 +405,24 @@ function drawChart(stretch) {
   const keep = document.getElementById("chartDesc");
   while (svg.lastChild && svg.lastChild !== keep) svg.removeChild(svg.lastChild);
 
-  const days = stretch.days || [];
-  const water = stretch.water_km2 || [];
-  const flood = stretch.flood_km2 || [];
-  if (days.length < 2) return;
-
-  const W = 760, H = 310, L = 58, R = 16, TOP = 16, B = 44;
+  const days = cycles.map(r => r.day);
+  const water = cycles.map(r => r.water);
+  const flood = cycles.map(r => r.flood);
+  const W = Math.max(240, svg.parentElement.clientWidth), H = 290, L = 55, R = 14, TOP = 26, B = 40;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   const plotW = W - L - R, plotH = H - TOP - B;
-  const top = Math.max(...water) * 1.08;
-  const x = (i) => L + (i * plotW) / (days.length - 1);
+  const measured = water.filter(Number.isFinite);
+  const top = Math.max(1,...measured) * 1.08;
+  const x = (i) => L + (i * plotW) / Math.max(1,days.length-1);
   const y = (v) => TOP + plotH - (v / top) * plotH;
 
+  const band = plotW / Math.max(1,days.length-1);
+  cycles.forEach((r,i) => {
+    if (!Number.isFinite(r.water)) {
+      const left = Math.max(L,x(i)-band/2);
+      svg.appendChild(el("rect",{x:left,width:Math.min(W-R,x(i)+band/2)-left,y:TOP,height:plotH,fill:"#d7e0e3"}));
+    }
+  });
   // Round gridlines, as on the front page. Quartering the data maximum
   // gave 457 / 914 / 1,370 / 1,827 - no reader marks a river at 914.
   const step = niceStep(top / 4);
@@ -352,17 +437,23 @@ function drawChart(stretch) {
     }, num(value)));
   }
   svg.appendChild(el("text", {
-    x: L + 4, y: TOP + 10, "text-anchor": "start",
+    x: L + 4, y: TOP - 8, "text-anchor": "start",
     fill: "var(--ink-faint)", "font-size": 13,
   }, t.axisKm2));
 
   const path = (values, dashed) => {
-    const points = values
-      .map((v, i) => (v === null || v === undefined ? null : `${x(i).toFixed(1)} ${y(v).toFixed(1)}`))
-      .filter(Boolean);
-    if (points.length < 2) return;
+    let d = "";
+    values.forEach((v,i) => {
+      if (!Number.isFinite(v)) return;
+      const join = Number.isFinite(values[i-1]);
+      d += (join ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1);
+      if (!join && !Number.isFinite(values[i+1]) && dashed) {
+        svg.appendChild(el("circle",{cx:x(i),cy:y(v),r:2.6,fill:"var(--evac)"}));
+      }
+    });
+    if (!d) return;
     const attrs = {
-      d: points.map((p, i) => `${i ? "L" : "M"}${p}`).join(" "),
+      d,
       fill: "none", stroke: dashed ? "var(--evac)" : "var(--accent)",
       "stroke-width": dashed ? 2 : 2.6, "stroke-linejoin": "round",
     };
@@ -373,12 +464,13 @@ function drawChart(stretch) {
   path(flood, true);
 
   for (let i = 0; i < days.length; i += 1) {
+    if (!Number.isFinite(water[i])) continue;
     svg.appendChild(el("circle", {
       cx: x(i), cy: y(water[i]), r: 2.6, fill: "var(--accent)",
     }));
   }
 
-  const GAP = 76;
+  const GAP = 92;
   const marks = [days.length - 1];
   for (let i = days.length - 2; i >= 0; i -= 1) {
     if (x(marks[marks.length - 1]) - x(i) >= GAP) marks.push(i);
@@ -386,12 +478,24 @@ function drawChart(stretch) {
   marks.reverse();
   for (const i of marks) {
     svg.appendChild(el("text", {
-      x: x(i), y: H - B + 20, "text-anchor": "middle",
+      x: x(i), y: H - B + 22, "text-anchor": i === days.length-1 ? "end" : "middle",
       fill: "var(--ink-faint)", "font-size": 13,
     }, dayLabel(days[i])));
   }
 
-  const lo = Math.min(...water), hi = Math.max(...water);
+  const guide = el("line",{y1:TOP,y2:H-B,stroke:"#0c3740","stroke-width":1.6,"stroke-dasharray":"4 3"});
+  svg.appendChild(guide);
+  moveGuide = i => {
+    guide.setAttribute("x1",x(i));
+    guide.setAttribute("x2",x(i));
+  };
+  svg.onclick = event => {
+    const rect = svg.getBoundingClientRect();
+    const fraction = ((event.clientX-rect.left)*W/rect.width-L)/plotW;
+    selectCycle(Math.round(Math.max(0,Math.min(1,fraction))*(days.length-1)));
+  };
+  if (!measured.length) { keep.textContent = t.unavailable; return; }
+  const lo = Math.min(...measured), hi = Math.max(...measured);
   document.getElementById("chartDesc").textContent = t.chartDesc(
     label(stretch), longDay(days[0]), longDay(days[days.length - 1]),
     num(lo), num(hi));
@@ -414,67 +518,172 @@ function drawWithheld(rows) {
   const list = document.getElementById("withheldList");
   list.replaceChildren(...rows.map((s) => {
     const li = document.createElement("li");
-    const why = s.iou === undefined || s.iou === null ? t.whyUnscored : t.whyLow;
+    const why = !Number.isFinite(s.iou) ? t.whyUnscored
+      : t.whyLow + (Number.isFinite(payload.skill_floor) ? " (" + num(payload.skill_floor,2) + ")" : "");
     li.textContent = t.withheldItem(label(s), why);
     return li;
   }));
   document.getElementById("withheld").hidden = rows.length === 0;
 }
 
-// A cycle covers the twelve days behind the date it is published under.
-function minusDays(iso, n) {
-  const d = new Date(iso + "T12:00:00");
-  d.setDate(d.getDate() - n);
-  return d.toISOString().slice(0, 10);
+const ui = id => document.getElementById(id);
+const cursor = ui("cursor");
+let cycles = [], selectedDay, active, historical, moveGuide = () => {};
+
+function dateLabel(day) {
+  return dayLabel(day) + " " + day.slice(0,4);
 }
 
-function daysSince(iso) {
-  const then = new Date(iso + "T12:00:00"), now = new Date();
-  return Math.max(0, Math.round((now - then) / 86400000));
+function since(day) {
+  const today = new Intl.DateTimeFormat("sv-SE", {timeZone:"America/Argentina/Buenos_Aires"}).format(new Date());
+  return Math.max(0, (Date.parse(today) - Date.parse(day)) / 86400000);
+}
+
+function windowLabel(row) {
+  return dateLabel(row.start) + " – " + dateLabel(row.day);
+}
+
+function measurement(s, day) {
+  const i = s.days.indexOf(day);
+  const obs = s.observation?.find(o => o.window_end === day);
+  const gap = s.gaps?.find(g => g.day === day);
+  const start = obs?.window_start || new Date(Date.parse(day) - ((payload.window_days || 12)-1)*86400000).toISOString().slice(0,10);
+  return {
+    day, start, water:i < 0 ? null : s.water_km2[i], flood:i < 0 ? null : s.flood_km2[i],
+    coverage:obs?.coverage ?? gap?.coverage, scenes:obs?.scenes ?? gap?.scenes,
+    acquisitions:obs?.acq_days || [], gap:!!gap,
+  };
+}
+
+function percent(v) {
+  return Number.isFinite(v) ? num(v*100,1) + " %" : "–";
+}
+
+function area(v) {
+  return Number.isFinite(v) ? num(v,1) : T[lang].unavailable;
+}
+
+function tableRow(body, cells) {
+  const row = document.createElement("tr");
+  for (const item of cells) {
+    const td = document.createElement("td");
+    if (typeof item === "string") td.textContent = item;
+    else td.appendChild(item);
+    row.appendChild(td);
+  }
+  body.appendChild(row);
+  return row;
+}
+
+function compare(day) {
+  const body = ui("allRows");
+  body.replaceChildren();
+  for (const s of payload.stretches) {
+    const r = measurement(s,day);
+    const link = document.createElement("a");
+    link.href = "#panel";
+    link.textContent = label(s);
+    link.onclick = () => {
+      chosen = s.key;
+      render(payload);
+      ui("panel").focus();
+    };
+    const row = tableRow(body,[link,area(r.water),area(r.flood),percent(r.coverage),
+      Number.isFinite(s.iou) ? num(s.iou,2) : "–"]);
+    if (s.key === chosen) row.className = "current";
+  }
+}
+
+function selectCycle(i) {
+  const r = cycles[i], t = T[lang];
+  selectedDay = r.day;
+  ui("cycle").value = r.day;
+  cursor.value = String(i);
+  ui("passDay").textContent = ui("compareDate").textContent = windowLabel(r);
+  ui("ageNote").textContent = t.ageNote(since(r.day));
+  ui("area").textContent = area(r.water) + (Number.isFinite(r.water) ? " km²" : "");
+  ui("outside").textContent = area(r.flood) + (Number.isFinite(r.flood) ? " km²" : "");
+  ui("coverage").textContent = percent(r.coverage);
+  ui("capture").textContent = Number.isFinite(r.scenes)
+    ? [t.scenes + " · " + r.scenes, r.acquisitions.map(dayLabel).join(", ")].filter(Boolean).join(" · ") : "";
+  ui("gap").textContent = r.gap && r.coverage < payload.min_coverage
+    ? t.minimum + " · " + percent(payload.min_coverage) : "";
+  cursor.setAttribute("aria-valuetext", [windowLabel(r), t.keyWater, ui("area").textContent, t.keyFlood, ui("outside").textContent].join(", "));
+  moveGuide(i);
+  compare(r.day);
+}
+
+function showCases() {
+  if (!active) return;
+  const t = T[lang];
+  const cases = historical?.rows?.filter(r => r.key === active.key) || [];
+  ui("caseBox").hidden = !cases.length;
+  ui("caseNote").textContent = historical === undefined ? "…" : cases.length ? t.caseHelp : historical ? t.noCases : t.caseError;
+  ui("caseRows").replaceChildren();
+  for (const r of cases) {
+    const c = r.current;
+    tableRow(ui("caseRows"),[dateLabel(r.optical_day),num(r.area_km2,2),num(c.optical_km2,2),
+      num(c.radar_km2,2),(c.bias_km2 > 0 ? "+" : "") + num(c.bias_km2,2),num(c.iou,3)]);
+  }
+}
+
+function showQuality(s) {
+  const t = T[lang];
+  const day = payload.skill?.day;
+  ui("reference").textContent = [
+    label(s), Number.isFinite(s.river_km) ? t.reachValue(num(s.river_km,1)) : "",
+    t.tuning, day ? longDay(day) : t.noScore,
+  ].filter(Boolean).join(" · ");
+  ui("score").textContent = Number.isFinite(s.iou) ? num(s.iou,2) : "–";
+  ui("omission").textContent = percent(Number.isFinite(s.recall) ? 1-s.recall : null);
+  ui("commission").textContent = percent(Number.isFinite(s.precision) ? 1-s.precision : null);
+  showCases();
 }
 
 function render(data) {
-  const t = T[lang];
   const stretches = data.stretches || [];
-  if (!stretches.length) return;
-  fillPicker(stretches);
-
-  const stretch = stretches.find((s) => s.key === chosen) || stretches[0];
-  chosen = stretch.key;
-
-  const days = stretch.days || [];
-  const water = stretch.water_km2 || [];
-  if (days.length) {
-    let lowAt = 0;
-    for (let i = 1; i < water.length; i += 1) if (water[i] < water[lowAt]) lowAt = i;
-    const last = water.length - 1;
-    document.getElementById("area").textContent = num(Math.round(water[last]));
-    document.getElementById("areaCap").textContent = t.areaCap;
-    const windowStart = minusDays(days[last], 11);
-    document.getElementById("ageNote").textContent = t.ageNote(daysSince(days[last]));
-    document.getElementById("areaNote").textContent = lowAt === last
-      ? t.areaNoteFlat(longDay(windowStart), longDay(days[last]))
-      : t.areaNote(longDay(windowStart), longDay(days[last]),
-                   num(Math.round(water[last] - water[lowAt])),
-                   num(Math.round(water[lowAt])), longDay(days[lowAt]));
-    document.getElementById("headline").hidden = false;
-
-    document.getElementById("reach").textContent =
-      t.reachValue(num(Math.round(stretch.river_km || 0)));
-    document.getElementById("passDay").textContent =
-      `${dayLabel(windowStart)} – ${dayLabel(days[last])}`;
-    document.getElementById("score").textContent =
-      stretch.iou === undefined ? "–" : num(stretch.iou, 2);
-    document.getElementById("meta").hidden = false;
-  }
-
-  document.getElementById("skillLine").textContent = stretch.iou === undefined ? ""
-    : t.skillLine(num(stretch.iou, 2), num(Math.round(stretch.recall * 100)),
-                  num(Math.round(stretch.precision * 100)));
-
-  drawChart(stretch);
   drawWithheld(data.withheld || []);
+  if (!stretches.length) return;
+  active = stretches.find(s => s.key === chosen) || stretches[0];
+  chosen = active.key;
+  fillPicker(stretches);
+  // Keep the same calendar when switching reaches, including withheld cycles.
+  const available = stretches.flatMap(s => [...s.days, ...(s.gaps || []).map(g => g.day)]);
+  if (!available.length) return;
+  const sorted = [...new Set(available)].sort();
+  cycles = [];
+  for (let d = Date.parse(sorted[0]); d <= Date.parse(sorted.at(-1)); d += (data.window_days || 12)*86400000) {
+    cycles.push(measurement(active,new Date(d).toISOString().slice(0,10)));
+  }
+  ui("panel").hidden = ui("quality").hidden = ui("compare").hidden = false;
+  ui("cycle").replaceChildren(...cycles.map(r => new Option(windowLabel(r),r.day)));
+  cursor.max = String(cycles.length-1);
+  const csv = ["reach,window_start,window_end,water_km2,outside_km2,coverage_fraction,scenes,acquisition_dates,status"];
+  for (const r of cycles) {
+    csv.push([chosen,r.start,r.day,r.water,r.flood,r.coverage,r.scenes,r.acquisitions.join("|"),
+      Number.isFinite(r.water) ? "measured" : r.gap ? "gap" : "unavailable"].join(","));
+  }
+  ui("export").href = "data:text/csv;charset=utf-8," + encodeURIComponent(csv.join("\r\n"));
+  ui("export").download = "sentinel-1-" + chosen + ".csv";
+  showQuality(active);
+  drawChart(active);
+  const i = cycles.findIndex(r => r.day === selectedDay);
+  selectCycle(i < 0 ? cycles.length-1 : i);
 }
+
+cursor.oninput = () => selectCycle(+cursor.value);
+ui("cycle").onchange = () => selectCycle(ui("cycle").selectedIndex);
+ui("latest").onclick = () => selectCycle(cycles.length-1);
+function resizePlot() {
+  if (active && cycles.length) { drawChart(active); moveGuide(+cursor.value); }
+}
+if ("ResizeObserver" in window) new ResizeObserver(resizePlot).observe(ui("chart").parentElement);
+else window.addEventListener("resize",resizePlot);
+
+fetch("data/radar_cases.json", {cache:"no-cache"})
+  .then(r => r.ok ? r.json() : null)
+  .then(data => { historical = data; showCases(); })
+  .catch(() => { historical = null; showCases(); });
 
 document.getElementById("pick").addEventListener("change", (event) => {
   chosen = event.target.value;
