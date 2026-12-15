@@ -4,6 +4,8 @@
 
 ![Detección exclusiva del radar según cobertura previa y fecha](rates.svg)
 
+[Mapas de confianza por cobertura, ángulo, conexión y repetición](../vh-confidence/README.md)
+
 ## Cómo interpretar los porcentajes
 
 Fuera de la máscara permanente, se tomó la superficie donde Sentinel‑2 no indicó agua y se calculó qué proporción clasificó como agua Sentinel‑1. El denominador cambia con la clase. Las áreas suman observaciones de ocho fechas y pueden contar un lugar varias veces.
