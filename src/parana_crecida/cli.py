@@ -1424,12 +1424,13 @@ def export(
             # measurement, and on the day a method changes that is the
             # old method's number under the new method's heading.
             surface = export_floodwater(result, out_dir=out, store=store)
+            # The verdict reads the front from track.json.
+            ahead = export_track(store, result, out_dir=out, today=today)
             exported = export_river_today(store, loaded, result, out_dir=out, today=today)
             wave = export_wave(store, result, out_dir=out, today=today)
             drivers = export_drivers(store, result, out_dir=out, today=today)
             water = export_flooded(store, result, out_dir=out, today=today)
             river = export_river_stage(store, result, out_dir=out, today=today)
-            ahead = export_track(store, result, out_dir=out, today=today)
             tables = export_csv(store, result, out_dir=out, today=today)
             cloud = export_area_stage(result, out_dir=out)
             people = export_exposure(result, out_dir=out)

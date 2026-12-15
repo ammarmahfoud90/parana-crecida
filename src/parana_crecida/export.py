@@ -265,6 +265,7 @@ def export_wave(
         nodes,
         window_days=window_days or WINDOW_DAYS,
         today=today,
+        suspect=result.suspect,
         travel_times=load_table(travel_times_path or DEFAULT_TABLE),
     )
     payload = build_payload(analysis, now=now)
@@ -406,7 +407,8 @@ def export_track(
         )
 
     clim = Climatology.load(climatology_path or Path("data/climatology_parana.json"))
-    payload = tr.payload(tr.build(store, clim, today=today), today=today)
+    front = tr.build(store, clim, today=today, suspect=result.suspect)
+    payload = tr.payload(front, today=today)
     payload["generated_at"] = (now or datetime.now(DEFAULT_TZ)).isoformat(
         timespec="seconds"
     )

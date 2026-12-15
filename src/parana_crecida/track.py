@@ -281,6 +281,7 @@ def build(
     rows: list[dict] | None = None,
     window_days: int = WINDOW_DAYS,
     today: date | None = None,
+    suspect: set[tuple[str, str]] | None = None,
 ) -> Track:
     """The wave now in the river, and where its crest is due."""
     today = today or date.today()
@@ -298,7 +299,9 @@ def build(
         # asked about a past date sees the whole record after it too - and
         # anchors on a flood that had not happened yet.
         values = [
-            v for v in store.series(node.series_id, since=start) if v.day <= today
+            v for v in store.series(node.series_id, since=start)
+            if v.day <= today
+            and (not suspect or (node.series_id, v.day.isoformat()) not in suspect)
         ]
         state = gauge_state(
             node.series_id, gauge.label, node.river_km, values, clim

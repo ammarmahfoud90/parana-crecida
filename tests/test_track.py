@@ -329,3 +329,15 @@ def test_the_projection_beats_having_no_travel_times_at_all():
         f"{SKILL['baseline_median_error_days']} d - the travel times are "
         "adding nothing"
     )
+
+
+def test_front_ignores_a_flagged_spike_only_at_its_gauge():
+    start = date(2026, 9, 1)
+    series = ramp(start, [1.0] * 20 + [78.91] + [1.0] * 9)
+    result = tk.build(
+        FakeStore({A: series, B: series}), FakeClim(), nodes=NODES, rows=LEGS,
+        today=date(2026, 9, 30), suspect={(A, "2026-09-21")},
+    )
+    peaks = {s.series_id: s.peak_value for s in result.states}
+    assert peaks[A] == 1.0
+    assert peaks[B] > 1.0

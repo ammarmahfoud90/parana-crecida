@@ -80,6 +80,7 @@ def analyse(
     window_days: int = WINDOW_DAYS,
     today: date | None = None,
     travel_times: list[dict[str, object]] | None = None,
+    suspect: set[tuple[str, str]] | None = None,
 ) -> WaveAnalysis:
     """Detect crests, attach travel times, and frame the plotting window.
 
@@ -95,7 +96,12 @@ def analyse(
     gauges: list[GaugeWave] = []
 
     for node in nodes:
-        full = store.series(node.series_id)
+        # Filter before smoothing. One bad reading can create a crest days away.
+        full = [
+            v for v in store.series(node.series_id)
+            if v.day <= today
+            and (not suspect or (node.series_id, v.day.isoformat()) not in suspect)
+        ]
         if not full:
             log.warning("no data for %s; leaving it out of the wave view", node.name)
             continue

@@ -229,3 +229,24 @@ def test_no_frozen_table_means_no_travel_times_rather_than_wrong_ones(store, cli
     result = analyse(store, clim, NODES, today=TODAY, travel_times=[])
     assert result.legs == []
     assert result.celerity is None
+
+
+def test_flagged_spike_is_removed_before_crest_detection(tmp_path, clim):
+    cache = SeriesCache(tmp_path / "spike")
+    values = wave_series(90)
+    day = values[40].day
+    values[40] = DailyValue(day=day, value=78.91)
+    cache.write(UPSTREAM, values)
+    with Store(":memory:") as db:
+        db.load_gauges()
+        db.load_observations(cache, [UPSTREAM])
+        raw = analyse(db, clim, NODES[:1], today=TODAY, travel_times=[])
+        clean = analyse(
+            db, clim, NODES[:1], today=TODAY, travel_times=[],
+            suspect={(UPSTREAM, day.isoformat())},
+        )
+        assert raw.gauges[0].crests
+        assert not clean.gauges[0].crests
+        assert len(clean.gauges[0].values) == 89
+        assert 78.91 not in clean.gauges[0].values
+        assert db.series(UPSTREAM)[40].value == 78.91
