@@ -570,8 +570,8 @@ function minusDays(iso, n) {
 }
 
 function daysSince(iso) {
-  const then = new Date(iso + "T12:00:00"), now = new Date();
-  return Math.max(0, Math.round((now - then) / 86400000));
+  const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "America/Argentina/Buenos_Aires" }).format(new Date());
+  return Math.max(0, (Date.parse(today) - Date.parse(iso)) / 86400000);
 }
 
 function renderVerdict(v) {
@@ -661,7 +661,7 @@ function render(data) {
 
   document.getElementById("lastDay").textContent = longDate(data.last_data_day);
   const fresh = document.getElementById("fresh");
-  const age = data.data_age_days;
+  const age = data.last_data_day ? daysSince(data.last_data_day) : null;
   if (age !== null && age !== undefined && age > 1) {
     fresh.textContent = t.stale(age);
     // Three days, the same threshold `crecida freshness` fails CI on. They

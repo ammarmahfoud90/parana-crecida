@@ -403,7 +403,7 @@ const T = {
     loopCaptionFlat: "El río entero, una ventana de doce días por cuadro. El azul es el cauce permanente; el naranja es el agua medida más allá de él.",
     loopAlt: "Animación del río Paraná desde Puerto Iguazú hasta Villa Constitución, un cuadro cada doce días a lo largo de un año. El cauce permanente en azul y el agua detectada por radar en naranja.",
     stillAlt: (when) => `El río Paraná en la ventana ${when}: cauce permanente en azul, agua detectada más allá de él en naranja.`,
-    playLoop: "Reproducir la animación", pauseLoop: "Pausar la animación",
+    playLoop: "Reproducir la animación", pauseLoop: "Ver la ventana seleccionada",
     scrubLabel: "Ventana de doce días",
     scrubUnit: "km² medidos",
     scrubNone: "sin cifra",
@@ -434,12 +434,12 @@ const T = {
     limitUrbanName: "Superficies lisas",
     limitWindowName: "Doce días, no un instante",
     limitDeltaName: "El Delta",
-    limitFloorName: "Un piso",
-    limitTrees: "El radar no ve el agua bajo los árboles. En banda C la señal rebota en la copa, así que el monte y el humedal inundados se leen como tierra. Cuánta agua hay bajo la vegetación no está medido, porque el óptico tampoco la ve. Ningún umbral la recupera.",
+    limitFloorName: "El error puede ir en ambos sentidos",
+    limitTrees: "La vegetación puede ocultar agua tanto al radar como al sensor óptico. La comparación entre ambos deja incertidumbre sobre el área inundada bajo las copas.",
     limitWindow: "Cada punto son doce días. La franja que ve el satélite es más angosta que este tramo de río, así que una imagen del río entero necesita una vuelta completa.",
     limitDelta: "El Delta no publica número. En la fecha de validación no hubo escena óptica limpia sobre el tramo, así que la máscara nunca se pudo puntuar ahí: no se sabe que esté mal, pero tampoco que esté bien.",
     limitUrban: "Las superficies lisas y secas también se leen como agua: asfalto, suelo desnudo húmedo y, en una pasada, una ciudad entera cerca de Posadas. No hay máscara de zonas urbanas todavía.",
-    limitFloor: "Todos los números de esta página son un piso, no un total.",
+    limitFloor: "Fuera del agua permanente, el radar detectó más superficie que la referencia óptica en algunos casos y menos en otros.",
 
     alsoHeading: "Más sobre la superficie de agua",
     alsoFlood: "Superficie, tramo por tramo",
@@ -447,7 +447,7 @@ const T = {
     alsoMap: "El mapa animado",
     alsoMapWhy: "las mismas ventanas sobre el fondo satelital, tramo por tramo.",
     alsoGauges: "El río hoy",
-    alsoGaugesWhy: "la altura medida en cada estación del INA, la verdad de terreno detrás de todo esto.",
+    alsoGaugesWhy: "las alturas medidas por el INA permiten seguir la evolución del nivel en cada estación. Para evaluar la extensión hace falta una referencia espacial.",
 
     provHeading: "De dónde sale cada número",
     provLead: "Nada en esta página es un número escrito a mano: cada cifra se lee de los datos publicados, que se pueden descargar.",
@@ -460,7 +460,7 @@ const T = {
     placeCode: "Código abierto",
     placeData: "Método y datos",
     colViews: "Vistas", colSurface: "Superficie", colRiver: "El río",
-    colSkill: "Puntaje", colWave: "La onda de crecida", colDrivers: "Lluvia y ENSO",
+    colSkill: "Puntaje", colWave: "La onda de crecida", colDrivers: "Lluvia y caudales",
     backTop: "Volver arriba",
     method: "Sentinel-1 GRD (VH), compuestos de 12 días, 60 m. Validado contra Sentinel-2 MNDWI. Altura sobre el drenaje: MERIT Hydro. Agua permanente: JRC Global Surface Water.",
     credits: "Datos de la ESA (Copernicus), el JRC y el INA.",
@@ -563,7 +563,7 @@ const T = {
     loopCaptionFlat: "The whole river, one twelve-day window per frame. The blue is the permanent channel; the orange is the water measured beyond it.",
     loopAlt: "Animation of the Paraná from Puerto Iguazú to Villa Constitución, one frame every twelve days across a year. The permanent channel in blue and radar-detected water in orange.",
     stillAlt: (when) => `The Paraná in the window ${when}: permanent channel in blue, water detected beyond it in orange.`,
-    playLoop: "Play the animation", pauseLoop: "Pause the animation",
+    playLoop: "Play the animation", pauseLoop: "Show selected window",
     scrubLabel: "Twelve-day window",
     scrubUnit: "km² measured",
     scrubNone: "no figure",
@@ -594,12 +594,12 @@ const T = {
     limitUrbanName: "Smooth surfaces",
     limitWindowName: "Twelve days, not an instant",
     limitDeltaName: "The Delta",
-    limitFloorName: "A floor",
-    limitTrees: "Radar does not see water under trees. At C band the signal bounces off the canopy, so flooded forest and wetland read as land. How much water sits under vegetation is unmeasured, because optical cannot see it either. No threshold recovers it.",
+    limitFloorName: "Errors can go both ways",
+    limitTrees: "Vegetation can obscure water in both radar and optical images. Comparing them leaves uncertainty about flooded area under the canopy.",
     limitWindow: "Each point is twelve days. The satellite's swath is narrower than this run of river, so a picture of the whole river needs a full repeat cycle.",
     limitDelta: "The Delta publishes no figure. On the validation date there was no clear optical scene over the stretch, so the mask could never be scored there: it is not known to be wrong, but it is not known to be right either.",
     limitUrban: "Smooth dry surfaces read as water too: tarmac, damp bare soil, and on one pass an entire city near Posadas. There is no settlement mask yet.",
-    limitFloor: "Every number on this page is a floor, not a total.",
+    limitFloor: "Outside permanent water, radar detected more area than the optical reference in some cases and less in others.",
 
     alsoHeading: "More on the water surface",
     alsoFlood: "Surface, stretch by stretch",
@@ -607,7 +607,7 @@ const T = {
     alsoMap: "The animated map",
     alsoMapWhy: "the same windows over the satellite backdrop, stretch by stretch.",
     alsoGauges: "The river today",
-    alsoGaugesWhy: "the stage measured at each INA gauge, the ground truth behind all of this.",
+    alsoGaugesWhy: "INA readings track changes in stage at each gauge. Assessing the extent requires a spatial reference.",
 
     provHeading: "Where each number comes from",
     provLead: "No number on this page is typed by hand: each figure is read from the published data, which can be downloaded.",
@@ -620,7 +620,7 @@ const T = {
     placeCode: "Open source code",
     placeData: "Method and data",
     colViews: "Views", colSurface: "Surface", colRiver: "The river",
-    colSkill: "Score", colWave: "The flood wave", colDrivers: "Rain and ENSO",
+    colSkill: "Score", colWave: "The flood wave", colDrivers: "Rainfall and discharge",
     backTop: "Back to top",
     method: "Sentinel-1 GRD (VH), 12-day composites, 60 m. Validated against Sentinel-2 MNDWI. Height above drainage: MERIT Hydro. Permanent water: JRC Global Surface Water.",
     credits: "Data from ESA (Copernicus), the JRC and INA.",
@@ -975,6 +975,16 @@ const still = document.getElementById("still");
 const scrub = document.getElementById("scrub");
 let loopRunning = true;
 
+// A GIF exposes no playback clock. Only label a loaded, selected still.
+function showReadout(visible) {
+  const visibility = visible ? "visible" : "hidden";
+  document.getElementById("scrubWhen").style.visibility = visibility;
+  document.getElementById("scrubKm").parentElement.style.visibility = visibility;
+}
+showReadout(false);
+still.addEventListener("load", () => showReadout(!loopRunning && !still.hidden));
+still.addEventListener("error", () => showReadout(false));
+
 function labelToggle() {
   const label = loopRunning ? T[lang].pauseLoop : T[lang].playLoop;
   loopToggle.textContent = label;
@@ -982,8 +992,17 @@ function labelToggle() {
 }
 
 function freezeLoop() {
-  // A GIF cannot be paused, so the first frame is painted to a canvas and
-  // the canvas is shown in its place.
+  const shown = showFrame(Number(scrub.value));
+  showReadout(false);
+  if (shown && shown.frame.still) {
+    still.alt = T[lang].stillAlt(shown.when);
+    still.hidden = false;
+    loopImg.hidden = true;
+    loopFrame.hidden = true;
+    if (still.getAttribute("src") !== shown.frame.still) still.src = shown.frame.still;
+    else showReadout(still.complete && still.naturalWidth > 0);
+  }
+  // Without frame metadata, freeze the GIF without displaying a measurement.
   const w = loopImg.naturalWidth, h = loopImg.naturalHeight;
   if (w && h && still.hidden) {
     loopFrame.width = w;
@@ -998,6 +1017,7 @@ function freezeLoop() {
 }
 
 function runLoop() {
+  showReadout(false);
   loopFrame.hidden = true;
   still.hidden = true;
   loopImg.hidden = false;
@@ -1012,8 +1032,10 @@ function settleLoop() {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) freezeLoop();
   else runLoop();
 }
-if (loopImg.complete) settleLoop();
-else loopImg.addEventListener("load", settleLoop);
+settleLoop();
+loopImg.addEventListener("load", () => {
+  if (!loopRunning && still.hidden) freezeLoop();
+});
 
 // The one thing a reader can do here: hold one window still. Each frame is
 // shown with the whole-river figure published for that same window, read
@@ -1046,17 +1068,7 @@ function showFrame(index) {
   return { frame, when };
 }
 
-scrub.addEventListener("input", () => {
-  const shown = showFrame(Number(scrub.value));
-  if (!shown) return;
-  if (loopRunning) freezeLoop();
-  if (!shown.frame.still) return;
-  still.src = shown.frame.still;
-  still.alt = T[lang].stillAlt(shown.when);
-  still.hidden = false;
-  loopImg.hidden = true;
-  loopFrame.hidden = true;
-});
+scrub.addEventListener("input", freezeLoop);
 
 function describeFilm(data) {
   const frames = data.frames || [];
@@ -1073,6 +1085,7 @@ function describeFilm(data) {
   scrub.disabled = false;
   const at = still.hidden ? frames.length - 1 : Number(scrub.value);
   showFrame(at);
+  if (!loopRunning) freezeLoop();
 }
 
 for (const b of document.querySelectorAll(".langs button")) {
