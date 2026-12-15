@@ -99,7 +99,7 @@ def evaluate(end):
     a = np.concatenate(parts)
     # Request the regional reducer's actual overlap weights just for boundary
     # pixels. Interior detections contribute their full ellipsoidal area.
-    pos = ee.Image.pixelCoordinates(native)
+    pos = ee.Image.pixelCoordinates(native).floor()
     idx = pos.select("y").subtract(first).multiply(w).add(pos.select("x")).subtract(col).toInt()
     edge_mask = mask.And(edge).selfMask()
     grouped = (edge_mask.multiply(ee.Image.pixelArea()).rename("m2")

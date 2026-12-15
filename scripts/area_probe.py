@@ -40,7 +40,7 @@ def evaluate(end):
     edge = ee.Image.constant(1).clip(region.buffer(-160, 1)).unmask(0,False).Not()
     image = image.addBands(edge.rename("edge").toByte()).addBands(
         ee.Image.pixelArea().rename("area").toDouble())
-    pos = ee.Image.pixelCoordinates(native)
+    pos = ee.Image.pixelCoordinates(native).floor()
     idx = pos.select("y").subtract(first).multiply(w).add(pos.select("x")).subtract(col).toInt()
     image = image.addBands(idx.rename("idx"))
     parts = []
@@ -54,7 +54,7 @@ def evaluate(end):
     a = np.concatenate(parts)
     # Request the regional reducer's actual overlap weights just for boundary
     # pixels. Interior detections contribute their full ellipsoidal area.
-    pos = ee.Image.pixelCoordinates(native)
+    pos = ee.Image.pixelCoordinates(native).floor()
     idx = pos.select("y").subtract(first).multiply(w).add(pos.select("x")).subtract(col).toInt()
     edge_mask = mask.And(edge).selfMask()
     grouped = (edge_mask.multiply(ee.Image.pixelArea()).rename("m2")
@@ -62,10 +62,6 @@ def evaluate(end):
                    ee.Reducer.sum().group(groupField=1,groupName="id"),
                    region,fl.AREA_SCALE_M,maxPixels=1e10).getInfo()["groups"])
     weights = a["area"].copy()
-    print("DEBUG",w,h, a["idx"][0,0],a["idx"][-1,-1],str(grouped[:3]),sum(g["sum"] for g in grouped))
-    print("EDGE",np.count_nonzero((a["water"]>0)&(a["perm"]==0)&(a["edge"]>0)),np.where(((a["water"]>0)&(a["perm"]==0)&(a["edge"]>0)).ravel())[0][:5])
-    print("LOCAL",a["idx"].ravel()[int(grouped[0]["id"])])
-    print("ACTIVE",sum(a["water"].flat[int(g["id"])]>0 and a["perm"].flat[int(g["id"])]==0 for g in grouped))
     weights[a["edge"]>0] = 0
     for group in grouped:
         index = int(group["id"])
@@ -76,6 +72,8 @@ def evaluate(end):
     full = a["area"][active].sum()/1e6
     total = weights[active].sum()/1e6
     target = fw.area_km2(region,mask)
+    if abs(total-target) > .001:
+        raise ValueError((total,target))
     print("BALANCE",json.dumps([end,full,total,target,len(grouped)]),flush=True)
 
 
