@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Imbue:opsz,wght@10..100,400&family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="gauges.css">
 <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -27,16 +28,8 @@
       <button type="button" data-lang="en" aria-pressed="false">EN</button>
     </div>
 </header>
-<div class="strip" aria-hidden="true">
-  <div><img src="media/basemap/la_paz_parana.webp" width="1745" height="2048" alt="" decoding="async"></div>
-  <div class="f1"></div>
-  <div><img src="media/basemap/corrientes_goya.webp" width="806" height="2048" alt="" decoding="async"></div>
-  <div><img src="media/basemap/libertador_posadas.webp" width="2048" height="1848" alt="" decoding="async"></div>
-  <div class="f2"></div>
-  <div><img src="media/basemap/parana_villa_constitucion.webp" width="864" height="2048" alt="" decoding="async"></div>
-</div>
 <div class="wrap">
-  <div class="pagehead">
+  <div class="gauge-title">
     <h1 data-t="title"></h1>
     <p class="sub" data-t="subtitle"></p>
   </div>
@@ -50,6 +43,39 @@
   </p>
 
   <div id="error" class="err" role="alert" hidden></div>
+
+  <section class="hydro" id="hydro" aria-labelledby="hydroTitle" tabindex="-1">
+    <div class="hydro-head">
+      <h2 id="hydroTitle" data-t="hydroTitle"></h2>
+      <a id="downloadSeries" hidden download="parana.csv" data-t="hydroCsv"></a>
+    </div>
+    <p id="hydroMessage" role="status" data-t="hydroLoading"></p>
+    <div id="hydroBody" hidden>
+      <div class="hydro-controls">
+        <label><span data-t="hydroGauge"></span><select id="hydroGauge"></select></label>
+        <label><span data-t="hydroCompare"></span><select id="hydroCompare"><option value="" data-t="hydroSingle"></option></select></label>
+        <div class="periods" role="group" data-t-aria="hydroWindow">
+          <button type="button" data-days="30" data-t="hydro30"></button>
+          <button type="button" data-days="90" data-t="hydro90"></button>
+          <button type="button" data-days="180" data-t="hydro180"></button>
+        </div>
+      </div>
+      <div class="hydro-layout">
+        <div class="hydro-plot">
+          <div id="hydroKeys"></div>
+          <svg id="hydroChart" role="img" aria-labelledby="hydroDesc"></svg>
+          <input type="range" id="hydroCursor" min="0" step="1" data-t-aria="hydroDate">
+          <div class="hydro-limits"><span id="hydroStart"></span><span id="hydroEnd"></span></div>
+        </div>
+        <aside>
+          <div id="hydroReadout" aria-live="polite"></div>
+          <button type="button" id="hydroLatest" data-t="hydroLatest"></button>
+        </aside>
+      </div>
+      <p class="hydro-note" data-t="hydroNote"></p>
+      <p class="hydro-note" id="hydroContext"></p>
+    </div>
+  </section>
 
   <section class="verdict" id="verdict" hidden aria-labelledby="verdictState">
     <p class="state" id="verdictState"></p>
@@ -105,6 +131,7 @@
   </footer>
 </div>
 
+<script src="hydro.js"></script>
 <script>
 "use strict";
 
@@ -113,6 +140,28 @@
 // language is a change here and nowhere else.
 const T = {
   es: {
+    hydroTitle: "Hidrograma por estación",
+    hydroLoading: "Cargando series diarias…",
+    hydroError: "No se pudo cargar el historial. Consultá las lecturas más abajo.",
+    hydroGauge: "Estación",
+    hydroCompare: "Comparar por percentil",
+    hydroSingle: "Solo altura en metros",
+    hydroWindow: "Período",
+    hydroDate: "Fecha de lectura",
+    hydroLatest: "Ir al último día",
+    hydroCsv: "Descargar CSV ↓",
+    hydroNote: "El percentil compara la altura con los registros históricos de esa estación para esa fecha del año. P90 significa que la altura igualó o superó aproximadamente el 90 % de esos registros.",
+    hydroRelative: "Las estaciones tienen referencias de altura distintas. Las dos curvas muestran percentiles. Los cortes indican días sin percentil.",
+    hydroAbsolute: "Altura diaria del INA en metros. Los cortes indican días sin lectura. Los umbrales disponibles son los publicados actualmente para la estación.",
+    hydroOpen: "Ver hidrograma ↗",
+    hydroAlert: "Alerta",
+    hydroEvac: "Evacuación",
+    hydroRank: "Percentil histórico",
+    hydroLevel: "Altura (m)",
+    hydroRecord: "Máximo histórico",
+    hydro30: "30 días",
+    hydro90: "90 días",
+    hydro180: "180 días",
     alsoHeading: "Más sobre el registro de las estaciones",
     alsoWave: "La onda",
     alsoWaveWhy: "cómo viaja un pico río abajo, y los tiempos de viaje medidos entre estaciones.",
@@ -197,6 +246,28 @@ const T = {
     credits: "Fuente: Instituto Nacional del Agua (INA), Argentina. Código abierto.",
   },
   en: {
+    hydroTitle: "Station hydrograph",
+    hydroLoading: "Loading daily series…",
+    hydroError: "History unavailable. See readings below.",
+    hydroGauge: "Station",
+    hydroCompare: "Compare by percentile",
+    hydroSingle: "Level in metres only",
+    hydroWindow: "Period",
+    hydroDate: "Reading date",
+    hydroLatest: "Go to last day",
+    hydroCsv: "Download CSV ↓",
+    hydroNote: "Percentiles compare the level with historical readings at that station for the same time of year. P90 means the level equalled or exceeded roughly 90% of those readings.",
+    hydroRelative: "Gauges have different local datums. Both curves show percentiles. Gaps indicate missing percentiles.",
+    hydroAbsolute: "Daily INA level in metres. Gaps indicate missing readings. Available thresholds are the ones currently published for this gauge.",
+    hydroOpen: "View hydrograph ↗",
+    hydroAlert: "Alert",
+    hydroEvac: "Evacuation",
+    hydroRank: "Historical percentile",
+    hydroLevel: "Level (m)",
+    hydroRecord: "Record high",
+    hydro30: "30 days",
+    hydro90: "90 days",
+    hydro180: "180 days",
     alsoHeading: "More from the gauge record",
     alsoWave: "The wave",
     alsoWaveWhy: "how a crest travels downstream, and the measured travel times between gauges.",
@@ -317,6 +388,7 @@ function setLang(next) {
     b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
   }
   if (payload) render(payload);
+  if (window.hydroPanel) window.hydroPanel.translate();
 }
 
 function whole(value) {
@@ -394,6 +466,14 @@ function gaugeItem(g) {
   name.className = "name";
   name.textContent = g.name;
   left.appendChild(name);
+  if (window.hydroPanel?.has(g.series_id)) {
+    const link = document.createElement("a");
+    link.href = "#hydro";
+    link.className = "hydro-link";
+    link.textContent = t.hydroOpen;
+    link.addEventListener("click", () => window.hydroPanel.select(g.series_id));
+    left.appendChild(link);
+  }
 
   const tags = document.createElement("div");
   tags.className = "tags";
@@ -610,6 +690,7 @@ function render(data) {
 }
 
 function fail(message) {
+  document.getElementById("hydro").hidden = true;
   const box = document.getElementById("error");
   box.textContent = message;
   box.hidden = false;
@@ -629,6 +710,8 @@ fetch("data/river_today.json", { cache: "no-cache" })
   .then((data) => {
     payload = data;
     render(data);
+    if (window.hydroPanel) window.hydroPanel.load(data);
+    else document.getElementById("hydro").hidden = true;
   })
   .catch((err) => fail("No se pudieron cargar los datos / could not load data: " + err.message));
 </script>

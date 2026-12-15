@@ -1,0 +1,69 @@
+/* Station dashboard */
+body { background:#f4f7f7; color:#102f36; }
+.wrap { padding:0 max(4%, (100% - 1320px)/2); }
+.gauge-title,.hydro-head,.hydro-controls,.periods,#hydroKeys,.hydro-limits {
+  display:flex; align-items:center; gap:12px 20px; flex-wrap:wrap;
+}
+.gauge-title { margin:28px 0 18px; align-items:baseline; }
+.gauge-title h1 { margin:0; font:normal clamp(36px,3.6vw,54px)/1.1 Georgia,serif; letter-spacing:-.04em; }
+.gauge-title p { margin:0; font-size:16px; color:#486267; }
+#content .notice { font-size:14px; padding:14px 18px; background:#e5eeee; border-radius:12px; margin-bottom:18px; }
+.hydro,#verdict,#tally,.gauges li.gauge { border-radius:16px; overflow:hidden; }
+.hydro {
+  padding:clamp(16px,2vw,32px); background:white; border:1px solid #dae6e6;
+  margin:0 0 26px; box-shadow:0 4px 16px #13363708; scroll-margin:12px;
+}
+.hydro-head,.hydro-limits { justify-content:space-between; }
+.hydro h2 { font:600 clamp(21px,2vw,30px)/1.2 var(--text); margin:0; letter-spacing:-.035em; }
+.hydro a,.hydro-link { color:#006c62; font-size:14px; font-weight:600; }
+.hydro-controls { align-items:end; margin:22px 0; }
+.hydro-controls label { flex:1 1 190px; min-width:0; font:600 14px var(--text); }
+.hydro select,.hydro button { cursor:pointer; color:#153c41; font:600 15px var(--text); }
+.hydro select {
+  display:block; width:100%; margin-top:6px; border:1px solid #cadcdc;
+  background:#f8fbfb; border-radius:10px; height:46px; padding:0 10px;
+}
+.periods { background:#edf3f3; gap:0; padding:4px; border-radius:24px; }
+.hydro button { background:none; border:none; padding:10px 15px; border-radius:22px; }
+.periods button[aria-pressed=true] { color:white; background:#006e65; }
+.hydro button:hover { color:white; background:#103b40; }
+.hydro-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(240px,26%); gap:26px; }
+.hydro-plot { min-width:0; align-self:center; }
+#hydroKeys { gap:6px 15px; font-size:14px; }
+#hydroKeys span { border-left:4px solid; padding-left:7px; }
+#hydroChart { display:block; margin:10px 0; width:100%; cursor:crosshair; font:12px var(--text); fill:#425960; }
+#hydroCursor { width:calc(100% - 44px); height:32px; margin:0 0 0 37px; accent-color:#00766b; cursor:pointer; }
+.hydro-limits,.hydro-note { color:#435e64; font-size:14px; }
+.hydro aside { border-radius:12px; background:#e2f3ed; padding:20px; font-size:15px; }
+#hydroReadout div { display:grid; gap:4px; margin-top:12px; border-top:1px solid #b8d9cf; padding-top:10px; }
+#hydroReadout div span:first-child { font-weight:600; color:#006960; }
+#hydroReadout div+div span:first-child { color:#6635a6; }
+#hydroReadout b { font-size:clamp(25px,2.3vw,36px); line-height:1.2; letter-spacing:-.035em; }
+#hydroReadout small { color:#415957; font-size:13px; }
+#hydroLatest { border:1px solid #89b5ab; margin-top:16px; font-size:14px; }
+.hydro-note { margin:14px 0 0; max-width:100ch; }
+.hydro-note+.hydro-note { margin-top:4px; }
+#verdict { background:#0c3740; color:white; }
+#verdict .state { max-width:46ch; }
+#tally { gap:1px; background:#dce7e7; }
+#tally div,.gauges li.gauge { background:white; }
+ul.gauges { gap:12px; }
+.gauges li.gauge { border:1px solid #dce7e7; }
+.hydro-link { display:inline-block; padding:6px 0; }
+@media(max-width:820px) {
+  .hydro-layout { grid-template-columns:1fr; gap:14px; }
+  .periods { width:100%; }
+  .periods button { flex:1; font-size:14px; padding:10px 4px; }
+  .hydro-controls label { flex-basis:40%; }
+  .hydro-controls { gap:12px; }
+  .hydro aside { padding:14px; }
+  .hydro-limits { font-size:12px; gap:4px; }
+  #tally div { padding:14px; }
+}
+@media(max-width:540px) {
+  .hydro-controls label { flex-basis:100%; }
+  .wrap { padding:0 3%; }
+  .gauge-title { gap:6px; margin-top:18px; }
+  .hydro-head { gap:6px; }
+  .periods button { font-size:13px; }
+}
