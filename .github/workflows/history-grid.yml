@@ -1,29 +1,17 @@
 name: Historical Corrientes Goya VH grid
 on:
   workflow_dispatch:
+    inputs:
+      domain:
+        type: choice
+        options: [full, fixed68]
+        default: full
   push:
     branches: [main]
     paths: ['.github/workflows/history-grid.yml', 'scripts/history_grid.py']
 permissions:
   contents: read
 jobs:
-  stages:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: python -m pip install -e packages/ina-a5 -e .
-      - uses: actions/cache/restore@v4
-        with:
-          path: cache
-          key: history-${{ github.run_id }}
-          restore-keys: series-cache-
-          fail-on-cache-miss: true
-      - run: python -c 'from scripts.stage_inputs import main, date; main(date(2015, 12, 15))'
   evaluate:
     strategy:
       fail-fast: false
@@ -42,6 +30,7 @@ jobs:
       - name: Measure 12-day windows
         env:
           EE_SERVICE_ACCOUNT_KEY: ${{ secrets.EE_SERVICE_ACCOUNT_KEY }}
+          DOMAIN: ${{ inputs.domain || 'fixed68' }}
           EE_PROJECT: ${{ secrets.EE_PROJECT }}
         run: |
           test -n "$EE_SERVICE_ACCOUNT_KEY" || { echo "Earth Engine unavailable"; exit 1; }
@@ -49,6 +38,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: history-${{ matrix.part }}
+          name: history-${{ inputs.domain || 'fixed68' }}-${{ matrix.part }}
           path: grid-*.jsonl
           if-no-files-found: error
