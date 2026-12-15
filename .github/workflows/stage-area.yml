@@ -24,7 +24,9 @@ jobs:
           key: stage-analysis-${{ github.run_id }}
           restore-keys: series-cache-
           fail-on-cache-miss: true
-      - run: python -m scripts.stage_inputs
+      - name: Backfill only the two pilot gauges in the ephemeral cache
+        run: crecida fetch --cache-dir cache --history --start 2015-12-15 --series 26261 --series 26265 --workers 2
+      - run: python -c 'from scripts.stage_inputs import main, date; main(date(2015, 12, 15))'
       - uses: actions/upload-artifact@v4
         with:
           name: corrientes-goya
