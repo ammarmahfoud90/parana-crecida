@@ -7903,8 +7903,8 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-10,26652,Puerto Pilcomayo,tributary,,5970.22,m3/s,93.7,flow
 2026-12-11,26652,Puerto Pilcomayo,tributary,,6155.97,m3/s,94.0,flow
 2026-12-12,26652,Puerto Pilcomayo,tributary,,6525.53,m3/s,94.8,flow
-2026-12-13,26652,Puerto Pilcomayo,tributary,,6820.47,m3/s,95.2,flow
-2026-12-14,26652,Puerto Pilcomayo,tributary,,7046.77,m3/s,95.2,flow
+2026-12-13,26652,Puerto Pilcomayo,tributary,,6525.53,m3/s,94.5,flow
+2026-12-14,26652,Puerto Pilcomayo,tributary,,6525.53,m3/s,94.1,flow
 2026-06-18,26442,Puerto Formosa,tributary,,4.4,m,38.9,bad_snap
 2026-06-19,26442,Puerto Formosa,tributary,,4.43,m,39.5,bad_snap
 2026-06-20,26442,Puerto Formosa,tributary,,4.52,m,41.2,bad_snap
