@@ -1,0 +1,31 @@
+name: Corrientes and Goya paired observations
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/stage-area.yml']
+permissions:
+  contents: read
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -e packages/ina-a5 -e .
+      - uses: actions/cache/restore@v4
+        with:
+          path: cache
+          key: stage-analysis-${{ github.run_id }}
+          restore-keys: series-cache-
+          fail-on-cache-miss: true
+      - run: python -m scripts.stage_inputs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: corrientes-goya
+          path: stage-inputs.json
