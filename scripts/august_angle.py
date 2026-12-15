@@ -50,20 +50,24 @@ def main():
         images = [radar, paired, radar.And(wet), fp, water.Not().And(perm.Not()).And(wet),
                   fp.And(bare), fp.And(ref.select("near")),
                   water.Not().And(perm.Not()).And(wet.Not()).And(bare), water.And(perm)]
-        n = len(images)
-        # Compute all columns on the same grid and preserve the production mask weights.
-        values = ee.Image.cat(*[x.unmask(0).multiply(x.mask().unmask(0)).rename("v"+str(i))
-                                for i,x in enumerate(images)]).multiply(ee.Image.pixelArea())
-        result = (values.addBands(code).updateMask(day.eq(d)).reduceRegion(
-            reducer=ee.Reducer.sum().repeat(n).group(groupField=n, groupName="code"),
-            geometry=region, scale=fl.AREA_SCALE_M, crs="EPSG:4326",
-            maxPixels=100000000, tileScale=8).getInfo())
-        for item in result.get("groups", []):
-            row = [int(item["code"]), *[round(v/1e6,5) for v in item["sum"]]]
+        # Reduce bands independently. A shared mask would drop radar detections
+        # outside the optical footprint. Preserve fractional pixel weights.
+        values = ee.Image.cat(*[x.rename(k) for k,x in zip(COLUMNS[1:],images,strict=True)])
+        values = values.multiply(ee.Image.pixelArea())
+        options = dict(reducer=ee.Reducer.sum(), geometry=region, scale=fl.AREA_SCALE_M,
+                       crs="EPSG:4326", maxPixels=100000000, tileScale=4)
+        by_day = code.updateMask(day.eq(d))
+        tags = by_day.reduceRegion(**dict(options, reducer=ee.Reducer.frequencyHistogram())).getInfo()
+        keys = sorted(int(float(k)) for k in (tags.get("code") or {}))
+        for k in keys:
+            result = values.updateMask(code.eq(k)).reduceRegion(**options).getInfo()
+            row = [k, *[round((result.get(band) or 0)/1e6,5) for band in COLUMNS[1:]]]
             print("ANGLE", json.dumps(row), flush=True)
             rows.append(row)
     native = fw.area_km2(region, radar)
     print("NATIVE", native, flush=True)
+    if abs(sum(r[1] for r in rows) - native) > 0.5:
+        raise ValueError("Angle groups did not reproduce the native radar footprint")
     Path("angle.json").write_text(json.dumps([COLUMNS,rows,native]))
 
 
