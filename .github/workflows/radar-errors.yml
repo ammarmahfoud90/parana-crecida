@@ -26,9 +26,17 @@ jobs:
         run: |
           test -n "$EE_SERVICE_ACCOUNT_KEY" || { echo "Earth Engine unavailable"; exit 1; }
           python -u -m scripts.radar_errors
+      - name: Stratify historical pairs by preceding land cover
+        env:
+          EE_SERVICE_ACCOUNT_KEY: ${{ secrets.EE_SERVICE_ACCOUNT_KEY }}
+          EE_PROJECT: ${{ secrets.EE_PROJECT }}
+          RADAR_PRIOR_COVER: "1"
+        run: python -u -m scripts.radar_errors
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: radar-errors
-          path: errors.json
+          path: |
+            errors.json
+            prior-cover.json
           if-no-files-found: warn

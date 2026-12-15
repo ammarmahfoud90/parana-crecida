@@ -26,7 +26,40 @@ def verify(row, grid):
             raise ValueError(f"{col} changed: {expected} vs {measured}")
 
 
-def diagnose(row, reach):
+def check_cover(row, groups):
+    """Account for the whole historical footprint, including ambiguous cover."""
+    m = row["current"]
+    totals = [sum(g[i] for g in groups) for i in range(1, 5)]
+    if any(abs(a - b) > 0.02 for a, b in zip(
+        [sum(totals), *totals[1:]],
+        [row["area_km2"], m["fp_km2"], m["fn_km2"], m["tp_km2"]],
+    )):
+        raise ValueError(f"Land cover changed the comparison footprint: {totals}")
+
+
+def prior_cover(region, start):
+    """Majority of at least three valid daily labels before the radar window."""
+    import ee
+
+    collection = (ee.ImageCollection("GOOGLE/DYNAMICWORLD/V1").filterBounds(region)
+                  .filterDate(str(start - timedelta(days=90)), str(start)).select("label"))
+    days = collection.aggregate_array("system:time_start").map(
+        lambda t: ee.Date(t).format("yyyy-MM-dd")).distinct()
+
+    def daily(d):
+        date_utc = ee.Date(d)
+        return collection.filterDate(date_utc, date_utc.advance(1, "day")).mosaic()
+
+    # One fully masked image keeps the band schema even for an empty collection.
+    empty = ee.Image.constant(0).toByte().rename("label").selfMask()
+    labels = ee.ImageCollection.fromImages(days.map(daily).add(empty))
+    mode = labels.mode()
+    n = labels.count()
+    votes = labels.map(lambda im: im.eq(mode)).sum()
+    return mode.updateMask(n.gte(3).And(votes.multiply(2).gt(n))).unmask(9, False).toInt()
+
+
+def diagnose(row, reach, *, cover=False):
     import ee
     from parana_crecida import floodwater as fw, flooded as fl
 
@@ -91,6 +124,12 @@ def diagnose(row, reach):
     code = xy.select("longitude").add(1800).multiply(1800).add(xy.select("latitude")).add(900)
     one = ee.Image.constant(1)
     current, blend = preds["current"], preds["blend"]
+    if cover:
+        groups = grouped([current.Not().And(ref.Not()), current.And(ref.Not()),
+                          ref.And(current.Not()), current.And(ref)], prior_cover(region, start))
+        check_cover(row, groups)
+        return [row["key"], row["optical_day"], groups]
+
     grid = grouped([one, current.And(ref.Not()), ref.And(current.Not()),
                     blend.And(ref.Not()), ref.And(blend.Not())], code)
     verify(row, grid)
@@ -110,16 +149,27 @@ def main():
     rainfall.initialize(project=os.getenv("EE_PROJECT") or None)
     reaches = {s.key: s for s in flooded.load_corridors()}
 
+    cover = os.getenv("RADAR_PRIOR_COVER") == "1"
+
     def evaluate(row):
-        return diagnose(row, reaches[row["key"]])
+        return diagnose(row, reaches[row["key"]], cover=cover)
 
     results = []
     with ThreadPoolExecutor(max_workers=2) as pool:
         for result in pool.map(evaluate, cases()):
             results.append(result)
+            if cover:
+                print("COVER", json.dumps(result), flush=True)
+                continue
             for i in range(0, len(result[2]), 40):
                 print("CELLS", json.dumps([*result[:2], result[2][i:i+40]]))
             print("DIAG", json.dumps([*result[:2], result[3]]))
+    if cover:
+        Path("prior-cover.json").write_text(json.dumps(dict(
+            source="GOOGLE/DYNAMICWORLD/V1", days=90, min_days=3, unknown=9,
+            scale_m=SCALE, columns=["code", "tn", "fp", "fn", "tp"], units="km2",
+            rows=results)))
+        return
     Path("errors.json").write_text(json.dumps(dict(grid=GRID, diag=DIAG, rows=results)))
 
 
