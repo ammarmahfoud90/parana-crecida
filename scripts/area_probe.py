@@ -32,24 +32,28 @@ def main():
     for name,opts in [('native',dict(scale=60)),('tile4',dict(scale=60,tileScale=4)),
                       ('explicit',dict(crs=proj)),('box',dict(scale=60,geometry=region.bounds(1)))]:
         print("REDUCE",name,values.reduceRegion(reducer=ee.Reducer.sum(),**{**options,**opts}).getInfo())
-    print("COUNT",mask.selfMask().reduceRegion(ee.Reducer.count(),region,60).getInfo())
-    pos = ee.Image.pixelCoordinates(proj)
-    idx = pos.select("y").add(top).multiply(w).add(pos.select("x")).subtract(left).toInt()
-    ids = mask.selfMask().multiply(0).add(idx).rename("idx").toInt().reduceRegion(
-        ee.Reducer.toList(),region,60,maxPixels=1e10).getInfo()["idx"]
-    print("LIST",len(ids),len(set(ids)),min(ids),max(ids))
-    for size in [720,h]:
-        parts=[]
-        for i in range(0,h,size):
-            grid = dict(dimensions=dict(width=w,height=min(size,h-i)),crsCode="EPSG:4326",
-                        affineTransform=dict(scaleX=STEP,scaleY=-STEP,shearX=0,shearY=0,
-                                             translateX=left*STEP,translateY=(top-i)*STEP))
-            img=ee.Image.cat(*[m.rename(k).clip(region).unmask(0,False).toByte() for k,m in layers.items()])
-            parts.append(ee.data.computePixels(dict(expression=img,fileFormat="NUMPY_NDARRAY",grid=grid)))
-        data=np.concatenate(parts)
-        for k in layers:
-            print("RASTER",size,k,int(data[k].sum()),int(data[k].ravel()[ids].sum()))
-        print("SEPARATE",int(((data["water"]>0)&(data["perm"]==0)).sum()))
+    native = mask.projection().atScale(60)
+    info = native.getInfo()
+    print("NATIVE",info)
+    print("PIN",fw.area_km2(region, mask.reproject(native)))
+    sx,_,ox,_,sy,oy = info["transform"]
+    left,top=math.floor((min(x)-ox)/sx),math.floor((max(y)-oy)/sy)
+    w,h=math.ceil((max(x)-ox)/sx)-left,math.ceil((min(y)-oy)/sy)-top
+    pos = ee.Image.pixelCoordinates(native)
+    idx = pos.select("y").subtract(top).multiply(w).add(pos.select("x")).subtract(left).toInt()
+    eearea = mask.selfMask().multiply(area).rename("area")
+    sums = eearea.addBands(idx).reduceRegion(ee.Reducer.sum().group(groupField=1,groupName="id"),
+        region,60,maxPixels=1e10).getInfo()["groups"]
+    print("GROUP",len(sums),sum(r["sum"] for r in sums))
+    grid = dict(dimensions=dict(width=w,height=h),crsCode="EPSG:4326",
+                affineTransform=dict(scaleX=sx,scaleY=sy,shearX=0,shearY=0,
+                                     translateX=ox+left*sx,translateY=oy+top*sy))
+    img=eearea.unmask(0,False).toFloat()
+    a=ee.data.computePixels(dict(expression=img,fileFormat="NUMPY_NDARRAY",grid=grid))["area"].ravel()
+    ids = np.array([int(r["id"]) for r in sums])
+    print("CHECK", w,h,min(ids),max(ids),np.count_nonzero(a),a.sum(dtype=float))
+    if min(ids)>=0 and max(ids)<len(a):
+        print("MATCH",np.count_nonzero(a[ids]),len(ids),np.sum(abs(a[ids]-[r["sum"] for r in sums])>.01))
 
 
 if __name__ == "__main__":
