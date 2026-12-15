@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>El Paraná desde el espacio · Crecida del Paraná</title>
-<meta name="description" content="Cuánta superficie cubre el río Paraná, medida por radar Sentinel-1 cada doce días a lo largo de 1.477 km y puntuada contra agua óptica.">
+<title>Observatorio del Paraná · Crecida del Paraná</title>
+<meta name="description" content="Cuánta superficie cubre el río Paraná, medida por radar Sentinel-1 cada doce días a lo largo de 1.477 km y comparada con imágenes ópticas.">
 <meta name="theme-color" content="#0c1214">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,103 +27,106 @@
     <button type="button" data-lang="es" aria-pressed="true">ES</button>
     <button type="button" data-lang="en" aria-pressed="false">EN</button>
   </div>
-  <a class="btn" href="#film" data-t="ctaFilm"></a>
 </header>
 
 <main id="content" tabindex="-1">
 
-  <!-- The masthead: the river's own corridors, as the satellite sees them in
-       false colour, butted against flat fields in the river's colours. -->
-  <div class="mosaic">
-    <div class="cell-img cell-a">
-      <img src="media/basemap/ita_ibate_corrientes.webp" width="2048" height="682"
-           data-t-alt="altItaCorrientes" alt="" fetchpriority="high">
+  <section class="hero" aria-labelledby="title">
+    <div class="landscape">
+      <img id="scene" src="media/basemap/la_paz_parana.webp" data-t-alt="altLaPazParana" alt="" fetchpriority="high">
     </div>
-    <div class="cell-img cell-b">
-      <img src="media/basemap/libertador_posadas.webp" width="2048" height="1848"
-           data-t-alt="altLibertadorPosadas" alt="">
-    </div>
-    <div class="cell-water" aria-hidden="true"></div>
-    <div class="cell-tall">
-      <div class="tile-text">
-        <span><span class="tile-big fig" id="area">–</span>
-              <span class="tile-unit" id="areaCap"></span>
-              <span class="tile-when" id="tileWindow"></span></span>
+    <div class="intro">
+      <p class="eyebrow"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 9a8 8 0 0 0 11 11L4 9Zm6 6 7-7m-2-4a5 5 0 0 1 5 5m-5-8a8 8 0 0 1 8 8M4 22l3-4"/></svg> <span data-t="eyebrow"></span></p>
+      <h1 id="title"><span data-t="titleA"></span> <em data-t="titleB"></em></h1>
+      <p data-t="subtitle"></p>
+      <div class="hero-actions">
+        <a href="map.html"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/></svg><span data-t="openMap"></span></a>
+        <a href="#film"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 4v16l12-8z"/></svg><span data-t="ctaFilm"></span></a>
       </div>
     </div>
-    <div class="cell-silt" aria-hidden="true"></div>
-    <div class="cell-green">
-      <div class="tile-text"><span class="tile-note" data-t="mastNote"></span></div>
+    <div class="photo-control">
+      <div><strong id="sceneName" aria-live="polite">La Paz – Paraná</strong>
+        <span data-t="sceneSource"></span></div>
+      <button type="button" id="backScene" data-t-aria="prevPhoto"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6"/></svg></button>
+      <button type="button" id="nextScene" data-t-aria="nextPhoto"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
     </div>
-    <div class="cell-img cell-d">
-      <img src="media/basemap/goya_la_paz.webp" width="734" height="2048"
-           data-t-alt="altGoyaLaPaz" alt="">
-    </div>
-    <div class="cell-img cell-c">
-      <img src="media/basemap/la_paz_parana.webp" width="1745" height="2048"
-           data-t-alt="altLaPazParana" alt="">
-    </div>
-  </div>
+  </section>
 
-  <div class="page">
-    <section class="opening" aria-labelledby="title">
-      <div class="side">
-        <p class="standfirst rise" data-t="subtitle"></p>
-        <p class="notice rise" style="--i:1">
-          <strong data-t="noticeStrong"></strong>
-          <span data-t="noticeBody"></span>
-          <a href="https://alerta.ina.gob.ar/" target="_blank" rel="noopener" data-t="officialLink"></a>
-        </p>
+  <section class="summary wrap" aria-label="Paraná">
+    <div class="summary-head">
+      <h2 data-t="snapshot"></h2>
+      <span id="tileWindow"></span>
+    </div>
+    <div id="error" class="err" role="alert" hidden></div>
+    <p class="warn" id="riverUnavailable" hidden></p>
+    <p class="warn" id="sumWarning" hidden></p>
+    <div class="metrics">
+      <div class="metric">
+        <div><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 9q2-3 5 0t5 0 5 0 5 0M2 14q2-3 5 0t5 0 5 0 5 0M2 19q2-3 5 0t5 0 5 0 5 0"/></svg><span data-t="waterLabel"></span></div>
+        <strong><span id="area">—</span> <small>km²</small></strong>
+        <span id="ageNote"></span>
       </div>
-      <div>
-        <h1 class="display" id="title">
-          <span class="line reveal-line"><span data-t="titleA"></span></span>
-          <span class="line reveal-line"><span data-t="titleB"></span></span>
-        </h1>
-        <div class="readout" id="headline">
-          <div id="error" class="err" role="alert" hidden></div>
-          <!-- Withheld, not broken: its own box, its own wording, no alert role. -->
-          <p class="warn" id="riverUnavailable" hidden></p>
-          <p class="say rise" id="areaNote"></p>
-          <p class="say rise" id="ageNote" style="--i:1"></p>
-          <p class="say rise" id="floodNote" style="--i:2" hidden></p>
-          <p class="warn" id="sumWarning" hidden></p>
-        </div>
-        <dl class="facts rise" id="meta" style="--i:3" hidden>
-          <div><dt data-t="passLabel"></dt><dd id="passWindow"></dd></div>
-          <div><dt data-t="reachLabel"></dt><dd id="reach"></dd></div>
-          <div><dt data-t="riseLabel"></dt><dd id="rise"></dd></div>
-        </dl>
+      <div class="metric">
+        <div><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3 2 9l10 6 10-6zM2 14l10 6 10-6"/></svg><span data-t="outsideLabel"></span></div>
+        <strong><span id="outside">—</span> <small>km²</small></strong>
+        <span id="share"></span>
       </div>
-    </section>
-  </div>
-
-  <!-- A year of river: the series, with the two figures it is read by. -->
-  <section class="chapter year page" aria-labelledby="chartHeading">
-    <h2 class="h2 on-axis rise" id="chartHeading" data-t="chartHeading"></h2>
-    <div class="ymosaic">
-      <div class="plate">
-        <p class="lead rise" data-t="chartLead"></p>
-        <p class="lead" id="chartEmpty" data-t="chartNone" hidden></p>
+      <div class="metric">
+        <div><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 18l6-7 5 4 7-10m-7 0h7v7"/></svg><span data-t="changeLabel"></span></div>
+        <strong id="delta">—</strong>
+        <span id="changeNote"></span>
+      </div>
+      <div class="metric station">
+        <div><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 3h14v18H5zM5 7h7m-7 5h4m-4 5h7"/></svg><select id="station" data-t-aria="pickStation" disabled><option data-t="gaugeLabel"></option></select></div>
+        <strong><span id="level">—</span> <small>m</small></strong>
+        <span id="gaugeDay" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="summary-foot">
+      <p><strong data-t="noticeStrong"></strong> <a href="https://alerta.ina.gob.ar/" target="_blank" rel="noopener" data-t="officialLink"></a> ↗</p>
+      <a href="gauges.html"><span data-t="allGauges"></span> →</a>
+    </div>
+  </section>
+  <section class="year wrap" aria-labelledby="chartHeading">
+    <div class="summary-head">
+      <h2 id="chartHeading" data-t="chartHeading"></h2>
+      <a id="exportCsv" hidden download="parana-sentinel1.csv"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> <span data-t="csv"></span></a>
+    </div>
+    <div class="trend">
+      <div class="plot">
+        <p id="chartEmpty" data-t="chartNone" hidden></p>
         <div class="floodkeys" id="keys" hidden>
-          <span><svg width="28" height="6" aria-hidden="true"><rect y="1" width="28" height="4" fill="var(--channel)"/></svg><span data-t="keyWater"></span></span>
-          <span><svg width="28" height="6" aria-hidden="true"><rect y="1" width="8" height="4" fill="var(--flood)"/><rect x="11" y="1" width="8" height="4" fill="var(--flood)"/><rect x="22" y="1" width="6" height="4" fill="var(--flood)"/></svg><span data-t="keyFlood"></span></span>
+          <span data-t="keyWater"></span><span data-t="keyFlood"></span>
         </div>
-        <div class="chartbox rise" style="--i:1">
+        <div class="chartbox">
           <svg id="chart" class="floodchart" role="img" aria-labelledby="chartTitle chartDesc">
-            <title id="chartTitle"></title>
-            <desc id="chartDesc"></desc>
+            <title id="chartTitle"></title><desc id="chartDesc"></desc>
           </svg>
         </div>
+        <input id="cyclePick" type="range" min="0" max="0" value="0" disabled data-t-aria="pickDate">
+        <p data-t="chartLead"></p>
       </div>
-      <div class="ftile silt rise" style="--i:2">
-        <span class="fig" id="riseTile">–</span>
-        <p data-t="riseCap"></p>
+      <aside>
+        <h3 data-t="passLabel"></h3>
+        <p id="selectedDate" aria-live="polite"></p>
+        <dl id="cycleReadings">
+          <dt data-t="waterLabel"></dt><dd id="selectedWater">—</dd>
+          <dt data-t="outsideLabel"></dt><dd id="selectedOutside">—</dd>
+        </dl>
+        <a href="flood.html"><span data-t="byReach"></span> →</a>
+      </aside>
+    </div>
+    <details id="headline">
+      <summary data-t="aboutFigures"></summary>
+      <div class="readout">
+        <p id="areaNote"></p><p id="floodNote" hidden></p>
+        <p data-t="mastNote"></p>
       </div>
-      <div class="ftile green rise" style="--i:3">
-        <span class="fig" id="lowTile">–</span>
-        <p id="lowCap"></p>
-      </div>
+    </details>
+    <div class="explore">
+      <a href="wave.html"><span data-t="colWave"></span> <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      <a href="drivers.html"><span data-t="colDrivers"></span> <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      <a href="method.html"><span data-t="viewMethod"></span> <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
     </div>
   </section>
 
@@ -303,13 +306,32 @@
 
 const T = {
   es: {
+    eyebrow: "Monitoreo hidrológico",
+    openMap: "Explorar mapa",
+    sceneSource: "Sentinel-2 · Falso color",
+    prevPhoto: "Imagen anterior",
+    nextPhoto: "Imagen siguiente",
+    snapshot: "Últimas mediciones",
+    waterLabel: "Agua abierta",
+    outsideLabel: "Fuera del cauce permanente",
+    changeLabel: "Variación del agua total",
+    pickStation: "Estación hidrométrica",
+    gaugeLabel: "Altura del río",
+    allGauges: "Ver estaciones",
+    csv: "Descargar CSV",
+    pickDate: "Elegir ventana de radar",
+    byReach: "Ver por tramo",
+    aboutFigures: "Cómo interpretar las cifras",
+    noDelta: "Sin comparación",
+    missingLevel: "Sin lectura disponible",
+    noData: "Sin medición",
     chartLow: "mínimo",
     chartNow: "último",
     htmlLang: "es", locale: "es-AR",
-    title: "El Paraná desde el espacio",
-    titleA: "El Paraná",
-    titleB: "desde el espacio",
-    subtitle: "Cuánta superficie cubre el río, medida por radar cada doce días a lo largo de 1.477 km.",
+    title: "Observatorio del Paraná",
+    titleA: "Observatorio",
+    titleB: "del Paraná",
+    subtitle: "Seguí la evolución del agua en el valle del Paraná con imágenes satelitales y alturas diarias del INA.",
     langGroup: "Idioma", viewsNav: "Vistas", homeLink: "Inicio",
     skipLink: "Saltar al contenido",
     ctaFilm: "Recorrer el año",
@@ -319,27 +341,21 @@ const T = {
     viewMethod: "Método",
     noticeStrong: "Esto no es un sistema de alerta.",
     noticeBody: "Este sitio mide; no avisa, no pronostica y no es un mapa oficial de riesgo. Las alertas y los pronósticos oficiales los publica el Instituto Nacional del Agua:",
-    officialLink: "Sistema de Alerta Hidrológico del INA",
-    mastNote: "Corredores del río en falso color Sentinel-2: vegetación en verde, agua en azul oscuro, suelo desnudo en rosa.",
+    officialLink: "Alertas oficiales del INA",
+    mastNote: "La imagen de portada es una vista de referencia en falso color de Sentinel-2. Las superficies provienen del radar Sentinel-1 y describen el agua abierta detectada, no toda el área inundada.",
 
     riverUnavailable: "La cifra del río entero no se está publicando: se mide una sola vez sobre la unión de los corredores, que se superponen, y esa medición todavía no está hecha. Los tramos sí: cada uno se mide sobre su propio corredor.",
-    areaCap: "km² de agua abierta",
-    tileWindow: (from_, to) => `Compuesto de radar, ${from_} – ${to}`,
     areaNote: (from_, to, extra, low, lowDays, many) =>
       `Compuesto de doce días del ${from_} al ${to}. Son ${extra} km² más que en ` +
       (many
         ? `las pasadas más bajas del registro de un año (mediana ${low} km², sobre ${lowDays}).`
         : `la pasada más baja del registro de un año (${low} km², ${lowDays}).`),
-    floodNote: (now, low, times) =>
-      `Fuera del cauce permanente, que es el agua que normalmente no está ahí: ` +
-      `${now} km² en esta ventana contra ${low} km² en las más bajas, ${times} veces más. ` +
-      `Esta cifra no fue validada contra agua óptica; sí lo fue el agua total.`,
+    floodNote: (now, low, times) => `Fuera del cauce permanente se detectaron ${now} km², frente a ${low} km² en las ventanas de menor superficie (${times} veces ese valor).`,
     areaNoteFlat: (from_, to) =>
       `Compuesto de doce días del ${from_} al ${to}.`,
-    ageNote: (n) =>
-      n <= 1 ? "Medición de ayer." :
-      `Medido hace ${n} días. Se actualiza cuando cierra una ventana de doce días ` +
-      `con el río observado completo, no a diario.`,
+    ageNote: n => n === 0 ? "Cierre de hoy" : n === 1 ? "Cierre de ayer" : `Cierre hace ${n} días`,
+    share: v => `${v} % del agua detectada`,
+    versus: d => `Frente al cierre del ${d}`,
     passLabel: "Ventana medida",
     reachLabel: "Tramo medido",
     riseLabel: "Contra el mínimo del registro",
@@ -347,9 +363,9 @@ const T = {
     reachValue: (km, n) => `${km} km, ${n} tramos`,
     sumWarning: "Esta cifra suma tramos cuyos corredores se superponen, así que cuenta dos veces el agua cercana a cada estación. La medición sobre la unión de los corredores la reemplaza en cuanto esté hecha.",
 
-    chartHeading: "Un año de río, ventana por ventana",
-    chartLead: "Cada punto es un compuesto de doce días del radar Sentinel-1, fechado al cierre de la ventana, no el día de una pasada. La línea llena es toda el agua abierta; la punteada deja afuera el cauce permanente. Un corte en la línea es un ciclo que no se pudo medir: no es agua cero.",
-    chartGap: "ciclo sin medición",
+    chartHeading: "Evolución de la superficie",
+    chartLead: "Cada punto corresponde al cierre de un compuesto de 12 días. Las interrupciones indican ventanas sin medición.",
+    chartGap: "Sin dato",
     chartNone: "No hay serie del río entero para graficar mientras la cifra del río entero no se publique. Cada tramo sigue teniendo la suya, en «Superficie, tramo por tramo».",
     chartTitle: "Superficie de agua del río Paraná por ventana de doce días",
     chartDesc: (first, last, lo, hi, gaps) =>
@@ -450,44 +466,56 @@ const T = {
     credits: "Datos de la ESA (Copernicus), el JRC y el INA.",
   },
   en: {
+    eyebrow: "Hydrological monitoring",
+    openMap: "Explore map",
+    sceneSource: "Sentinel-2 · False colour",
+    prevPhoto: "Previous image",
+    nextPhoto: "Next image",
+    snapshot: "Latest measurements",
+    waterLabel: "Open water",
+    outsideLabel: "Outside the permanent channel",
+    changeLabel: "Change in total water",
+    pickStation: "Gauging station",
+    gaugeLabel: "River level",
+    allGauges: "View stations",
+    csv: "Download CSV",
+    pickDate: "Choose radar window",
+    byReach: "Explore reaches",
+    aboutFigures: "How to read these figures",
+    noDelta: "No comparison",
+    missingLevel: "No reading available",
+    noData: "Not measured",
     chartLow: "lowest",
     chartNow: "latest",
     htmlLang: "en", locale: "en-GB",
-    title: "The Paraná from space",
-    titleA: "The Paraná",
-    titleB: "from space",
-    subtitle: "How much ground the river covers, measured by radar every twelve days along 1,477 km.",
+    title: "Paraná Observatory",
+    titleA: "Paraná",
+    titleB: "Observatory",
+    subtitle: "Track water across the Paraná valley with satellite imagery and daily river levels from INA.",
     langGroup: "Language", viewsNav: "Views", homeLink: "Home",
     skipLink: "Skip to content",
-    ctaFilm: "Step through the year",
+    ctaFilm: "Play the year",
     viewSpace: "From space",
     viewMap: "Map",
     viewToday: "The river today",
     viewMethod: "Method",
     noticeStrong: "This is not an alert system.",
     noticeBody: "This site measures; it does not warn, does not forecast, and is not an official risk map. Alerts and official forecasts are published by Argentina's Instituto Nacional del Agua:",
-    officialLink: "INA's hydrological alert system",
-    mastNote: "The river's corridors in Sentinel-2 false colour: vegetation green, water dark blue, bare ground pink.",
+    officialLink: "Official INA alerts",
+    mastNote: "The cover uses false-colour Sentinel-2 imagery for context. Sentinel-1 radar measures detectable open water, which may differ from the full flood extent.",
 
     riverUnavailable: "The whole-river figure is not being published: it is measured once over the union of the corridors, which overlap, and that measurement has not been made yet. The stretches are unaffected: each is measured over its own corridor.",
-    areaCap: "km² of open water",
-    tileWindow: (from_, to) => `Radar composite, ${from_} – ${to}`,
     areaNote: (from_, to, extra, low, lowDays, many) =>
       `A twelve-day composite, ${from_} to ${to}. That is ${extra} km² more than the ` +
       (many
         ? `lowest passes in the one-year record (median ${low} km², over ${lowDays}).`
         : `lowest pass in the one-year record (${low} km², ${lowDays}).`),
-    floodNote: (now, low, times) =>
-      `Outside the permanent channel, which is the water that is not normally ` +
-      `there: ${now} km² in this window against ${low} km² in the lowest, ` +
-      `${times} times as much. This figure has not been validated against optical ` +
-      `water; the total water has.`,
+    floodNote: (now, low, times) => `Outside the permanent channel, radar detected ${now} km² compared with ${low} km² in the lowest windows (${times} times that area).`,
     areaNoteFlat: (from_, to) =>
       `A twelve-day composite, ${from_} to ${to}.`,
-    ageNote: (n) =>
-      n <= 1 ? "Measured yesterday." :
-      `Measured ${n} days ago. Updated when a twelve-day window closes with the ` +
-      `whole river observed, not daily.`,
+    ageNote: n => n === 0 ? "Closed today" : n === 1 ? "Closed yesterday" : `Closed ${n} days ago`,
+    share: v => `${v}% of detected water`,
+    versus: d => `Vs. window ending ${d}`,
     passLabel: "Window measured",
     reachLabel: "Reach measured",
     riseLabel: "Against the record low",
@@ -495,9 +523,9 @@ const T = {
     reachValue: (km, n) => `${km} km, ${n} stretches`,
     sumWarning: "This figure adds up stretches whose corridors overlap, so it counts the water near each gauge twice. The measurement over the dissolved corridor union replaces it as soon as it has been made.",
 
-    chartHeading: "A year of river, window by window",
-    chartLead: "Each point is a twelve-day Sentinel-1 composite, dated to the close of the window, not the day of a pass. The solid line is all open water; the dashed one leaves out the permanent channel. A break in the line is a cycle that could not be measured: it is not zero water.",
-    chartGap: "cycle not measured",
+    chartHeading: "Water area over time",
+    chartLead: "Each point marks the end of a 12-day composite. Breaks in the lines indicate missing measurements.",
+    chartGap: "Gap",
     chartNone: "There is no whole-river series to chart while the whole-river figure is withheld. Each stretch still has its own, under “Surface, stretch by stretch”.",
     chartTitle: "Water surface of the Paraná by twelve-day window",
     chartDesc: (first, last, lo, hi, gaps) =>
@@ -632,6 +660,7 @@ function setLang(next) {
   }
   document.getElementById("chartTitle").textContent = t.chartTitle;
   labelToggle();
+  showStation();
   if (payload) render(payload);
   if (film) describeFilm(film);
   else document.getElementById("loopCaption").textContent = T[lang].loopCaptionFlat;
@@ -677,15 +706,23 @@ function drawChart(rows, data) {
   // the whitespace between tags and deletes the <desc>.
   const keep = document.getElementById("chartDesc");
   while (svg.lastChild && svg.lastChild !== keep) svg.removeChild(svg.lastChild);
-  if (rows.length < 2) return;
+  document.getElementById("keys").hidden = rows.length < 2;
+  if (rows.length < 2) {
+    svg.setAttribute("style", "display:none");
+    moveCursor = () => {};
+    return;
+  }
+  svg.setAttribute("style", "display:block");
 
-  const W = 860, H = 400, L = 62, R = 18, TOP = 22, B = 48;
+  const W = Math.max(290, Math.round(svg.parentElement.clientWidth)), H = W < 500 ? 240 : 300;
+  const L = 58, R = 14, TOP = 26, B = 44;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   const plotW = W - L - R, plotH = H - TOP - B;
 
   const water = rows.map((r) => r.water_km2);
-  const top = Math.max(...water) * 1.1;
-  const x = (i) => L + (rows.length === 1 ? plotW / 2 : (i * plotW) / (rows.length - 1));
+  const top = Math.max(1, ...water) * 1.15;
+  const times = rows.map(r => Date.parse(r.day));
+  const x = i => L + plotW * (times[i] - times[0]) / (times[times.length - 1] - times[0]);
   const y = (v) => TOP + plotH - (v / top) * plotH;
 
   // Round values marked as tone bands rather than ruled lines, so the shape
@@ -703,7 +740,7 @@ function drawChart(rows, data) {
     band += 1;
     svg.appendChild(el("text", {
       x: L - 10, y: y(value) + 5, "text-anchor": "end",
-      fill: "var(--muted)", "font-size": 14,
+      fill: "var(--muted)", "font-size": 12,
     }, num(value)));
   }
   svg.appendChild(el("text", {
@@ -764,7 +801,7 @@ function drawChart(rows, data) {
   // A date label roughly every other month, and always the last one. The
   // last is chosen first and the run works backwards from it, because
   // forcing it on at the end put it on top of the label before it.
-  const GAP = 92;
+  const GAP = 96;
   const labels = [rows.length - 1];
   for (let i = rows.length - 2; i >= 0; i -= 1) {
     if (x(labels[labels.length - 1]) - x(i) >= GAP) labels.push(i);
@@ -777,28 +814,22 @@ function drawChart(rows, data) {
     }, dayLabel(rows[i].day)));
   }
 
-  // Annotate the published anchor, not the raw minimum. The headline
-  // quotes a median over several cycles - taking min() here instead put
-  // two different "lowest" figures on one page.
-  const anchorDay = data.lowest && data.lowest.day;
-  const anchorAt = anchorDay ? rows.findIndex((r) => r.day === anchorDay) : -1;
-  const lowAt = anchorAt >= 0 ? anchorAt : water.indexOf(Math.min(...water));
-  const lastAt = rows.length - 1;
-  for (const [index, key, anchor] of [[lowAt, "chartLow", "start"],
-                                      [lastAt, "chartNow", "end"]]) {
-    if (index < 0) continue;
-    const cx = x(index), cy = y(water[index]);
-    svg.appendChild(el("circle", {
-      cx, cy, r: 7, fill: index === lastAt ? "var(--accent)" : "var(--white)",
-      stroke: "var(--ink)", "stroke-width": 2,
-    }));
-    const dx = anchor === "end" ? -12 : 12;
-    svg.appendChild(el("text", {
-      x: cx + dx, y: cy - 14, "text-anchor": anchor,
-      fill: "var(--ink)", "font-size": 14, "font-weight": index === lastAt ? 500 : 400,
-    }, `${t[key]} ${num(Math.round(water[index]))}`));
-  }
-
+  // The slider and pointer share one marker on the actual time axis.
+  const cursor = el("line", { y1: TOP, y2: H - B, stroke: "var(--muted)", "stroke-dasharray":"3 4" });
+  const mark = el("circle", { r: 6, fill:"var(--channel)", stroke:"white", "stroke-width":2 });
+  svg.append(cursor, mark);
+  moveCursor = i => {
+    cursor.setAttribute("x1", x(i));
+    cursor.setAttribute("x2", x(i));
+    mark.setAttribute("cx", x(i));
+    mark.setAttribute("cy", y(water[i]));
+  };
+  svg.onpointerdown = event => {
+    const at = (event.clientX - svg.getBoundingClientRect().left) * W / svg.getBoundingClientRect().width;
+    const i = rows.reduce((best, _, j) => Math.abs(x(j)-at) < Math.abs(x(best)-at) ? j : best, 0);
+    pick.value = String(i);
+    showCycle();
+  };
   const lo = Math.min(...water), hi = Math.max(...water);
   let gaps = 0;
   for (let i = 0; i < rows.length - 1; i += 1) if (gapAfter(i)) gaps += 1;
@@ -868,9 +899,7 @@ function render(data) {
     // boundary; the measurement spans the twelve days behind it.
     const from_ = windowStart(latest), to = latest.day;
     document.getElementById("area").textContent = num(Math.round(latest.water_km2));
-    document.getElementById("areaCap").textContent = t.areaCap;
-    document.getElementById("tileWindow").textContent =
-      t.tileWindow(dayLabel(from_), dayLabel(to));
+    updateSummary(data, latest, rows);
     document.getElementById("areaNote").textContent = low && low.day !== latest.day
       ? t.areaNote(longDay(from_), longDay(to),
                    num(Math.round(latest.water_km2 - low.water_km2)),
@@ -899,24 +928,11 @@ function render(data) {
     summed.textContent = t.sumWarning;
     summed.hidden = Array.isArray(latest.stretches);
 
-    document.getElementById("passWindow").textContent =
-      t.windowValue(dayLabel(from_), dayLabel(to));
-    document.getElementById("reach").textContent = t.reachValue(
-      num(Math.round(riverKm(data))),
-      Array.isArray(latest.stretches) ? latest.stretches.length : latest.stretches);
-    const rise = low
-      ? `+${num(Math.round(((latest.water_km2 / low.water_km2) - 1) * 100))}%`
-      : "–";
-    document.getElementById("rise").textContent = rise;
-    document.getElementById("riseTile").textContent = rise;
-    document.getElementById("meta").hidden = false;
-    if (low) {
-      document.getElementById("lowTile").textContent = num(Math.round(low.water_km2));
-      document.getElementById("lowCap").textContent = t.lowCap(anchorDays(low));
-    }
+
   }
 
   drawChart(rows, data);
+  prepareCycles(rows, data);
   if (data.skill) drawSkill(data.skill);
   if (film) describeFilm(film);
 }
@@ -926,14 +942,14 @@ function render(data) {
 // the window is reconstructed from it rather than left unsaid.
 function windowStart(row) {
   if (row.window_start) return row.window_start;
-  const end = new Date(row.day + "T12:00:00");
-  end.setDate(end.getDate() - 11);
+  const end = new Date(row.day);
+  end.setUTCDate(end.getUTCDate() - 11);
   return end.toISOString().slice(0, 10);
 }
 
 function daysSince(iso) {
-  const then = new Date(iso + "T12:00:00"), now = new Date();
-  return Math.max(0, Math.round((now - then) / 86400000));
+  const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "America/Argentina/Buenos_Aires" }).format(new Date());
+  return Math.max(0, (Date.parse(today) - Date.parse(iso)) / 86400000);
 }
 
 // The anchor is a median over several cycles, so it is quoted as the span
@@ -1061,6 +1077,112 @@ function describeFilm(data) {
 
 for (const b of document.querySelectorAll(".langs button")) {
   b.addEventListener("click", () => setLang(b.dataset.lang));
+}
+
+const field = id => document.getElementById(id);
+const pick = field("cyclePick");
+let moveCursor = () => {};
+let cycles = [];
+
+function spanLabel(row) {
+  const start = windowStart(row), end = row.day;
+  const year = start.slice(0, 4) === end.slice(0, 4) ? "" : " " + start.slice(0, 4);
+  return dayLabel(start) + year + " – " + dayLabel(end) + " " + end.slice(0, 4);
+}
+
+function showCycle() {
+  const i = Number(pick.value), row = cycles[i];
+  field("selectedDate").textContent = row ? spanLabel(row) : T[lang].noData;
+  if (!row) {
+    field("selectedWater").textContent = field("selectedOutside").textContent = "—";
+    return;
+  }
+  pick.setAttribute("aria-valuetext", spanLabel(row));
+  field("selectedWater").textContent = num(row.water_km2, 1) + " km²";
+  field("selectedOutside").textContent = num(row.flood_km2, 1) + " km²";
+  moveCursor(i);
+}
+pick.addEventListener("input", showCycle);
+
+function prepareCycles(rows, data) {
+  const initial = cycles !== rows;
+  cycles = rows;
+  pick.disabled = rows.length < 2;
+  pick.max = String(Math.max(0, rows.length - 1));
+  if (initial) pick.value = pick.max;
+  showCycle();
+  if (!initial) return;
+  const entries = rows.map(r => [windowStart(r), r.day, r.water_km2, r.flood_km2, r.coverage, "measured"]);
+  for (const r of data.river_gaps || []) entries.push([windowStart(r), r.day, "", "", r.coverage, "gap"]);
+  entries.sort((a,b) => a[1].localeCompare(b[1]));
+  const csv = ["window_start,window_end,water_km2,flood_km2,coverage,status", ...entries.map(r => r.join(","))];
+  field("exportCsv").href = "data:text/csv;charset=utf-8," + encodeURIComponent(csv.join("\r\n"));
+  field("exportCsv").hidden = !entries.length;
+}
+
+function updateSummary(data, latest, rows) {
+  const t = T[lang];
+  field("tileWindow").textContent = "Sentinel-1 · " + spanLabel(latest);
+  field("outside").textContent = num(Math.round(latest.flood_km2));
+  field("share").textContent = latest.water_km2 > 0 ? t.share(num(100 * latest.flood_km2 / latest.water_km2, 1)) : "—";
+  const prev = rows.find(r => Date.parse(latest.day) - Date.parse(r.day) === (data.window_days || 12) * 86400000);
+  const same = prev && Array.isArray(prev.stretches) && Array.isArray(latest.stretches)
+    && [...prev.stretches].sort().join() === [...latest.stretches].sort().join();
+  field("delta").textContent = "—";
+  field("changeNote").textContent = t.noDelta;
+  if (!same || !(prev.water_km2 > 0) || !Number.isFinite(latest.water_km2)) return;
+  const diff = latest.water_km2 - prev.water_km2;
+  const sign = diff > 0 ? "+" : "";
+  field("delta").textContent = sign + num(100 * diff / prev.water_km2, 1) + " %";
+  field("changeNote").textContent = sign + num(diff, 1) + " km² · " + t.versus(dayLabel(prev.day));
+}
+
+const station = field("station");
+let gauges = [];
+function showStation() {
+  const g = gauges.find(item => item.series_id === station.value);
+  field("level").textContent = g ? num(g.value, 2) : "—";
+  field("gaugeDay").textContent = g ? "INA · " + longDay(g.day) : T[lang].missingLevel;
+}
+station.addEventListener("change", showStation);
+fetch("data/river_today.json", { cache: "no-cache" })
+  .then(r => r.ok ? r.json() : null)
+  .then(data => {
+    if (!data) return;
+    gauges = data.gauges.filter(g => g.unit === "m" && g.day && Number.isFinite(g.value));
+    if (!gauges.length) return;
+    station.replaceChildren(...gauges.map(g => new Option(g.name, g.series_id)));
+    if (gauges.some(g => g.series_id === "26261")) station.value = "26261";
+    station.disabled = false;
+    showStation();
+  }).catch(() => showStation());
+
+const photos = [
+  ["la_paz_parana", "La Paz – Paraná", "altLaPazParana"],
+  ["goya_la_paz", "Goya – La Paz", "altGoyaLaPaz"],
+  ["ita_ibate_corrientes", "Itá Ibaté – Corrientes", "altItaCorrientes"],
+  ["libertador_posadas", "Libertador – Posadas", "altLibertadorPosadas"],
+];
+let photo = 0;
+function changePhoto(step) {
+  photo = (photo + step + photos.length) % photos.length;
+  const [file, name, key] = photos[photo], scene = field("scene");
+  scene.dataset.tAlt = key;
+  scene.alt = T[lang][key];
+  scene.src = "media/basemap/" + file + ".webp";
+  field("sceneName").textContent = name;
+}
+field("backScene").onclick = () => changePhoto(-1);
+field("nextScene").onclick = () => changePhoto(1);
+
+if ("ResizeObserver" in window) {
+  let width = 0;
+  new ResizeObserver(([entry]) => {
+    if (!payload || width === entry.contentRect.width) return;
+    width = entry.contentRect.width;
+    drawChart(cycles, payload);
+    showCycle();
+  }).observe(document.querySelector(".chartbox"));
 }
 
 setLang(pickLang());

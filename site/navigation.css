@@ -1,0 +1,38 @@
+/* Shared header for the observatory and its detailed views. */
+header:is(.bar,.topbar) {
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center;
+  padding:0 max(5%, (100% - 1320px)/2); background:white; color:#102f36; min-height:70px;
+}
+header .mark {
+  display:flex; align-items:center; gap:10px; padding:0; justify-self:start;
+  font:bold 29px Georgia,serif; text-transform:none; letter-spacing:-1px;
+  color:#103039; background:none; text-decoration:none;
+}
+header .mark::before {
+  content:""; width:35px; height:32px;
+  background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 30'%3E%3Cpath d='M2 9Q10 1 18 7T34 5M2 17Q10 9 18 15T34 13M2 25Q10 17 18 23T34 21' fill='none' stroke='%2300867a' stroke-linecap='round' stroke-width='3.5'/%3E%3C/svg%3E");
+}
+header nav.views {
+  display:flex; align-items:stretch; justify-content:center; align-self:stretch;
+  gap:clamp(15px,2.6vw,40px); width:auto; min-width:0; padding:0; background:none; color:inherit;
+}
+header nav.views a {
+  display:flex; align-items:center; padding:0; font:600 15px var(--text);
+  text-decoration:none; border-bottom:3px solid transparent;
+}
+header nav.views a:is(:hover,[aria-current="page"]) { color:#006f66; border-color:#00867a; text-decoration:none; }
+header .langs {
+  justify-self:end; gap:0; padding:3px; border-radius:30px; background:#edf3f3;
+}
+header .langs button {
+  border:0; border-radius:24px; min-height:32px; padding:0 12px; font:600 13px var(--text);
+  background:none; color:#415559; cursor:pointer;
+}
+header .langs button[aria-pressed="true"] { background:#103b40; color:white; }
+@media(max-width:800px) {
+  header:is(.bar,.topbar) { grid-template-columns:1fr auto; grid-template-rows:56px auto; padding:0 4%; }
+  header .mark { font-size:24px; }
+  header .langs { grid-column:2; }
+  header nav.views { grid-column:1/-1; grid-row:2; justify-content:space-between; flex-wrap:wrap; gap:0 6px; }
+  header nav.views a { min-height:44px; font-size:clamp(11px,3.4vw,15px); }
+}
