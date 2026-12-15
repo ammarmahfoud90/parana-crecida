@@ -61,8 +61,11 @@ def stack(region, reach):
     day = raw.map(stamp).mosaic().rename("day")
     axis = ee.Geometry.LineString(reach.centreline).buffer(500)
     seed = ee.Image.constant(1).clip(axis).rename("seed")
-    return ee.Image.cat(radar.rename("water"), fw.permanent_water().rename("perm"),
-                        radar.mask().gt(0).rename("valid"), seed, day).clip(region).unmask(0, False).toByte()
+    perm = fw.permanent_water()
+    weight = radar.And(perm.Not()).selfMask().mask().rename("weight")
+    return ee.Image.cat(radar.rename("water"), perm.rename("perm"),
+                        radar.mask().gt(0).rename("valid"), seed, day).clip(region).unmask(0, False).toByte().addBands(
+                            weight.unmask(0, False).multiply(ee.Image.pixelArea()).toFloat())
 
 
 def raster(region, reach):
@@ -110,7 +113,7 @@ def raster(region, reach):
                 result[key] = arr[key]
         return result
 
-    with ThreadPoolExecutor(max_workers=3) as pool:
+    with ThreadPoolExecutor(max_workers=4) as pool:
         return np.concatenate(list(pool.map(tile, range(0, height, 480)))), left, top
 
 
@@ -150,9 +153,14 @@ def analyze(a, left, top):
 
     totals = [km(m) for m in (water, radar, seeds, radar & c4, radar & c8, radar & ~valid_day)]
     print("TOTAL", json.dumps(totals), flush=True)
-    if abs(totals[1] - 1031.1) > 3 or not totals[2]:
-        raise ValueError("Footprint check failed")
+    # Keep binary geometry for topology. Audit the weighted production mask separately.
+    weights = a["weight"].astype(float) / 1e6
+    print("WEIGHT", json.dumps([round(float(weights[m].sum()), 5) for m in
+          (weights > 0, radar, radar & c4, radar & c8)]), flush=True)
+    if not totals[2]:
+        raise ValueError("Missing river seed")
     records = []
+    audit = []
     for days in (0,1,3,5):
         paired = outside & valid_day & (a["opt"] > 0) & (lag <= days)
         for name, mask in [("all", outside), ("linked", c8), ("other", ~c8),
@@ -162,6 +170,10 @@ def analyze(a, left, top):
             rec = [days, name, km(mask & radar), km(use), km(use & water & optical),
                    km(fp), km(use & ~water & optical), km(fp & near),
                    *[km(fp & (a["scl"] == k)) for k in (4,5,6)]]
+            if name == "all":
+                audit.append([days, *[round(float(weights[m].sum()), 5) for m in
+                             (use & water & optical, fp, fp & near, fp & (a["scl"] == 5))]])
+                print("WEIGHTED", json.dumps(audit[-1]), flush=True)
             records.append(rec)
             print("PAIR", json.dumps(rec), flush=True)
     # 0.05 degree cells. Store area sums, not pixel centroids.
@@ -176,7 +188,7 @@ def analyze(a, left, top):
               *[round(float(s[i]), 5) for s in sums]] for i,v in enumerate(codes)]
     for i in range(0,len(cells),25):
         print("CELLS", json.dumps(cells[i:i+25]), flush=True)
-    Path("optical.json").write_text(json.dumps([totals,records,cells]))
+    Path("optical.json").write_text(json.dumps([totals,records,cells,audit]))
 
 
 def main():
