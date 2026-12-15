@@ -1,5 +1,7 @@
 # Corrientes–Goya · Altura y superficie de agua abierta
 
+[Ampliación 2016–2026 con el método VH](history/README.md) · Comparación entre episodios y cobertura del corredor.
+
 **Las seis ventanas finales dominan el ajuste.** Entre las ventanas cerradas el 17 y el 29 de octubre de 2026, la superficie detectada fuera de la máscara de agua permanente pasó de 214,4 a 1.043,4 km². La altura media de Corrientes en días de adquisición pasó de 5,11 a 7,33 m. No hay puntos intermedios en esa franja durante el ascenso. La serie no permite fijar una altura de desborde.
 
 ![Las primeras 25 ventanas se agrupan por debajo de 170 km². Las cuatro mayores pertenecen a la misma crecida.](stage-area.svg)
