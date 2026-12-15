@@ -126,6 +126,23 @@
         </table>
       </div>
       <p class="note" data-t="coverGuide"></p>
+      <details id="windPanel" hidden>
+        <summary style="cursor:pointer;padding:1em 0;font-weight:700" data-t="windTitle"></summary>
+        <p class="note" data-t="windMethod"></p>
+        <p class="note" id="windExcluded"></p>
+        <div class="tablewrap" tabindex="0" role="region" data-t-aria="windTitle">
+          <table class="legs">
+            <thead><tr><th data-t="windUTC"></th><th data-t="windSpeed"></th>
+              <th data-t="wetBase"></th><th data-t="missRate"></th>
+              <th data-t="windCore"></th><th data-t="windLoss"></th>
+              <th>VH (dB)</th><th>VV (dB)</th><th data-t="windLag"></th>
+            </tr></thead>
+            <tbody id="windRows"></tbody>
+          </table>
+        </div>
+        <p class="note" data-t="windLimits"></p>
+        <a href="https://github.com/ammarmahfoud90/parana-crecida/blob/main/docs/RADAR_WIND.md" data-t="windLink"></a>
+      </details>
       <p class="note"><a href="https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_DYNAMICWORLD_V1">Dynamic World</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <span lang="en">This dataset is produced for the Dynamic World Project by Google in partnership with National Geographic Society and the World Resources Institute.</span></p>
     </div>
     <a href="https://github.com/ammarmahfoud90/parana-crecida/blob/main/docs/RADAR_ERRORS.md" data-t="maps"></a>
@@ -199,6 +216,13 @@ const T = {
     missHelp: "Del agua que identificó Sentinel-2, esta proporción quedó fuera de la detección radar.",
     extraHelp: "Del agua que marcó el radar, esta proporción quedó fuera de la referencia óptica.",
     largestCover: (fp,fn) => `Mayor superficie detectada solo por el radar — ${fp}. Mayor superficie detectada solo por el óptico — ${fn}.`,
+    windSkip: a => `Se excluyeron ${a} km² de agua óptica en bordes con más de tres días de desfase al verificar la hora de pasada.`,
+    windTitle: "Viento y omisiones en la fecha elegida",
+    windUTC: "Hora UTC", windSpeed: "Viento (m/s)", windCore: "Subgrupo (km²)",
+    windLoss: "Omisión del subgrupo", windLag: "Desfase (días)",
+    windMethod: "Compará filas de la misma hora. El viento a 10 m proviene de ERA5-Land, con celdas de unos 11 km y la hora más cercana a la pasada. Cada intervalo incluye el límite inferior y excluye el superior. La tabla reúne todas las coberturas del tramo.",
+    windLimits: "El subgrupo exige agua según SCL, MNDWI superior a 0,1, altura sobre el drenaje de hasta 10 m y coincidencia de pasadas. VH, VV y el desfase absoluto respecto del óptico son medias del subgrupo. VH interviene en la detección. Ninguna de las dos señales mide directamente el oleaje. Un guion indica falta de datos.",
+    windLink: "Ver análisis de viento y sensibilidad ↗",
     byCover: "¿Cómo cambia el error según la cobertura?",
     groupBy: "Agrupar por", priorLabel: "Cobertura previa · Dynamic World",
     sceneLabel: "Escena del día · Sentinel-2", coverClass: "Clase",
@@ -290,6 +314,13 @@ const T = {
     missHelp: "Share of Sentinel-2 water missed by radar.",
     extraHelp: "Share of radar water outside the optical reference.",
     largestCover: (fp,fn) => `Largest radar-only area — ${fp}. Largest optical-only area — ${fn}.`,
+    windSkip: a => `Excluded ${a} km² of optical water along edges with a lag above three days after checking the pass hour.`,
+    windTitle: "Wind and omissions on the selected date",
+    windUTC: "Hour UTC", windSpeed: "Wind (m/s)", windCore: "Subset (km²)",
+    windLoss: "Subset miss rate", windLag: "Lag (days)",
+    windMethod: "Compare rows within the same hour. ERA5-Land provides 10 m wind on an approximately 11 km grid at the nearest hour to the pass. Bins include the lower bound and exclude the upper bound. All cover types in the reach are included.",
+    windLimits: "The subset requires SCL water, MNDWI above 0.1, height above drainage up to 10 m and matched acquisitions. VH, VV and the absolute lag from the optical date are subset means. VH is used in detection. Neither signal measures waves directly. A dash indicates missing data.",
+    windLink: "See wind analysis and sensitivity checks ↗",
     byCover: "How does disagreement vary by land cover?",
     groupBy: "Group by", priorLabel: "Prior cover · Dynamic World",
     sceneLabel: "Same-day scene · Sentinel-2", coverClass: "Class",
@@ -660,6 +691,29 @@ function selectCycle(i) {
   compare(r.day);
 }
 
+let windData;
+function showWind() {
+  const entry = windData?.rows.find(([key,date]) => key === active?.key && date === ui("coverDay").value);
+  ui("windPanel").hidden = !entry;
+  const body = ui("windRows");
+  body.replaceChildren();
+  if (!entry) return;
+  const area = x => x > 0 && x < 0.005 ? "<" + num(0.01,2) : num(x,2);
+  const rate = (x,n) => n ? num(100*x/n,1) + "%" : "—";
+  let excluded = 0;
+  for (const [utc,v,wet,miss,core,lost,vh,vv,lag] of entry[2]) {
+    if (Math.abs(Date.parse(utc.slice(0,10))-Date.parse(entry[1])) > 3*86400000) {
+      excluded += wet;
+      continue;
+    }
+    const mean = total => core ? num(total/core,2) : "—";
+    tableRow(body,[dateLabel(utc.slice(0,10)) + " " + utc.slice(11,16),
+      v === null ? "—" : v + "–" + (v+1),area(wet),rate(miss,wet),
+      area(core),rate(lost,core),mean(vh),mean(vv),mean(lag)]);
+  }
+  ui("windExcluded").textContent = excluded ? T[lang].windSkip(num(excluded,3)) : "";
+}
+
 let coverData;
 function showCover() {
   const t = T[lang], day = ui("coverDay"), type = ui("coverType");
@@ -672,6 +726,7 @@ function showCover() {
   for (const [,date] of rows) day.add(new Option(dateLabel(date), date));
   day.value = rows.some(r => r[1] === selected) ? selected : rows[rows.length - 1][1];
   if (!type.value) type.value = "prior";
+  showWind();
   const prior = type.value === "prior";
   const names = prior ? t.priorNames : t.sceneNames;
   ui("coverMethod").textContent = prior ? t.priorHelp : t.sceneHelp;
@@ -762,6 +817,11 @@ function resizePlot() {
 }
 if ("ResizeObserver" in window) new ResizeObserver(resizePlot).observe(ui("chart").parentElement);
 else window.addEventListener("resize",resizePlot);
+
+fetch("data/radar_wind.json", {cache:"no-cache"})
+  .then(r => r.ok ? r.json() : null)
+  .then(data => { windData = data; showWind(); })
+  .catch(() => { windData = null; ui("windPanel").hidden = true; });
 
 fetch("data/radar_cover.json", {cache:"no-cache"})
   .then(r => r.ok ? r.json() : null)

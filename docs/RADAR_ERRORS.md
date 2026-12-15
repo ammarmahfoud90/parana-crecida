@@ -55,3 +55,5 @@ Los casos corresponden a cinco tramos con fechas repetidas. Las proporciones son
 Para reproducir el cruce, ejecutar `RADAR_PRIOR_COVER=1 python -m scripts.radar_errors` en el entorno Earth Engine del proyecto. Cada caso debe reproducir el área común, los FP, FN y TP históricos con una tolerancia de 0,02 km². La [corrida](https://github.com/ammarmahfoud90/parana-crecida/actions/runs/49470801246) guarda la matriz en `prior-cover.json`.
 
 [Dynamic World, CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This dataset is produced for the Dynamic World Project by Google in partnership with National Geographic Society and the World Resources Institute. Se agregaron etiquetas diarias y se calcularon superficies por clase.
+
+[Comparación de omisiones, señal VH/VV y viento horario por pasada](RADAR_WIND.md)
