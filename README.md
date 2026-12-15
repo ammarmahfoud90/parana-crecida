@@ -912,6 +912,8 @@ there. Not known to be wrong; not known to be right.
 
 ## What a river level actually tells you about flooded area
 
+[Current VH pilot for Corrientes–Goya](docs/corrientes-goya/README.md) · 31 matched windows, temporal sensitivity and rising/falling comparisons. The withdrawal below applies to the earlier VV study.
+
 **Withdrawn, pending re-measurement.** The 398 observations below were
 measured with the per-stretch VV mask, which has since scored an IoU of
 0.59 against optical water and been replaced by one scoring 0.69. The
