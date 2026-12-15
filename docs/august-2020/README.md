@@ -10,7 +10,7 @@
 
 En la [serie histórica](../corrientes-goya/history/corridor.csv), la superficie fuera de la máscara permanente pasó de 439,9 km² al 1 de agosto a 664,8 al 13 y 1.031,1 al 25. Bajó a 637,9 al 6 de septiembre. La altura media de Corrientes en los días de adquisición del tercer ciclo fue 1,55 m y la de Goya fue 1,48 m.
 
-**Dos cálculos de superficie.** Para analizar la continuidad se reconstruyó una grilla binaria de 60 m nominales. Dio 1.045,0 km² fuera de la máscara permanente, 13,9 km² más que la serie histórica (+1,35 %). Volver a sumar en esa grilla con los pesos de la máscara y el área de píxel de Earth Engine reprodujo 1.045,0. La diferencia con la reducción regional sigue sin atribución exacta. Las tablas siguientes corresponden a la grilla, sin reescalar. El dato histórico permanece intacto.
+**Dos cálculos de superficie.** Para analizar la continuidad se reconstruyó una grilla binaria de 60 m nominales. Dio 1.045,0 km² fuera de la máscara permanente, 13,9 km² más que la serie histórica (+1,35 %). Volver a sumar en esa grilla con los pesos de la máscara y el área de píxel de Earth Engine reprodujo 1.045,0. La [revisión posterior](../vh-confidence/README.md) identificó un origen de grilla diferente y el efecto de las celdas de borde. El mapa corregido reproduce los 1.031,1 km² de la serie. Las tablas siguientes corresponden a la grilla, sin reescalar. El dato histórico permanece intacto.
 
 | Desfase máximo | Radar con referencia (km²) | Coincidencia en agua (km²) | Solo radar (km²) | Radar sin referencia (km²) |
 |---|---:|---:|---:|---:|

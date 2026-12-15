@@ -1,23 +1,25 @@
 # Corrientes–Goya | Confianza experimental del radar
 
-**La clasificación ayuda a decidir dónde revisar imágenes. Descartar la clase baja eliminaría agua corroborada por ambos sensores.** El 10 de noviembre de 2026 el óptico indicó agua en 152,0 de los 194,8 km² comparables de esa clase. El 25 de agosto de 2020 apenas lo hizo en 0,8 de 781,3 km².
+[Explorar los mapas en el sitio](https://ammarmahfoud90.github.io/parana-crecida/flood.html#confianza)
+
+**Las seis superficies coinciden con la serie histórica** al conservar la grilla de origen y el peso de borde. No se modificaron las observaciones históricas ni el umbral. Las clases ayudan a priorizar la inspección. El 10 de noviembre de 2026 Sentinel‑2 detectó agua en 150,8 de los 194,0 km² comparables de confianza baja. Descartar automáticamente esa clase eliminaría agua corroborada por ambos sensores.
 
 ![Distribución espacial y porcentaje de superficie por clase](map.png)
 
 ## Resultados y mapas para QGIS
 
-Cada fecha enlaza al GeoTIFF. Las columnas de confianza muestran **coincidencia con agua óptica / cobertura óptica** dentro de la clase, ambas en porcentaje. Por ejemplo, 50,5 / 9,1 significa que solo pudo contrastarse el 9,1 % de esa clase y la mitad de esa parte coincidió. Los km² son detecciones fuera de la máscara permanente antes de comparar con Sentinel‑2.
+Cada fecha enlaza al GeoTIFF. Las tres últimas columnas muestran **coincidencia con agua óptica / cobertura óptica**, en porcentajes dentro de cada clase. Las áreas corresponden al radar fuera de la máscara permanente antes de comparar con Sentinel‑2.
 
-| Cierre y GeoTIFF | Serie original (km²) | Mapa (km²) | Baja | Media | Alta |
+| Cierre y GeoTIFF | Mapa anterior (km²) | Mapa corregido y serie (km²) | Baja | Media | Alta |
 |---|---:|---:|---:|---:|---:|
-| [25/08/2020](2020-08-25.tif) | 1.031,1 | 1.045,0 | 0,1 / 88,2 | 19,4 / 34,9 | 50,5 / 9,1 |
-| [16/05/2021](2021-05-16.tif) | 54,2 | 64,3 | 10,9 / 21,1 | 52,9 / 31,8 | 67,3 / 71,4 |
-| [16/09/2025](2025-09-16.tif) | 141,8 | 151,6 | 1,1 / 61,7 | 15,2 / 25,8 | 79,2 / 13,1 |
-| [26/05/2026](2026-05-26.tif) | 119,1 | 128,4 | 8,7 / 99,8 | 33,8 / 99,5 | 85,7 / 99,6 |
-| [17/10/2026](2026-10-17.tif) | 214,4 | 225,6 | 11,3 / 1,1 | 36,1 / 0,6 | 97,7 / 0,6 |
-| [10/11/2026](2026-11-10.tif) | 1.388,9 | 1.403,2 | 78,0 / 39,2 | 91,7 / 39,6 | 94,9 / 79,0 |
+| [25/08/2020](2020-08-25.tif) | 1.045,0 | 1.031,1 | 0,1 / 88,3 | 17,7 / 34,5 | 35,9 / 7,8 |
+| [16/05/2021](2021-05-16.tif) | 64,3 | 54,2 | 14,1 / 22,4 | 46,9 / 29,5 | 58,5 / 72,4 |
+| [16/09/2025](2025-09-16.tif) | 151,6 | 141,8 | 1,1 / 61,1 | 14,7 / 26,0 | 73,6 / 10,2 |
+| [26/05/2026](2026-05-26.tif) | 128,4 | 119,1 | 9,1 / 99,7 | 32,6 / 99,5 | 84,3 / 99,6 |
+| [17/10/2026](2026-10-17.tif) | 225,6 | 214,4 | 10,6 / 1,2 | 31,6 / 0,7 | 98,7 / 0,5 |
+| [10/11/2026](2026-11-10.tif) | 1.403,2 | 1.388,9 | 77,8 / 39,1 | 91,6 / 39,5 | 95,0 / 79,2 |
 
-El orden baja, media y alta se mantuvo en la superficie comparable de las seis fechas. Solo tres fechas alcanzaron al menos 20 % de cobertura en cada clase y solo el 26 de mayo de 2026 superó el 40 % en las tres. **El 17 de octubre no permite sacar conclusiones sobre el corredor**, con apenas 1,8 km² comparables en total. En mayo de 2021 la grilla supera en aproximadamente 19 % a la serie original. Reconciliar ambos cálculos es prioritario antes de publicar superficies por clase.
+La coincidencia aumentó de baja a media y de media a alta en las seis fechas. Solo tres tuvieron al menos 20 % de cobertura en cada clase y solo el 26 de mayo de 2026 superó el 40 % en las tres. El 17 de octubre apenas se pudieron comparar 1,8 km², por lo que sus porcentajes no permiten evaluar el corredor completo.
 
 ## Cómo se asignan las clases
 
@@ -45,9 +47,13 @@ Los cierres de agosto de 2020 y noviembre de 2026 ya participaron en la explorac
 
 Los GeoTIFF están en EPSG:4326. En QGIS usar valores únicos con 1 baja, 2 media y 3 alta. El valor 0 queda sin clasificar e incluye el agua permanente, superficies sin detección y zonas sin observación. No se debe interpretar como terreno seco.
 
-La grilla geográfica tiene un paso de 60 m nominales en el ecuador. Se calculó el área por latitud en WGS84. La clasificación usa celdas binarias por centro de píxel y la serie publicada utiliza una reducción regional de Earth Engine. Las diferencias exactas no se han aislado. Se conservan ambas mediciones sin reescalar.
+La grilla usa la proyección de la máscara histórica a 60 m con su origen nativo, heredado de MERIT/Hydro. La primera versión partía de 0° de longitud y latitud. Desplazar la grilla cambia qué píxeles de radar y agua permanente coinciden. Para el 16/05/2021 la medición pasó de 64,339 a 54,244 km² al alinear las celdas. Al ponderar el recorte del corredor quedó en 54,181 km², igual a la reducción histórica a tres decimales.
 
-[Tabla de áreas y cobertura](agreement.csv) · [Ejecución en Earth Engine](https://github.com/ammarmahfoud90/parana-crecida/actions/runs/49608675157) · [Código](../../scripts/vh_confidence.py)
+El cálculo suma el área de Earth Engine para las celdas interiores. Dentro de los 160 m del borde recupera la contribución de cada píxel mediante el mismo reductor regional que la serie. Es una franja de cálculo, no una exclusión. El GeoTIFF guarda categorías. Para superficies exactas usar el CSV, ya que contar píxeles enteros en QGIS omite el peso de borde. El proceso se detiene si el total corregido difiere más de 0,001 km² de la reducción regional. [Control de las seis fechas](balance.csv).
+
+Para regenerar las vistas del sitio ejecutar `python -m scripts.render_confidence` con Pillow y DejaVu Sans. Se dibuja la categoría más frecuente entre las detecciones de cada bloque de 5 × 5 píxeles. La tabla usa la resolución original.
+
+[Tabla de áreas y cobertura](agreement.csv) · [Ejecución en Earth Engine](https://github.com/ammarmahfoud90/parana-crecida/actions/runs/49612926859) · [Código](../../scripts/vh_confidence.py)
 
 El flujo ejecuta `python -m scripts.vh_confidence AAAA-MM-DD` con Earth Engine, SciPy y Rasterio. Cada JSON contiene la fecha de cierre, pares de código y área en km², y celdas de resumen. Las últimas tres cifras del código indican cobertura (9 incierta), clase y contraste óptico (0 sin par, 1 sin agua, 2 agua). La parte entera de dividir por 1000 contiene indicadores de conexión (8), repetición (4), franja angular (2) y falta de algún ciclo anterior (1). Las celdas guardan latitud sur y longitud oeste multiplicadas por 40 y las áreas baja, media y alta. Desde la raíz, `python -m scripts.summarize_confidence` y `python -m scripts.plot_confidence` regeneran la tabla y la figura sin conexión usando los JSON y Matplotlib.
 

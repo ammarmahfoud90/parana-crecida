@@ -42,6 +42,7 @@
     <a href="https://alerta.ina.gob.ar/" target="_blank" rel="noopener" data-t="officialLink"></a>
   </p>
 
+  <a class="qc-jump" href="#confianza" data-t="qcJump"></a>
   <div id="error" class="err" role="alert" hidden></div>
 
   <section id="panel" hidden tabindex="-1" aria-labelledby="panelTitle">
@@ -81,6 +82,47 @@
       </aside>
     </div>
     <p class="note"><span data-t="coverageHelp"></span> <span data-t="floorNote"></span></p>
+  </section>
+
+  <section id="confianza" aria-labelledby="confTitle">
+    <div class="qc-head">
+      <div>
+        <div class="qc-over">CORRIENTES — GOYA · SENTINEL-1</div>
+        <h2 id="confTitle" data-t="qcTitle"></h2>
+      </div>
+      <label><span data-t="qcCycle"></span> <select id="qcDate"></select></label>
+    </div>
+    <div id="qcBody">
+      <figure class="qc-map">
+        <img id="qcRaster" width="480" height="820" alt="">
+        <figcaption data-t="qcCaption"></figcaption>
+      </figure>
+      <div class="qc-info">
+        <div id="qcReadout" aria-live="polite">
+          <div class="qc-meta" id="qcWindow"></div>
+          <strong id="qcTotal"></strong>
+          <p data-t="qcTotalHelp"></p>
+          <div id="qcBar" aria-hidden="true"></div>
+          <table>
+            <thead><tr><th data-t="qcLevel"></th><th>km²</th><th data-t="qcChecked"></th><th data-t="qcMatch"></th></tr></thead>
+            <tbody id="qcRows"></tbody>
+          </table>
+          <p id="qcFinding"></p>
+        </div>
+        <p class="note" data-t="qcExplain"></p>
+        <details>
+          <summary data-t="qcRule"></summary>
+          <p class="note" data-t="qcMethod"></p>
+          <p class="note" data-t="qcGrid"></p>
+        </details>
+        <div class="qc-links">
+          <a id="qcTif" data-t="qcFile"></a>
+          <a href="data/confidence/agreement.csv" download>CSV ↓</a>
+          <a href="https://github.com/ammarmahfoud90/parana-crecida/tree/main/docs/vh-confidence" data-t="qcReport"></a>
+        </div>
+      </div>
+    </div>
+    <p id="qcError" role="alert" hidden data-t="qcError"></p>
   </section>
 
   <section id="quality" hidden aria-labelledby="qualityTitle">
@@ -258,6 +300,24 @@ const T = {
     htmlLang: "es", locale: "es-AR",
     title: "Superficie, tramo por tramo",
     subtitle: "Evolución del agua abierta y calidad de la detección",
+    qcTitle: "¿Cuándo confiar en el radar?",
+    qcCycle: "Cierre del ciclo",
+    qcTotalHelp: "Agua detectada fuera de la máscara permanente.",
+    qcLevel: "Confianza",
+    qcChecked: "Cobertura",
+    qcMatch: "Coincidencia",
+    qcCaption: "La línea gris sigue el Paraná. Cada bloque muestra la clase predominante entre las detecciones.",
+    qcExplain: "Cobertura indica qué parte de cada clase pudo comparar Sentinel‑2. Coincidencia indica qué porcentaje de esa parte también apareció como agua en la imagen óptica. Revisá las detecciones de confianza baja antes de descartarlas.",
+    qcRule: "Cómo se calcula la confianza",
+    qcMethod: "Prueba en seis fechas. Suma dos puntos por conexión visible al cauce, uno por repetición en al menos uno de los dos ciclos previos y uno por agua o vegetación inundada previa. Resta uno por cultivos o suelo desnudo y otro por un ángulo de 44° a menos de 45°. Con cero o menos la confianza es baja, con uno media y con dos o más alta.",
+    qcGrid: "La grilla de 60 m se alinea con la serie histórica y pondera los bordes del corredor. El contraste usa la imagen óptica válida más cercana a ±3 días. Las clases son orientativas y no equivalen a probabilidades de inundación.",
+    qcFile: "GeoTIFF para QGIS ↓",
+    qcReport: "Método y resultados ↗",
+    qcError: "No se pudo cargar la comparación histórica.",
+    qcClasses: ["Baja","Media","Alta"],
+    qcAlt: "Confianza del radar entre Corrientes y Goya",
+    qcJump: "Ver los seis mapas de confianza del radar →",
+    qcSparse: "Hay poca cobertura óptica en al menos una clase. Compará con el 26 de mayo de 2026 antes de sacar conclusiones.",
     langGroup: "Idioma", viewsNav: "Vistas",
     skipLink: "Saltar al contenido",
     viewSpace: "Desde el espacio", viewMap: "Mapa",
@@ -356,6 +416,24 @@ const T = {
     htmlLang: "en", locale: "en-GB",
     title: "Surface, stretch by stretch",
     subtitle: "Open water trends and detection quality",
+    qcTitle: "When can we trust radar?",
+    qcCycle: "Cycle ending",
+    qcTotalHelp: "Water detected outside the permanent mask.",
+    qcLevel: "Confidence",
+    qcChecked: "Coverage",
+    qcMatch: "Agreement",
+    qcCaption: "The grey line follows the Paraná. Each block shows the dominant class among detections.",
+    qcExplain: "Coverage shows how much of each class could be checked with Sentinel‑2. Agreement shows the share of that area also detected as water in the optical image. Review low-confidence detections before excluding them.",
+    qcRule: "How confidence is calculated",
+    qcMethod: "Six-date experiment. Add two points for a visible connection to the channel, one for detection in either of the previous two cycles and one for previous water or flooded vegetation. Subtract one for crops or bare ground and one for angles from 44° to below 45°. Zero or less is low, one is medium and two or more is high.",
+    qcGrid: "The 60 m grid follows the historical series and weights boundary pixels. The check uses the nearest valid optical observation within three days. Classes guide review and do not give flood probabilities.",
+    qcFile: "GeoTIFF for QGIS ↓",
+    qcReport: "Method and results ↗",
+    qcError: "Historical comparison unavailable.",
+    qcClasses: ["Low","Medium","High"],
+    qcAlt: "Radar confidence from Corrientes to Goya",
+    qcJump: "Explore the six radar confidence maps →",
+    qcSparse: "Optical coverage is limited for at least one class. Compare with 26 May 2026 before drawing conclusions.",
     langGroup: "Language", viewsNav: "Views",
     skipLink: "Skip to content",
     viewSpace: "From space", viewMap: "Map",
@@ -846,13 +924,14 @@ setLang(pickLang());
 
 fetch("data/floodwater.json", { cache: "no-cache" })
   .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-  .then((data) => { payload = data; render(data); })
+  .then((data) => { payload = data; render(data); if (location.hash === "#confianza") ui("confianza").scrollIntoView(); })
   .catch((err) => {
     const box = document.getElementById("error");
     box.textContent = "No se pudieron cargar los datos / could not load data: " + err.message;
     box.hidden = false;
   });
 </script>
+<script src="confidence.js" defer></script>
 <script src="site.js" defer></script>
 </body>
 </html>

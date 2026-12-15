@@ -463,3 +463,5 @@ footer.close {
   .hero-actions a { padding-inline:9px; }
   .hero-actions svg { width:16px; }
 }
+
+@media (min-width: 801px) { .hero-actions {max-width:calc(100% - 305px)} }
