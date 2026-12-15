@@ -59,7 +59,7 @@ def prior_cover(region, start):
     return mode.updateMask(n.gte(3).And(votes.multiply(2).gt(n))).unmask(9, False).toInt()
 
 
-def diagnose(row, reach, *, cover=False):
+def diagnose(row, reach, *, cover=False, wind=False):
     import ee
     from parana_crecida import floodwater as fw, flooded as fl
 
@@ -124,6 +124,10 @@ def diagnose(row, reach, *, cover=False):
     code = xy.select("longitude").add(1800).multiply(1800).add(xy.select("latitude")).add(900)
     one = ee.Image.constant(1)
     current, blend = preds["current"], preds["blend"]
+    if wind:
+        from scripts.radar_wind import measure
+        return measure(row, region, start, end, ref, current, scl,
+                       optical_day.select("md"), low, dual, vv, lag, grouped)
     if cover:
         groups = grouped([current.Not().And(ref.Not()), current.And(ref.Not()),
                           ref.And(current.Not()), current.And(ref)], prior_cover(region, start))
