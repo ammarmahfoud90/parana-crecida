@@ -8,8 +8,7 @@ from pathlib import Path
 
 from scripts.august_2020 import optical
 
-CASES = ["2019-06-08", "2019-10-30", "2020-08-25", "2021-09-01",
-         "2025-08-11", "2026-03-03", "2026-10-29", "2026-11-10"]
+CASES = ["2018-02-01","2018-02-13","2019-05-27","2019-06-08","2019-06-20","2019-10-30","2020-08-25","2021-09-01","2025-08-11","2026-03-03","2026-10-29","2026-11-10"]
 CUTS = (24, 25, 26, 27, 28)
 
 
@@ -40,9 +39,8 @@ def evaluate(end):
         if order:
             mosaics.append(ee.ImageCollection.fromImages([refs[k] for k in order]).mosaic()
                            .updateMask(source.eq((day-start).days)))
-    if not mosaics:
-        raise ValueError("No optical pairs")
-    ref = ee.ImageCollection.fromImages(mosaics).mosaic()
+    ref = (ee.ImageCollection.fromImages(mosaics).mosaic() if mosaics else
+           ee.Image.constant([0,0,0]).rename(["ref","scl","near"]).selfMask())
     wet = ref.select("ref")
     base = vh.lt(-25).And(outside)
     fp = base.And(wet.Not())
@@ -51,7 +49,7 @@ def evaluate(end):
               .filter(ee.Filter.eq("instrumentMode","IW"))
               .filter(ee.Filter.listContains("transmitterReceiverPolarisation","VH"))
               .map(lambda im: im.select("angle").updateMask(im.select("VH").mask())).mosaic())
-    metrics = {"radar": base, "bare": fp.And(ref.select("scl").eq(5)),
+    metrics = {"radar": base, "paired": vh.mask().gt(0).And(outside).And(wet.mask().gt(0)), "bare": fp.And(ref.select("scl").eq(5)),
                "near": fp.And(ref.select("near")), "angle44": fp.And(angles.gte(44)).And(angles.lt(45)),
                "tp44": base.And(wet).And(angles.gte(44)).And(angles.lt(45))}
     for cut in CUTS:
@@ -64,7 +62,7 @@ def evaluate(end):
         reducer=ee.Reducer.sum(), geometry=region, scale=fl.AREA_SCALE_M,
         maxPixels=1e10, bestEffort=True).getInfo()
     areas = {k: round((result.get(k) or 0)/1e6, 5) for k in metrics}
-    print("RESULT", json.dumps([end, areas]), flush=True)
+    print("AREAS", json.dumps([end, list(areas), list(areas.values())]), flush=True)
     if abs(areas["radar"]-float(row["outside_km2"])) > .5:
         raise ValueError("Recheck historical footprint")
     Path(end+".json").write_text(json.dumps([end, areas]))
