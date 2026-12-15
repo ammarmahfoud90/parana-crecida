@@ -11,3 +11,5 @@ def test_wind_bins_keep_unknown_and_conserve_omissions():
     assert b[1] is None
     with pytest.raises(ValueError):
         decode(row, groups[:1])
+    with pytest.raises(ValueError):
+        decode(row, groups, {3})

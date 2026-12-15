@@ -11,10 +11,12 @@ COLUMNS = ["utc", "wind_floor_ms", "optical", "miss", "core", "core_miss",
            "core_vh_db_km2", "core_vv_db_km2", "core_lag_day_km2"]
 
 
-def decode(row, sums):
+def decode(row, sums, hours=None):
     result = []
     for code, *values in sums:
         hour, speed = divmod(code, 100)
+        if hours is not None and hour not in hours:
+            raise ValueError(f"Mixed acquisition hour: {hour}")
         stamp = datetime.fromtimestamp(hour * 3600, timezone.utc).isoformat()
         result.append([stamp, None if speed == 99 else speed, *values])
     for i, key in [(2, "optical_km2"), (3, "fn_km2")]:
@@ -35,8 +37,11 @@ def measure(row, region, start, end, ref, pred, scl, md, low, dual, vv, lag, gro
         when = ee.Date(hour.multiply(3600000))
         uv = hourly.filterDate(when, when.advance(1, "hour")).first()
         speed = uv.pow(2).reduce(ee.Reducer.sum()).sqrt().floor().unmask(99, False)
-        # Inherit the native VH mask, even where wind is missing.
-        return img.select("VH").double().multiply(0).add(speed.double()).add(hour.multiply(100)).toInt()
+        # Do not blend categorical tags across partially masked swath edges.
+        native = img.select("VH")
+        mask = native.mask().gt(0)
+        return (native.unmask(0).double().multiply(0).add(speed.double())
+                .add(hour.multiply(100)).toInt().mask(mask))
 
     def time(img):
         return img.select("VH").double().multiply(0).add(img.date().millis())
@@ -50,7 +55,8 @@ def measure(row, region, start, end, ref, pred, scl, md, low, dual, vv, lag, gro
     miss = ref.And(pred.Not())
     groups = grouped([ref, miss, core, core.And(miss), core.multiply(vh),
                       core.multiply(vv), core.multiply(lag)], code)
-    return decode(row, groups)
+    hours = {(t + 1800000) // 3600000 for t in raw.aggregate_array("system:time_start").getInfo()}
+    return decode(row, groups, hours)
 
 
 def main():
