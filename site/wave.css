@@ -1,0 +1,64 @@
+/* Observed daily wave and historical travel times */
+body { background:#f4f7f7; color:#102f36; }
+.wrap { padding:0 max(4%, (100% - 1320px)/2); }
+.wave-title,.wave-top,.wave-tools,#periods,.pair,#waveReading {
+  display:flex; align-items:center; gap:10px 20px; flex-wrap:wrap;
+}
+.wave-title { align-items:baseline; margin:28px 0 18px; }
+.wave-title h1 { margin:0; font:normal clamp(34px,3.6vw,54px)/1.1 Georgia,serif; letter-spacing:-.04em; }
+.wave-title p { margin:0; color:#486267; font-size:16px; }
+#content .notice { padding:14px 18px; margin:0; background:#e5eeee; border-radius:12px; font-size:14px; }
+#meta { margin:14px 0; }
+#explorer,.chartbox,.tablewrap { background:white; border:1px solid #dae6e6; border-radius:16px; }
+#explorer { padding:clamp(16px,2vw,32px); scroll-margin:12px; box-shadow:0 4px 16px #13363708; }
+.wave-top { justify-content:space-between; }
+.wave-top h2 { font:600 clamp(22px,2vw,30px)/1.2 var(--text); letter-spacing:-.03em; margin:0; }
+.wave-top a,.legs a { color:#006c62; font-weight:600; }
+.wave-top a { font-size:14px; }
+.wave-tools { align-items:end; margin:22px 0; }
+.wave-tools label { flex:1 1 260px; min-width:0; font:600 14px var(--text); }
+.wave-tools select,#periods button { cursor:pointer; color:#103e43; font:600 15px var(--text); }
+.wave-tools select { display:block; width:100%; border:1px solid #cadcdc; border-radius:10px; background:#f8fbfb; margin-top:6px; padding:0 10px; height:46px; }
+#periods { gap:0; padding:4px; background:#edf3f3; border-radius:26px; }
+#periods button { border:0; border-radius:22px; padding:10px 16px; background:none; }
+#periods button[aria-pressed=true] { background:#006e65; color:white; }
+#periods button:hover { background:#103b40; color:white; }
+.wave-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(265px,27%); gap:26px; }
+.wave-plot { min-width:0; }
+.pair,#waveReading { font-size:15px; }
+.pair strong,#waveReading span { display:inline-flex; align-items:center; gap:8px; }
+.pair strong::before,#waveReading span::before { content:""; width:22px; border-top:3px solid #00786e; }
+#downName::before,#downReading::before { border-top:3px dashed #7442af; }
+#pairChart { display:block; width:100%; margin:10px 0 0; font:12px var(--text); fill:#425960; cursor:crosshair; }
+#waveDay { width:calc(100% - 40px); height:34px; margin:0 0 0 33px; accent-color:#00766b; cursor:pointer; }
+#waveReading { gap:6px 16px; margin:4px 0 12px; font-variant-numeric:tabular-nums; }
+.wave-plot p,.travel p { margin:0; font-size:14px; color:#435e64; }
+.travel { background:#e1f3ed; padding:22px; border-radius:12px; font-size:15px; align-self:stretch; }
+.travel h3 { margin:0 0 24px; font-size:19px; font-weight:600; line-height:1.25; }
+#travelMedian { display:block; font-size:clamp(30px,3vw,46px); letter-spacing:-.04em; line-height:1.2; }
+.travel dl { display:grid; grid-template-columns:1fr auto; gap:12px 10px; border-block:1px solid #b6d9cf; padding:18px 0; }
+.travel dd { margin:0; font-weight:600; text-align:right; }
+#headline { background:#0c3740; color:white; margin-top:20px; border-radius:14px; }
+#headline .cap,#headline .big { color:inherit; }
+#mapHelp { margin-bottom:14px; }
+#chart { min-width:900px; cursor:crosshair; }
+.chartbox { padding:16px; }
+#content h2.section { font:600 clamp(23px,2.4vw,36px)/1.2 var(--text); text-transform:none; letter-spacing:-.03em; margin:42px 0 18px; }
+table.legs { min-width:720px; font-size:16px; }
+table.legs th { background:#103b40; color:white; }
+table.legs tbody tr:nth-child(odd) { background:#eef6f4; }
+@media(max-width:850px) {
+  .wave-grid { grid-template-columns:1fr; gap:16px; }
+  .travel { padding:16px; }
+  .travel h3 { margin-bottom:12px; }
+  .travel dl { padding:12px 0; }
+}
+@media(max-width:665px) {
+  .wrap { padding:0 3%; }
+  .wave-title { margin-top:18px; }
+  #periods { width:100%; }
+  #periods button { flex:1; font-size:13px; padding:10px 4px; }
+  .wave-tools select { font-size:14px; }
+  #waveReading { display:grid; font-size:14px; }
+  .chartbox { padding:10px; }
+}

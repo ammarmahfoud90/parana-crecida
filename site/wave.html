@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Imbue:opsz,wght@10..100,400&family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="wave.css">
 <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -27,16 +28,8 @@
       <button type="button" data-lang="en" aria-pressed="false">EN</button>
     </div>
 </header>
-<div class="strip" aria-hidden="true">
-  <div><img src="media/basemap/ita_ibate_corrientes.webp" width="2048" height="682" alt="" decoding="async"></div>
-  <div class="f1"></div>
-  <div><img src="media/basemap/goya_la_paz.webp" width="734" height="2048" alt="" decoding="async"></div>
-  <div><img src="media/basemap/puerto_iguazu_libertador.webp" width="996" height="2048" alt="" decoding="async"></div>
-  <div class="f2"></div>
-  <div><img src="media/basemap/la_paz_parana.webp" width="1745" height="2048" alt="" decoding="async"></div>
-</div>
 <div class="wrap">
-  <div class="pagehead">
+  <div class="wave-title">
     <h1 data-t="title"></h1>
     <p class="sub" data-t="subtitle"></p>
   </div>
@@ -56,6 +49,43 @@
     <span><span data-t="generatedAt"></span> <b id="genAt"></b></span>
   </div>
 
+  <section id="explorer" hidden aria-labelledby="exploreTitle" tabindex="-1">
+    <div class="wave-top">
+      <h2 id="exploreTitle" data-t="exploreTitle"></h2>
+      <a href="data/csv/travel_times.csv" download data-t="travelCsv"></a>
+    </div>
+    <div class="wave-tools">
+      <label><span data-t="legChoice"></span><select id="legChoice"></select></label>
+      <div id="periods" role="group" data-t-aria="periodLabel">
+        <button type="button" data-period="30" data-t="period30"></button>
+        <button type="button" data-period="90" data-t="period90"></button>
+        <button type="button" data-period="180" data-t="period180"></button>
+      </div>
+    </div>
+    <div class="wave-grid">
+      <div class="wave-plot">
+        <div class="pair"><strong id="upName"></strong><strong id="downName"></strong></div>
+        <svg id="pairChart" role="img" aria-labelledby="pairTitle"></svg>
+        <input id="waveDay" type="range" min="0" step="1" data-t-aria="dayChoice">
+        <div id="waveReading" role="status">
+          <b id="readDate"></b><span id="upReading"></span><span id="downReading"></span>
+        </div>
+        <p data-t="readGuide"></p>
+      </div>
+      <aside class="travel">
+        <h3 data-t="history"></h3>
+        <span data-t="medianName"></span>
+        <strong id="travelMedian"></strong>
+        <dl>
+          <dt data-t="middle"></dt><dd id="travelRange"></dd>
+          <dt data-t="matched"></dt><dd id="travelCount"></dd>
+          <dt data-t="distance"></dt><dd id="travelKm"></dd>
+        </dl>
+        <p id="travelLimit"></p>
+      </aside>
+    </div>
+  </section>
+
   <div class="headline" id="headline" hidden>
     <span class="big" id="celerity">–</span>
     <span class="cap" id="celerityCap"></span>
@@ -63,6 +93,7 @@
   </div>
 
   <h2 class="section" data-t="chartHeading"></h2>
+  <p id="mapHelp" class="cap" hidden data-t="mapHelp"></p>
   <div class="chartbox">
     <svg id="chart" role="img" aria-labelledby="chartTitle chartDesc">
       <title id="chartTitle"></title>
@@ -137,6 +168,26 @@
 
 const T = {
   es: {
+    exploreTitle: "La onda entre dos estaciones",
+    travelCsv: "Descargar tiempos de viaje ↓",
+    legChoice: "Tramo de aguas arriba a aguas abajo",
+    periodLabel: "Período",
+    dayChoice: "Día observado",
+    history: "Tiempo histórico entre picos",
+    middle: "50 % central",
+    matched: "Crecidas emparejadas",
+    distance: "Distancia",
+    readGuide: "Las curvas muestran el percentil de altura de cada estación para esa época del año. Tocá el gráfico o mové el control para leer las alturas en metros. Los cortes indican datos faltantes. Dos picos cercanos pueden pertenecer a crecidas distintas.",
+    limitDaily: "La lectura diaria limita la precisión del tiempo de viaje. Por eso se omite la velocidad de este tramo.",
+    speedName: "Velocidad histórica del pico",
+    missing: "Sin dato",
+    medianName: "Mediana",
+    pairRank: "Percentil de altura",
+    mapHelp: "Elegí una fecha en la matriz para consultarla en el gráfico del tramo. Las filas resaltadas indican las dos estaciones seleccionadas.",
+    viewLeg: "Ver tramo",
+    period30: "30 días",
+    period90: "90 días",
+    period180: "180 días",
     viewSpace: "Desde el espacio",
     htmlLang: "es", locale: "es-AR",
     title: "La onda de crecida",
@@ -145,8 +196,8 @@ const T = {
     provHeading: "De dónde sale cada número",
     provMeasuredLabel: "Medido", provCalculatedLabel: "Calculado acá", provMissingLabel: "Sin dato",
     provMeasured: "Las alturas diarias del INA en cada estación de la cadena.",
-    provCalculated: "Las crestas detectadas, los tiempos de viaje entre estaciones medidos sobre todo el registro, y las llegadas proyectadas. La precisión de esas llegadas está medida y publicada al lado: el pico real cayó dentro de la ventana en el 23% de los casos.",
-    provMissing: "Los tramos sin suficientes crecidas emparejadas no muestran tiempo de viaje, y la proyección se corta ahí en vez de saltearlos.", viewsNav: "Vistas",
+    provCalculated: "Los percentiles de altura, los picos detectados y los tiempos de viaje históricos entre estaciones. Las fechas de llegada se retiraron tras evaluar su precisión.",
+    provMissing: "Los tramos con pocas crecidas emparejadas pueden carecer de estimaciones. Los días sin registro quedan en blanco.", viewsNav: "Vistas",
     skipLink: "Saltar al contenido", viewToday: "El río hoy", viewWave: "La onda",
     viewDrivers: "Aguas arriba",
     viewFlood: "Superficie",
@@ -175,17 +226,37 @@ const T = {
     aheadNoneLegs: "El pico está en un tramo sin tiempos de viaje medidos, así que no se puede seguir río abajo.",
     aheadNoneData: "Sin datos suficientes para ubicar el frente de la crecida.",
     legsHeading: "Cuánto tarda el pico en cada tramo",
-    colLeg: "Tramo", colKm: "km", colDays: "Días", colSpread: "Rango",
+    colLeg: "Tramo", colKm: "km", colDays: "Mediana", colSpread: "P25–P75 (días)",
     colWaves: "Crecidas", colSpeed: "km/día",
     legsNote: "Mediana sobre todas las crecidas del registro. El rango es el cuartil 25 a 75. Los tramos cortos no muestran velocidad: con datos diarios, un tramo de 20 km no se puede medir mejor que al día.",
-    celerityCap: "km por día",
-    celerityNote: (km, days, legs) => `Velocidad media del pico sobre ${fmt(km, 0)} km y ${legs} tramos: el registro histórico da ${fmt(days, 0)} días de Corrientes a Villa Constitución.`,
+    celerityCap: "km/día de referencia",
+    celerityNote: (km, days, legs) => `Distancia dividida por la suma de las medianas históricas (${decimal(days)} días en ${legs} tramos y ${decimal(km)} km). Cada tramo puede reunir crecidas distintas.`,
     method: "Los picos se detectan sobre el nivel diario de cada estación, suavizado con una media centrada para no correr la fecha del pico. Cada pico se compara con lo normal de esa estación para ese día del año, usando entre 46 y 143 años de registro. Los tiempos de viaje se miden emparejando picos entre estaciones vecinas y, por separado, por correlación cruzada; se publican los dos.",
     credits: "Fuente: Instituto Nacional del Agua (INA), Argentina. Topografía fluvial: HydroRIVERS v10.",
     noData: "sin dato",
-    days: (n) => (n === 1 ? "1 día" : fmt(n, 0) + " días"),
+    days: (n) => (n === 1 ? "1 día" : decimal(n) + " días"),
   },
   en: {
+    exploreTitle: "Wave between two gauges",
+    travelCsv: "Download travel times ↓",
+    legChoice: "Upstream to downstream",
+    periodLabel: "Time range",
+    dayChoice: "Observation day",
+    history: "Historical time between crests",
+    middle: "Middle 50%",
+    matched: "Matched floods",
+    distance: "Distance",
+    readGuide: "Lines show each gauge’s seasonal stage percentile. Tap the chart or move the slider to read levels in metres. Gaps indicate missing data. Nearby peaks may belong to different floods.",
+    limitDaily: "Daily readings limit travel-time precision. Speed is omitted for this stretch.",
+    speedName: "Historical crest speed",
+    missing: "No data",
+    medianName: "Median",
+    pairRank: "Stage percentile",
+    mapHelp: "Pick a date on the grid to inspect it in the chart above. Highlighted rows show the two selected stations.",
+    viewLeg: "View stretch",
+    period30: "30 days",
+    period90: "90 days",
+    period180: "180 days",
     viewSpace: "From space",
     htmlLang: "en", locale: "en-GB",
     title: "The flood wave",
@@ -194,8 +265,8 @@ const T = {
     provHeading: "Where each number comes from",
     provMeasuredLabel: "Measured", provCalculatedLabel: "Calculated here", provMissingLabel: "Missing",
     provMeasured: "INA's daily levels at each gauge on the chain.",
-    provCalculated: "The detected crests, the travel times between gauges measured over the whole record, and the projected arrivals. The accuracy of those arrivals is measured and published beside them: the real crest fell inside the window 23% of the time.",
-    provMissing: "Legs without enough matched floods show no travel time, and the projection stops there rather than skipping them.", viewsNav: "Views",
+    provCalculated: "Stage percentiles, detected crests and historical travel times between gauges. Arrival dates were withdrawn after evaluating their accuracy.",
+    provMissing: "Stretches with few matched floods may lack estimates. Missing days are left blank.", viewsNav: "Views",
     skipLink: "Skip to content", viewToday: "The river today", viewWave: "The wave",
     viewDrivers: "Upstream",
     viewFlood: "Flooded area",
@@ -224,15 +295,15 @@ const T = {
     aheadNoneLegs: "The crest is on a stretch with no measured travel times, so it cannot be followed downstream.",
     aheadNoneData: "Not enough data to place the flood front.",
     legsHeading: "How long the crest takes on each stretch",
-    colLeg: "Stretch", colKm: "km", colDays: "Days", colSpread: "Range",
+    colLeg: "Stretch", colKm: "km", colDays: "Median", colSpread: "P25–P75 (days)",
     colWaves: "Floods", colSpeed: "km/day",
     legsNote: "Median across every flood in the record. The range is the 25th to 75th percentile. Short stretches show no speed: with daily readings, a 20 km stretch cannot be measured finer than a day.",
-    celerityCap: "km per day",
-    celerityNote: (km, days, legs) => `Average crest speed over ${fmt(km, 0)} km and ${legs} stretches: the historical record gives ${fmt(days, 0)} days from Corrientes to Villa Constitución.`,
+    celerityCap: "km/day for reference",
+    celerityNote: (km, days, legs) => `Distance divided by the sum of the historical medians (${decimal(days)} days across ${legs} stretches and ${decimal(km)} km). This is not the measured travel time of a single flood.`,
     method: "Crests are found on each gauge's daily level, smoothed with a centred mean so the peak does not shift. Each crest is placed against what that gauge normally does on that day of the year, using 46 to 143 years of record. Travel times are measured by pairing crests between neighbouring gauges and, separately, by cross-correlation; both are published.",
     credits: "Source: Instituto Nacional del Agua (INA), Argentina. River topology: HydroRIVERS v10.",
     noData: "no data",
-    days: (n) => (n === 1 ? "1 day" : fmt(n, 0) + " days"),
+    days: (n) => (n === 1 ? "1 day" : decimal(n) + " days"),
   },
 };
 
@@ -303,6 +374,153 @@ function el(name, attrs, text) {
   return node;
 }
 
+const ui = id => document.getElementById(id);
+const choice = ui("legChoice"), slider = ui("waveDay");
+const series = new Map();
+let period = 180, offset = null, lastDay = -1, plotEnd = -1;
+let movePlot = () => {}, moveGrid = () => {};
+
+function decimal(n) {
+  return Number.isFinite(n) ? n.toLocaleString(T[lang].locale, {maximumFractionDigits: 2}) : "–";
+}
+
+function dateAt(d) {
+  return new Date(Date.parse(payload.window.start) + d * 86400000).toISOString().slice(0, 10);
+}
+
+function stationPair(leg) {
+  return [series.get(leg.from), series.get(leg.to)];
+}
+
+function reachName(leg) {
+  const [a,b] = stationPair(leg);
+  return (a?.name || leg.from_name) + " → " + (b?.name || leg.to_name);
+}
+
+function prepareExplorer(data) {
+  if (!series.size) {
+    for (const g of data.gauges) {
+      const readings = new Map();
+      g.offsets.forEach((d,i) => {
+        readings.set(d, { value:g.values[i], rank:g.percentiles[i] });
+        if (Number.isFinite(g.values[i])) lastDay = Math.max(lastDay, d);
+      });
+      series.set(g.series_id, { name:g.name, readings });
+    }
+    data.legs.forEach((leg,i) => {
+      if (stationPair(leg).every(Boolean)) choice.add(new Option(reachName(leg), String(i)));
+    });
+    const preferred = data.legs.findIndex(l => !l.resolution_limited && stationPair(l).every(Boolean));
+    if (preferred >= 0) choice.value = String(preferred);
+    plotEnd = offset = lastDay;
+  }
+  const ready = choice.options.length > 0 && lastDay >= 0;
+  ui("explorer").hidden = ui("mapHelp").hidden = !ready;
+  if (ready) drawPair();
+}
+
+function chooseDay(d) {
+  offset = Math.max(+slider.min, Math.min(+slider.max, d));
+  slider.value = String(offset);
+  const date = dateAt(offset);
+  const label = dayLabel(date) + " " + date.slice(0,4);
+  ui("readDate").textContent = label;
+  const labels = [label];
+  stationPair(payload.legs[choice.value]).forEach((g,n) => {
+    const r = g.readings.get(offset);
+    const level = Number.isFinite(r?.value) ? fmt(r.value,2) + " m" : T[lang].missing;
+    const rank = Number.isFinite(r?.rank) ? " · P" + decimal(r.rank) : "";
+    const text = g.name + " · " + level + rank;
+    ui(n ? "downReading" : "upReading").textContent = text;
+    labels.push(text);
+  });
+  slider.setAttribute("aria-valuetext", labels.join(", "));
+  movePlot(offset);
+  moveGrid(offset);
+}
+
+function drawPair() {
+  if (ui("explorer").hidden || !payload) return;
+  const t = T[lang], leg = payload.legs[choice.value], pair = stationPair(leg);
+  ui("upName").textContent = pair[0].name;
+  ui("downName").textContent = pair[1].name;
+  ui("travelMedian").textContent = Number.isFinite(leg.median_days) ? t.days(leg.median_days) : t.missing;
+  ui("travelRange").textContent = Number.isFinite(leg.p25_days) && Number.isFinite(leg.p75_days)
+    ? (leg.p25_days === leg.p75_days ? "" : decimal(leg.p25_days) + "–") + t.days(leg.p75_days) : t.missing;
+  ui("travelCount").textContent = decimal(leg.n);
+  ui("travelKm").textContent = decimal(leg.km) + " km";
+  ui("travelLimit").textContent = leg.resolution_limited ? t.limitDaily
+    : Number.isFinite(leg.celerity) ? t.speedName + " · " + decimal(leg.celerity) + " " + t.colSpeed : "";
+  for (const b of document.querySelectorAll("[data-period]")) {
+    b.setAttribute("aria-pressed", String(+b.dataset.period === period));
+  }
+  const start = Math.max(0, plotEnd - period + 1);
+  slider.min = String(start);
+  slider.max = String(plotEnd);
+  const svg = ui("pairChart"), width = Math.max(260, svg.parentElement.clientWidth);
+  const span = Math.max(1, plotEnd - start);
+  const x = d => 40 + (d-start) / span * (width-54);
+  const y = p => 215 - p * 2;
+  svg.setAttribute("viewBox", "0 0 " + width + " 253");
+  svg.replaceChildren(el("title", {id:"pairTitle"}, [t.pairRank,reachName(leg),dateAt(start),dateAt(plotEnd)].join(" · ")));
+  for (const p of [0,25,50,75,100]) {
+    svg.append(el("line", {x1:40,x2:width-14,y1:y(p),y2:y(p),stroke:"#d9e4e4"}),
+      el("text", {x:34,y:y(p)+4,"text-anchor":"end"}, "P"+p));
+  }
+  const count = width > 550 ? 5 : 3;
+  for (let k = 0; k < count; k++) {
+    const d = start + Math.round((plotEnd-start)*k/(count-1));
+    svg.append(el("text", {x:x(d),y:241,"text-anchor":k === 0 ? "start" : k === count-1 ? "end" : "middle"}, dayLabel(dateAt(d))));
+  }
+  const guide = el("line", {y1:10,y2:222,stroke:"#183f46","stroke-dasharray":"3 4"});
+  svg.append(guide);
+  const dots = pair.map((g,n) => {
+    const color = n ? "#7442af" : "#00786e";
+    const rank = d => g.readings.get(d)?.rank;
+    let path = "";
+    for (let d = start; d <= plotEnd; d++) {
+      if (!Number.isFinite(rank(d))) continue;
+      const join = d > start && Number.isFinite(rank(d-1));
+      path += (join ? "L" : "M") + x(d).toFixed(2) + " " + y(rank(d)).toFixed(2);
+      if (!join && (d === plotEnd || !Number.isFinite(rank(d+1)))) {
+        svg.append(el("circle", {cx:x(d),cy:y(rank(d)),r:2.5,fill:color}));
+      }
+    }
+    svg.append(el("path", {d:path,fill:"none",stroke:color,"stroke-width":2.5,
+      "stroke-linejoin":"round","stroke-dasharray":n ? "7 3" : "none"}));
+    const dot = el("circle", {r:5,fill:color,stroke:"white","stroke-width":2});
+    svg.append(dot);
+    return dot;
+  });
+  movePlot = d => {
+    guide.setAttribute("x1",x(d));
+    guide.setAttribute("x2",x(d));
+    dots.forEach((dot,n) => {
+      const p = pair[n].readings.get(d)?.rank;
+      dot.setAttribute("visibility",Number.isFinite(p) ? "visible" : "hidden");
+      dot.setAttribute("cx",x(d));
+      if (Number.isFinite(p)) dot.setAttribute("cy",y(p));
+    });
+  };
+  svg.onclick = event => {
+    const rect = svg.getBoundingClientRect();
+    const at = (event.clientX - rect.left) * width / rect.width;
+    chooseDay(start + Math.round((at-40)*span/(width-54)));
+  };
+  for (const row of document.querySelectorAll("[data-station]")) {
+    row.setAttribute("visibility", [leg.from,leg.to].includes(row.dataset.station) ? "visible" : "hidden");
+  }
+  chooseDay(offset);
+}
+
+choice.onchange = drawPair;
+slider.oninput = () => chooseDay(+slider.value);
+for (const button of document.querySelectorAll("[data-period]")) {
+  button.onclick = () => { period = +button.dataset.period; plotEnd = lastDay; drawPair(); };
+}
+if ("ResizeObserver" in window) new ResizeObserver(drawPair).observe(ui("pairChart").parentElement);
+else window.addEventListener("resize", drawPair);
+
 function drawChart(data) {
   const svg = document.getElementById("chart");
   const t = T[lang];
@@ -317,20 +535,20 @@ function drawChart(data) {
 
   const gauges = data.gauges;
   const days = data.window.days + 1;
-  const GUT = 150, TOP = 22, ROW = 17, GAP = 2, RIGHT = 10, BOTTOM = 26;
+  const GUT = 198, TOP = 22, ROW = 17, GAP = 2, RIGHT = 10, BOTTOM = 26;
   const plotW = 760;
   const cell = plotW / days;
   const height = TOP + gauges.length * (ROW + GAP) + BOTTOM;
   const width = GUT + plotW + RIGHT;
   svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
 
-  const start = new Date(data.window.start + "T12:00:00");
+  const start = new Date(data.window.start);
 
   // Month gridlines, so the diagonal can be read against real dates.
-  const monthFmt = new Intl.DateTimeFormat(T[lang].locale, { month: "short" });
+  const monthFmt = new Intl.DateTimeFormat(T[lang].locale, { month: "short", timeZone:"UTC" });
   for (let d = 0; d < days; d++) {
     const date = new Date(start.getTime() + d * 86400000);
-    if (date.getDate() !== 1) continue;
+    if (date.getUTCDate() !== 1) continue;
     const x = GUT + d * cell;
     svg.appendChild(el("line", {
       x1: x, x2: x, y1: TOP - 6, y2: height - BOTTOM + 4, class: "grid",
@@ -342,8 +560,10 @@ function drawChart(data) {
 
   gauges.forEach((g, row) => {
     const y = TOP + row * (ROW + GAP);
+    svg.appendChild(el("rect", {x:0,y,width:GUT-2,height:ROW,fill:"#b8f0d9",
+      "data-station":g.series_id, visibility:"hidden"}));
     svg.appendChild(el("text", {
-      x: GUT - 44, y: y + ROW - 4, "text-anchor": "end", class: "gaugelabel",
+      x: GUT - 68, y: y + ROW - 4, "text-anchor": "end", class: "gaugelabel",
     }, g.name));
     svg.appendChild(el("text", {
       x: GUT - 6, y: y + ROW - 4, "text-anchor": "end", class: "km",
@@ -365,7 +585,7 @@ function drawChart(data) {
 
     for (const crest of g.crests) {
       const offset = Math.round(
-        (new Date(crest.day + "T12:00:00") - start) / 86400000);
+        (new Date(crest.day) - start) / 86400000);
       const marker = el("circle", {
         cx: GUT + offset * cell + cell / 2, cy: y + ROW / 2, r: 4,
         class: crest.is_high ? "crest high" : "crest",
@@ -383,6 +603,28 @@ function drawChart(data) {
   svg.appendChild(el("text", {
     x: GUT + plotW, y: height - 8, "text-anchor": "end",
   }, dayLabel(data.window.end)));
+  const guide = el("line", {y1:TOP-4,y2:height-BOTTOM,stroke:"#103b40","stroke-width":2,visibility:"hidden"});
+  svg.appendChild(guide);
+  moveGrid = d => {
+    const x = GUT + (d+.5) * cell;
+    guide.setAttribute("visibility","visible");
+    guide.setAttribute("x1",x);
+    guide.setAttribute("x2",x);
+  };
+  svg.onclick = event => {
+    if (ui("explorer").hidden) return;
+    const rect = svg.getBoundingClientRect();
+    const d = Math.floor(((event.clientX-rect.left)*width/rect.width-GUT)/cell);
+    if (d < 0 || d > data.window.days) return;
+    if (d < +slider.min || d > +slider.max) {
+      period = 180;
+      plotEnd = Math.max(d, Math.min(lastDay, d + period - 1));
+      drawPair();
+    }
+    chooseDay(d);
+    ui("explorer").focus();
+    ui("explorer").scrollIntoView({block:"start"});
+  };
 }
 
 function isoAt(start, offset) {
@@ -396,16 +638,27 @@ function renderLegs(data) {
   for (const leg of data.legs) {
     const tr = document.createElement("tr");
     const cells = [
-      `${leg.from_name} → ${leg.to_name}`,
-      fmt(leg.km, 0),
+      reachName(leg),
+      decimal(leg.km),
       leg.median_days === null ? "–" : t.days(leg.median_days),
-      leg.p25_days === null ? "–" : `${fmt(leg.p25_days, 0)}–${fmt(leg.p75_days, 0)}`,
+      leg.p25_days === null ? "–" : `${decimal(leg.p25_days)}–${decimal(leg.p75_days)}`,
       String(leg.n),
-      leg.celerity === null ? "–" : fmt(leg.celerity, 0),
+      leg.celerity === null ? "–" : decimal(leg.celerity),
     ];
     cells.forEach((value, i) => {
       const td = document.createElement("td");
-      td.textContent = value;
+      if (i === 0 && !ui("explorer").hidden && stationPair(leg).every(Boolean)) {
+        const link = document.createElement("a");
+        link.href = "#explorer";
+        link.textContent = value;
+        link.setAttribute("aria-label", t.viewLeg + " · " + value);
+        link.onclick = () => {
+          choice.value = String(data.legs.indexOf(leg));
+          drawPair();
+          ui("explorer").focus();
+        };
+        td.appendChild(link);
+      } else td.textContent = value;
       if (i === 5 && leg.celerity === null) td.className = "muted";
       tr.appendChild(td);
     });
@@ -416,7 +669,7 @@ function renderLegs(data) {
 function render(data) {
   const t = T[lang];
   document.getElementById("windowText").textContent =
-    `${dayLabel(data.window.start)} – ${dayLabel(data.window.end)}`;
+    `${dayLabel(data.window.start)} ${data.window.start.slice(0,4)} – ${dayLabel(data.window.end)} ${data.window.end.slice(0,4)}`;
   document.getElementById("genAt").textContent =
     new Intl.DateTimeFormat(t.locale, {
       day: "numeric", month: "short", hour: "2-digit", minute: "2-digit",
@@ -424,7 +677,7 @@ function render(data) {
   document.getElementById("meta").hidden = false;
 
   if (data.celerity) {
-    document.getElementById("celerity").textContent = fmt(data.celerity.km_per_day, 0);
+    document.getElementById("celerity").textContent = decimal(data.celerity.km_per_day);
     document.getElementById("celerityCap").textContent = t.celerityCap;
     document.getElementById("celerityNote").textContent = t.celerityNote(
       data.celerity.total_km, data.celerity.total_days, data.celerity.legs_used);
@@ -433,6 +686,7 @@ function render(data) {
 
   drawChart(data);
   document.getElementById("legend").hidden = false;
+  prepareExplorer(data);
   renderLegs(data);
   renderAhead();
 }
