@@ -9,12 +9,12 @@ from parana_crecida.store import Store
 from parana_crecida.validate import validate
 
 
-def main():
+def main(first=None):
     radar = json.loads(Path("site/data/floodwater.json").read_text())
     reach = next(r for r in radar["stretches"] if r["key"] == "corrientes_goya")
     dates = json.loads(Path("site/data/river_today.json").read_text())
     today = date.fromisoformat(dates["generated_at"][:10])
-    first = date.fromisoformat(reach["observation"][0]["window_start"]) - timedelta(days=14)
+    first = first or date.fromisoformat(reach["observation"][0]["window_start"]) - timedelta(days=14)
     data = dict(mask=radar["mask_version"], reach=reach, as_of=str(today), stages={})
     with Store(":memory:") as db:
         db.load_gauges()
