@@ -52,20 +52,21 @@ def main():
                   water.Not().And(perm.Not()).And(wet.Not()).And(bare), water.And(perm)]
         # Reduce bands independently. A shared mask would drop radar detections
         # outside the optical footprint. Preserve fractional pixel weights.
-        values = ee.Image.cat(*[x.rename(k) for k,x in zip(COLUMNS[1:],images,strict=True)])
+        values = ee.Image.cat(*[x.selfMask().rename(k) for k,x in zip(COLUMNS[1:],images,strict=True)])
         values = values.multiply(ee.Image.pixelArea())
         options = dict(reducer=ee.Reducer.sum(), geometry=region, scale=fl.AREA_SCALE_M,
-                       crs="EPSG:4326", maxPixels=100000000, tileScale=4)
+                       maxPixels=1e10, bestEffort=True)
         by_day = code.updateMask(day.eq(d))
         tags = by_day.reduceRegion(**dict(options, reducer=ee.Reducer.frequencyHistogram())).getInfo()
         keys = sorted(int(float(k)) for k in (tags.get("code") or {}))
         for k in keys:
-            result = values.updateMask(code.eq(k)).reduceRegion(**options).getInfo()
+            result = values.updateMask(code.eq(k).unmask(0)).reduceRegion(**options).getInfo()
             row = [k, *[round((result.get(band) or 0)/1e6,5) for band in COLUMNS[1:]]]
             print("ANGLE", json.dumps(row), flush=True)
             rows.append(row)
     native = fw.area_km2(region, radar)
     print("NATIVE", native, flush=True)
+    print("GRID", fw.area_km2(region, radar.And(code.unmask(0).gt(0))), flush=True)
     if abs(sum(r[1] for r in rows) - native) > 0.5:
         raise ValueError("Angle groups did not reproduce the native radar footprint")
     Path("angle.json").write_text(json.dumps([COLUMNS,rows,native]))
