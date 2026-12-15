@@ -39,21 +39,10 @@ def main():
     sx,_,ox,_,sy,oy = info["transform"]
     left,top=math.floor((min(x)-ox)/sx),math.floor((max(y)-oy)/sy)
     w,h=math.ceil((max(x)-ox)/sx)-left,math.ceil((min(y)-oy)/sy)-top
-    pos = ee.Image.pixelCoordinates(native)
-    idx = pos.select("y").subtract(top).multiply(w).add(pos.select("x")).subtract(left).toInt()
-    eearea = mask.selfMask().multiply(area).rename("area")
-    sums = eearea.addBands(idx).reduceRegion(ee.Reducer.sum().group(groupField=1,groupName="id"),
-        region,60,maxPixels=1e10).getInfo()["groups"]
-    print("GROUP",len(sums),sum(r["sum"] for r in sums))
-    grid = dict(dimensions=dict(width=w,height=h),crsCode="EPSG:4326",
-                affineTransform=dict(scaleX=sx,scaleY=sy,shearX=0,shearY=0,
-                                     translateX=ox+left*sx,translateY=oy+top*sy))
-    img=eearea.unmask(0,False).toFloat()
-    a=ee.data.computePixels(dict(expression=img,fileFormat="NUMPY_NDARRAY",grid=grid))["area"].ravel()
-    ids = np.array([int(r["id"]) for r in sums])
-    print("CHECK", w,h,min(ids),max(ids),np.count_nonzero(a),a.sum(dtype=float))
-    if min(ids)>=0 and max(ids)<len(a):
-        print("MATCH",np.count_nonzero(a[ids]),len(ids),np.sum(abs(a[ids]-[r["sum"] for r in sums])>.01))
+    # The old grid and native grid must differ in this diagnostic.
+    base = fw.area_km2(region,mask)
+    if abs(base-fw.area_km2(region,mask.reproject(native))) > .001:
+        raise ValueError("Native projection changed")
 
 
 if __name__ == "__main__":

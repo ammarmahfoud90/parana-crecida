@@ -76,8 +76,18 @@ def evaluate(end):
     image = ee.Image.cat(*[x.rename(k).clip(region).unmask(0, False).toByte()
                            for k,x in layers.items()])
     x,y = zip(*region.bounds(1).coordinates().getInfo()[0])
-    left, top = math.floor(min(x)/STEP), math.ceil(max(y)/STEP)
-    w, h = math.ceil(max(x)/STEP)-left, top-math.floor(min(y)/STEP)
+    # Preserve the production origin, not just its CRS and nominal resolution.
+    mask = fw.flood_only(region,start,stop)
+    native = mask.projection().atScale(fl.AREA_SCALE_M)
+    sx,_,ox,_,sy,oy = native.getInfo()["transform"]
+    if abs(sx-STEP)>1e-12 or abs(sy+STEP)>1e-12:
+        raise ValueError("Unexpected grid spacing")
+    col,first = math.floor((min(x)-ox)/sx),math.floor((max(y)-oy)/sy)
+    w,h = math.ceil((max(x)-ox)/sx)-col,math.ceil((min(y)-oy)/sy)-first
+    left,top = (ox+col*sx)/STEP,(oy+first*sy)/STEP
+    edge = ee.Image.constant(1).clip(region.buffer(-160, 1)).unmask(0,False).Not()
+    image = image.addBands(edge.rename("edge").toByte()).addBands(
+        ee.Image.pixelArea().rename("area").toDouble())
     parts = []
     for i in range(0, h, 720):
         grid = dict(dimensions=dict(width=w,height=min(720,h-i)), crsCode="EPSG:4326",
@@ -86,7 +96,32 @@ def evaluate(end):
         part = ee.data.computePixels(dict(expression=image,fileFormat="NUMPY_NDARRAY",grid=grid))
         parts.append(part)
         print("TILE", i, h, flush=True)
-    analyze(end, np.concatenate(parts), left, top)
+    a = np.concatenate(parts)
+    # Request the regional reducer's actual overlap weights just for boundary
+    # pixels. Interior detections contribute their full ellipsoidal area.
+    pos = ee.Image.pixelCoordinates(native)
+    idx = pos.select("y").subtract(first).multiply(w).add(pos.select("x")).subtract(col).toInt()
+    edge_mask = mask.And(edge).selfMask()
+    grouped = (edge_mask.multiply(ee.Image.pixelArea()).rename("m2")
+               .addBands(idx.updateMask(edge_mask)).reduceRegion(
+                   ee.Reducer.sum().group(groupField=1,groupName="id"),
+                   region,fl.AREA_SCALE_M,maxPixels=1e10).getInfo()["groups"])
+    weights = a["area"].copy()
+    weights[a["edge"]>0] = 0
+    for group in grouped:
+        index = int(group["id"])
+        if not 0 <= index < w*h:
+            raise ValueError(index)
+        weights.flat[index] = group["sum"]
+    active = (a["water"]>0) & (a["perm"]==0)
+    full = a["area"][active].sum()/1e6
+    total = weights[active].sum()/1e6
+    target = fw.area_km2(region,mask)
+    print("BALANCE",json.dumps([end,full,total,target,len(grouped)]),flush=True)
+    if abs(total-target) > .001 or abs(target-float(row["outside_km2"])) > .051:
+        raise ValueError("Grid does not match the regional calculation")
+    a["area"] = weights
+    analyze(end,a,left,top)
 
 
 def classify(connected, prior, land, zone):
@@ -99,7 +134,7 @@ def analyze(end, a, left, top):
     import rasterio
     from rasterio.transform import from_origin
     water, permanent = a["water"] > 0, a["perm"] > 0
-    active = water & ~permanent
+    active = water & ~permanent & (a["area"] > 0)
     conn = linked(water, water & permanent & (a["seed"] > 0), True)
     prior = (a["prev1"] == 2) | (a["prev2"] == 2)
     missing = (a["prev1"] == 0) | (a["prev2"] == 0)
@@ -110,13 +145,11 @@ def analyze(end, a, left, top):
                        transform=from_origin(left*STEP, top*STEP, STEP, STEP)) as dst:
         dst.write(rank, 1)
         dst.write_colormap(1, {0:(0,0,0,0),1:(208,87,32,255),2:(230,177,51,255),3:(0,111,117,255)})
-        dst.update_tags(classes="1 low, 2 medium, 3 high", end=end)
+        dst.update_tags(area_method="Use agreement.csv for boundary-weighted areas", classes="1 low, 2 medium, 3 high", end=end)
     y,x = np.where(active)
     lat = (top-y-.5)*STEP
     lon = (left+x+.5)*STEP
-    phi = np.radians(lat)
-    e2 = .00669437999014
-    area = .0036*(1-e2)*np.cos(phi)/(1-e2*np.sin(phi)**2)**2
+    area = a["area"][y,x]/1e6
     r = rank[y,x].astype(int)
     ref = a["reference"][y,x].astype(int)
     flags = conn[y,x]*8 + prior[y,x]*4 + a["zone"][y,x]*2 + missing[y,x]
