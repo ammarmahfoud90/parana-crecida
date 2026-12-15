@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Imbue:opsz,wght@10..100,400&family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="map.css">
 <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -28,62 +29,76 @@
       <button type="button" data-lang="en" aria-pressed="false">EN</button>
     </div>
 </header>
-<div class="strip" aria-hidden="true">
-  <div><img src="media/basemap/posadas_ita_ibate.webp" width="2048" height="664" alt="" decoding="async"></div>
-  <div class="f1"></div>
-  <div><img src="media/basemap/puerto_iguazu_libertador.webp" width="996" height="2048" alt="" decoding="async"></div>
-  <div><img src="media/basemap/la_paz_parana.webp" width="1745" height="2048" alt="" decoding="async"></div>
-  <div class="f2"></div>
-  <div><img src="media/basemap/ita_ibate_corrientes.webp" width="2048" height="682" alt="" decoding="async"></div>
-</div>
 <div class="wrap wide">
-  <div class="pagehead">
+  <div class="atlas-title">
     <h1 data-t="title"></h1>
     <p class="sub" data-t="subtitle"></p>
   </div>
 
   <main id="content" tabindex="-1">
 
+  <div id="error" class="err" role="alert" hidden></div>
+  <div class="atlas">
+    <div class="toolbar">
+      <div class="layerswitch" id="layerswitch" hidden role="group" data-t-aria="layerLabel">
+        <button type="button" data-layer="stage" aria-pressed="true" data-t="layerStage"></button>
+        <button type="button" data-layer="radar" aria-pressed="false" data-t="layerRadar"></button>
+      </div>
+      <div class="locations">
+        <select id="locationPick" disabled data-t-aria="stationLabel">
+          <option value="" data-t="overview"></option>
+        </select>
+        <button type="button" id="resetView" data-t-aria="overview" disabled>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+      <div class="baseswitch" role="group" data-t-aria="baseGroup">
+        <button type="button" data-base="street" aria-pressed="true" data-t="baseStreet"></button>
+        <button type="button" data-base="satellite" disabled aria-pressed="false" data-t="baseSatellite"></button>
+      </div>
+    </div>
+    <div id="map" data-ui role="application" data-t-aria="mapLabel"></div>
+    <p id="imageNotice" role="status" hidden></p>
+    <div class="player" id="player" hidden>
+      <div class="transport">
+        <button type="button" id="prev" data-t-aria="previous">‹</button>
+        <button type="button" id="play" class="playbtn" aria-label="Play"></button>
+        <button type="button" id="next" data-t-aria="nextDate">›</button>
+      </div>
+      <input type="range" id="slider" min="0" max="0" value="0" step="1" data-t-aria="sliderLabel">
+      <div class="date-controls">
+        <select id="datePick" data-t-aria="sliderLabel"></select>
+        <button type="button" id="latest" data-t="latest"></button>
+      </div>
+      <div class="readout" role="status">
+        <b id="windowLabel">–</b>
+        <span id="totalLabel"></span>
+      </div>
+    </div>
+    <div id="stationInfo" hidden>
+      <strong id="stationName"></strong>
+      <span id="stationDay"></span>
+      <b id="stationValue"></b>
+      <span id="stationRank"></span>
+    </div>
+    <div class="maplegend" id="legend" hidden>
+      <div id="stageKey"><strong data-t="rankTitle"></strong><div id="bands"></div></div>
+      <div id="radarKey" hidden>
+        <span><i class="sw chan"></i><span data-t="keyChannel"></span></span>
+        <span><i class="sw flood"></i><span data-t="keyFlood"></span></span>
+      </div>
+      <span id="gaugeKey"><i class="sw gauge"></i><span data-t="keyGauge"></span></span>
+      <span id="deptKey"><i class="sw dept"></i><span data-t="keyDept"></span></span>
+    </div>
+  </div>
+  <p class="cap" id="baseNote" hidden></p>
+  <p class="cap" id="modeNote"></p>
   <p class="notice">
     <strong data-t="noticeStrong"></strong>
     <span data-t="noticeBody"></span>
     <a href="https://alerta.ina.gob.ar/" target="_blank" rel="noopener" data-t="officialLink"></a>
   </p>
 
-  <div id="error" class="err" role="alert" hidden></div>
-
-  <div id="map" data-ui role="application" data-t-aria="mapLabel"></div>
-
-  <div class="baseswitch" role="group" data-t-aria="baseGroup">
-    <button type="button" data-base="street" aria-pressed="true" data-t="baseStreet"></button>
-    <button type="button" data-base="satellite" aria-pressed="false" data-t="baseSatellite"></button>
-  </div>
-
-  <div class="layerswitch" id="layerswitch" hidden role="group" data-t-aria="layerLabel">
-    <button type="button" data-layer="stage" aria-pressed="true" data-t="layerStage"></button>
-    <button type="button" data-layer="radar" aria-pressed="false" data-t="layerRadar"></button>
-  </div>
-
-  <div class="player" id="player" hidden>
-    <button type="button" id="play" class="playbtn" aria-label="Play"></button>
-    <input type="range" id="slider" min="0" max="0" value="0" step="1" data-t-aria="sliderLabel">
-    <div class="readout" role="status">
-      <b id="windowLabel">–</b>
-      <span id="totalLabel"></span>
-    </div>
-  </div>
-
-  <div class="maplegend" id="legend" hidden>
-    <span><i class="sw chan"></i><span data-t="keyChannel"></span></span>
-    <span><i class="sw flood"></i><span data-t="keyFlood"></span></span>
-    <span><i class="sw gauge"></i><span data-t="keyGauge"></span></span>
-    <span><i class="sw dept"></i><span data-t="keyDept"></span></span>
-  </div>
-
-  <p class="cap" id="baseNote" hidden></p>
-  <p class="cap" id="modeNote"></p>
-
-  
   <section class="provenance" aria-labelledby="provHeading">
     <h2 class="section" id="provHeading" data-t="provHeading"></h2>
     <dl>
@@ -110,6 +125,18 @@
 
 const T = {
   es: {
+    loadingRadar: "Cargando imagen de radar…",
+    missingRadar: "No se pudo cargar la imagen de radar de esta ventana.",
+    stationLabel: "Buscar estación",
+    overview: "Todo el río",
+    previous: "Fecha anterior",
+    nextDate: "Fecha siguiente",
+    latest: "Última fecha",
+    rankTitle: "Percentil de altura para la fecha",
+    missing: "Sin dato",
+    closingLevel: "Altura al cierre",
+    dailyLevel: "Altura diaria",
+    highStation: "Última estación con P90 o más",
     viewSpace: "Desde el espacio",
     htmlLang: "es", locale: "es-AR",
     title: "Mapa de la crecida",
@@ -134,8 +161,8 @@ const T = {
     stageNote: "Altura del río en cada estación, comparada con lo normal para esa fecha, interpolada a lo largo del río. Se actualiza todos los días. La línea se corta en Yacyretá, porque el embalse y el río aguas abajo están separados, y termina en Villa Constitución, la última estación que puede pintarla: más abajo manda la marea.",
     radarNote: "Cada cuadro es un compuesto de doce días, no un instante, y la fecha de arriba es la ventana que cubre. Se dibujan sólo los tramos cuya máscara se midió contra agua óptica y llegó al piso de 0,45; el Delta no se dibuja, porque ahí nunca se la pudo medir. La superficie total se mide una sola vez sobre la unión de los tramos, sin contar dos veces las zonas compartidas.",
     pctLow: "bajo", pctHigh: "muy alto",
-    frontLabel: (km) => `frente de la crecida cerca del km ${km}`,
-    keyChannel: "cauce permanente", keyFlood: "agua de la crecida",
+
+    keyChannel: "cauce permanente", keyFlood: "agua fuera del cauce permanente",
     keyGauge: "estación", keyDept: "departamento",
     windowNote: "Cada cuadro es un compuesto de 12 días, no un instante. La franja que ve el satélite es más angosta que este tramo de río, así que para cubrirlo entero hace falta un ciclo completo.",
     totalLabel: (km2) => `${km2} km² de agua en los tramos observados`,
@@ -150,6 +177,18 @@ const T = {
     play: "Reproducir", pause: "Pausar",
   },
   en: {
+    loadingRadar: "Loading radar image…",
+    missingRadar: "Radar image unavailable for this window.",
+    stationLabel: "Find a station",
+    overview: "Entire river",
+    previous: "Previous date",
+    nextDate: "Next date",
+    latest: "Latest date",
+    rankTitle: "Stage percentile for this date",
+    missing: "No data",
+    closingLevel: "Level on closing day",
+    dailyLevel: "Daily level",
+    highStation: "Last station at or above P90",
     viewSpace: "From space",
     htmlLang: "en", locale: "en-GB",
     title: "Flood map",
@@ -174,8 +213,8 @@ const T = {
     stageNote: "River height at each gauge against what is normal for the date, interpolated along the river. Updates daily. The line breaks at Yacyretá, where the reservoir and the river below it are separate, and ends at Villa Constitución, the last gauge that can paint it: below that the tide takes over.",
     radarNote: "Each frame is a twelve-day composite, not an instant, and the date above is the window it covers. Only the stretches whose mask was scored against optical water and cleared the 0.45 floor are drawn; the Delta is not, because the mask could never be measured there. The total is measured across the combined reaches, counting shared areas once.",
     pctLow: "low", pctHigh: "very high",
-    frontLabel: (km) => `flood front near km ${km}`,
-    keyChannel: "permanent channel", keyFlood: "flood water",
+
+    keyChannel: "permanent channel", keyFlood: "water outside the permanent channel",
     keyGauge: "gauge", keyDept: "department",
     windowNote: "Each frame is a 12-day composite, not an instant. The satellite's swath is narrower than this run of river, so covering it whole takes a full repeat cycle.",
     totalLabel: (km2) => `${km2} km² of water along the run`,
@@ -242,7 +281,7 @@ function fmt(v, d) {
 }
 
 function dayLabel(iso) {
-  return new Intl.DateTimeFormat(T[lang].locale, { day: "numeric", month: "short" })
+  return new Intl.DateTimeFormat(T[lang].locale, { day: "numeric", month: "short", year: "numeric" })
     .format(new Date(iso + "T12:00:00"));
 }
 
@@ -271,14 +310,7 @@ function setLang(next) {
   }
   document.getElementById("play").setAttribute(
     "aria-label", timer ? t.pause : t.play);
-  redraw();
-  if (gaugeLayer) gaugeLayer.eachLayer((l) => l.getPopup() && l.setPopupContent(l.options.buildPopup()));
-}
-
-function statusColour(status) {
-  return status === "evacuation" ? "#ab2f26"
-    : status === "alert" ? "#b4761b"
-    : status === "below" ? "#2f7d52" : "#9a9892";
+  if (map) { refreshControls(); redraw(); }
 }
 
 function drawStage(dayIndex) {
@@ -301,26 +333,42 @@ function drawStage(dayIndex) {
       { sticky: true });
   });
   const day = stage.days[stageIndex];
+  updatePlayer();
   document.getElementById("slider").value = String(stageIndex);
   document.getElementById("windowLabel").textContent = dayLabel(day);
   // Without this a screen reader announces the slider's raw value, which is
   // an index into an array of days: "Fecha, 179".
   document.getElementById("slider").setAttribute("aria-valuetext", dayLabel(day));
-  // Where the water stops being extreme is where the front has got to.
+  // Report the downstream-most high gauge without inferring a wave front.
   let front = null;
   for (const a of stage.anchors) {
     const v = a.pct[stageIndex];
     if (v !== null && v !== undefined && v >= 90) front = a.river_km;
   }
   document.getElementById("totalLabel").textContent =
-    front === null ? "" : T[lang].frontLabel(fmt(front, 0));
+    front === null ? "" : T[lang].highStation + " · km " + fmt(front, 0);
+}
+
+function imageStatus() {
+  const status = mode === "radar" && overlays[index]?.imageState;
+  ui("imageNotice").hidden = !status;
+  ui("imageNotice").textContent = status ? T[lang][status] : "";
 }
 
 function showFrame(i) {
   if (mode === "stage") { drawStage(i); return; }
   index = (i + frames.length) % frames.length;
+  if (!overlays[index]) {
+    const layer = L.imageOverlay(frames[index].image, extent, { opacity: 0, interactive: false });
+    overlays[index] = layer;
+    layer.imageState = "loadingRadar";
+    layer.on("load", () => { layer.imageState = null; imageStatus(); });
+    layer.on("error", () => { layer.imageState = "missingRadar"; imageStatus(); });
+    layer.addTo(map);
+  }
   overlays.forEach((o, k) => o.setOpacity(k === index ? 0.85 : 0));
   const f = frames[index];
+  updatePlayer();
   document.getElementById("slider").value = String(index);
   const windowText = `${dayLabel(f.start)} – ${dayLabel(f.end)}`;
   document.getElementById("windowLabel").textContent = windowText;
@@ -365,6 +413,7 @@ let satelliteIndex = null;
 function buildSatellite(index) {
   satelliteIndex = index;
   if (!index || !index.tiles || !index.tiles.length) return;
+  document.querySelector('[data-base="satellite"]').disabled = false;
   map.createPane("satellite");
   map.getPane("satellite").style.zIndex = 250;
   satellite = index.tiles.map((tile) =>
@@ -372,11 +421,11 @@ function buildSatellite(index) {
       opacity: 0, interactive: false, pane: "satellite",
       alt: "",
     }).addTo(map));
-  setBase(base);
 }
 
 function setBase(next) {
   base = next;
+  if (base === "satellite" && !satellite.length && satelliteIndex?.tiles?.length) buildSatellite(satelliteIndex);
   for (const b of document.querySelectorAll(".baseswitch button")) {
     b.setAttribute("aria-pressed", String(b.dataset.base === base));
   }
@@ -394,11 +443,10 @@ function setBase(next) {
 
 function setMode(next) {
   const was = shownDate();
+  if ((next === "stage" && !stage) || (next === "radar" && !frames.length)) return;
   mode = next;
   if (timer) togglePlay();
-  for (const b of document.querySelectorAll(".baseswitch button")) {
-    b.addEventListener("click", () => setBase(b.dataset.base));
-  }
+  refreshControls();
   for (const b of document.querySelectorAll(".layerswitch button")) {
     b.setAttribute("aria-pressed", String(b.dataset.layer === mode));
   }
@@ -412,13 +460,7 @@ function setMode(next) {
     slider.max = String(Math.max(frames.length - 1, 0));
     showFrame(frames.length ? nearest(frames.map((f) => f.end), was) : 0);
   }
-  const baseNote = document.getElementById("baseNote");
-  if (baseNote && base === "satellite" && satelliteIndex && satelliteIndex.window) {
-    baseNote.textContent = T[lang].satelliteNote(
-      dayLabel(satelliteIndex.window.start), dayLabel(satelliteIndex.window.end));
-  }
-  document.getElementById("modeNote").textContent =
-    mode === "stage" ? T[lang].stageNote : T[lang].radarNote;
+  if (gaugeLayer) gaugeLayer.eachLayer(marker => marker.bringToFront());
 }
 
 function togglePlay() {
@@ -445,40 +487,120 @@ function togglePlay() {
   }
 }
 
+const ui = id => document.getElementById(id);
+const stations = new Map();
+let extent;
+
+function stationReading(item) {
+  const t = T[lang], day = shownDate();
+  const i = stage ? stage.days.indexOf(day) : -1;
+  const live = levels[item.id];
+  const sameDay = live && live.day === day && live.unit === "m";
+  const value = item.anchor?.value?.[i] ?? (sameDay ? live.value : null);
+  const rank = item.anchor?.pct?.[i];
+  return {
+    date: (mode === "radar" ? t.closingLevel : t.dailyLevel) + " · " + dayLabel(day),
+    level: Number.isFinite(value) ? fmt(value, 2) + " m" : t.missing,
+    rank: Number.isFinite(rank) ? "P" + fmt(rank, 1) : "",
+    status: sameDay && Number.isFinite(live.value) ? live.status : null,
+  };
+}
+
+function updateStation() {
+  const item = stations.get(ui("locationPick").value);
+  ui("stationInfo").hidden = !item;
+  if (!item) return;
+  const reading = stationReading(item);
+  ui("stationName").textContent = item.name;
+  ui("stationDay").textContent = reading.date;
+  ui("stationValue").textContent = reading.level;
+  ui("stationRank").textContent = reading.rank;
+  if (item.marker.isPopupOpen()) item.marker.setPopupContent(item.marker.options.buildPopup());
+}
+
+function selectStation(id, zoom) {
+  ui("locationPick").value = id;
+  const item = stations.get(id);
+  if (timer) togglePlay();
+  if (!item) {
+    map.closePopup();
+    map.fitBounds(extent);
+  } else if (zoom) {
+    map.setView(item.marker.getLatLng(), 10);
+    item.marker.openPopup();
+  }
+  updateStation();
+}
+
 function addGauges(geo) {
-  const t = T[lang];
   gaugeLayer = L.layerGroup();
   for (const f of geo.features) {
     const p = f.properties;
-    if (!p.routing_node) continue;   // the map is the tier-1 run
+    const anchor = stage?.anchors.find(a => a.series_id === p.series_id);
+    if (!anchor && !p.routing_node) continue;
     const [lon, lat] = f.geometry.coordinates;
-    const live = levels[p.series_id] || {};
     const marker = L.circleMarker([lat, lon], {
-      radius: 6, weight: 2, color: "#ffffff",
-      fillColor: statusColour(live.status), fillOpacity: 1,
+      radius: 6, weight: 2, color: "#ffffff", fillColor: "#073e49", fillOpacity: 1,
     });
+    const item = { id: p.series_id, name: p.name, marker, anchor };
+    stations.set(item.id, item);
+    ui("locationPick").add(new Option(item.name, item.id));
     marker.options.buildPopup = () => {
-      const tt = T[lang];
-      const status = live.status === "evacuation" ? tt.statusEvacuation
-        : live.status === "alert" ? tt.statusAlert
-        : live.status === "below" ? tt.statusBelow : tt.statusUnknown;
-      const reading = live.value === null || live.value === undefined
-        ? tt.popupNoLevel
-        : tt.popupLevel(fmt(live.value, 2), live.unit === "m3/s" ? "m³/s" : "m");
-      return `<b>${p.name}</b><br>${reading}<br>` +
-             `<span style="color:${statusColour(live.status)}">${status}</span><br>` +
-             `<span style="color:var(--ink-soft)">${tt.popupKm(fmt(p.river_km, 0))}</span>`;
+      const t = T[lang], r = stationReading(item);
+      const status = { evacuation: t.statusEvacuation, alert: t.statusAlert, below: t.statusBelow }[r.status];
+      const box = document.createElement("div");
+      for (const line of [item.name, r.date, [r.level, r.rank].filter(Boolean).join(" · "), status, t.popupKm(fmt(p.river_km, 0))]) {
+        if (!line) continue;
+        const row = document.createElement(line === item.name ? "strong" : "div");
+        row.textContent = line;
+        box.appendChild(row);
+      }
+      return box;
     };
-    marker.bindPopup(marker.options.buildPopup());
+    marker.bindPopup(marker.options.buildPopup);
+    marker.on("click", () => selectStation(item.id, false));
     marker.bindTooltip(p.name, { direction: "right", offset: [8, 0] });
     gaugeLayer.addLayer(marker);
   }
   gaugeLayer.addTo(map);
 }
 
-function start(index_json, gaugesGeo, deptGeo, today) {
+function updatePlayer() {
+  imageStatus();
+  const i = mode === "stage" ? stageIndex : index;
+  ui("datePick").value = String(i);
+  ui("prev").disabled = i === 0;
+  ui("next").disabled = ui("latest").disabled = i === Number(ui("slider").max);
+  updateStation();
+}
+
+function refreshControls() {
+  const daily = mode === "stage";
+  const choices = daily ? stage.days.map(dayLabel) : frames.map(f => dayLabel(f.end));
+  ui("datePick").replaceChildren(...choices.map((d, i) => new Option(d, String(i))));
+  ui("stageKey").hidden = !daily;
+  ui("radarKey").hidden = daily;
+  ui("modeNote").textContent = daily ? T[lang].stageNote : T[lang].radarNote;
+  const labels = ["<10", "10–<25", "25–<75", "75–<90", "90–<95", "≥95", T[lang].missing];
+  ui("bands").replaceChildren(...[0, 10, 25, 75, 90, 95, null].map((p, i) => {
+    const band = document.createElement("span");
+    band.style.borderColor = bandFor(p);
+    band.textContent = labels[i];
+    return band;
+  }));
+  setBase(base);
+}
+
+function seek(i) {
+  if (timer) togglePlay();
+  showFrame(Math.max(0, Math.min(i, Number(ui("slider").max))));
+}
+
+function start(index_json, gaugesGeo, deptGeo) {
   frames = index_json.frames || [];
-  const bounds = L.latLngBounds(index_json.bounds[0], index_json.bounds[1]);
+  const bounds = extent = index_json.bounds
+    ? L.latLngBounds(index_json.bounds[0], index_json.bounds[1])
+    : L.latLngBounds(stage.segments.flatMap(segment => segment.points));
 
   map = L.map("map", { scrollWheelZoom: false }).fitBounds(bounds);
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -495,12 +617,11 @@ function start(index_json, gaugesGeo, deptGeo, today) {
     }).addTo(map);
   }
 
-  // Every overlay is created once and hidden; swapping opacity avoids the
-  // blank flash that reloading one overlay's URL would give on each step.
-  overlays = frames.map((f) =>
-    L.imageOverlay(f.image, bounds, { opacity: 0, interactive: false }).addTo(map));
-
+  // Load radar images on demand, then reuse them during playback.
   if (gaugesGeo) addGauges(gaugesGeo);
+  else if (stage) addGauges({ features: stage.anchors.map(a => ({
+    properties: a, geometry: { coordinates: a.lonlat },
+  })) });
   if (deptLayer) deptLayer.bringToBack();
 
   const slider = document.getElementById("slider");
@@ -509,7 +630,21 @@ function start(index_json, gaugesGeo, deptGeo, today) {
     if (timer) togglePlay();
     showFrame(Number(slider.value));
   });
-  if (stage) deptLayer && deptLayer.bringToBack();
+  ui("prev").onclick = () => seek(Number(slider.value) - 1);
+  ui("next").onclick = () => seek(Number(slider.value) + 1);
+  ui("latest").onclick = () => seek(Number(slider.max));
+  ui("datePick").onchange = e => seek(Number(e.target.value));
+  ui("locationPick").disabled = !stations.size;
+  ui("locationPick").onchange = e => selectStation(e.target.value, true);
+  ui("resetView").disabled = false;
+  ui("resetView").onclick = () => selectStation("", true);
+  ui("gaugeKey").hidden = !stations.size;
+  ui("deptKey").hidden = !deptLayer;
+  for (const b of document.querySelectorAll(".baseswitch button")) {
+    b.addEventListener("click", () => setBase(b.dataset.base));
+  }
+  document.querySelector('[data-layer="stage"]').disabled = !stage;
+  document.querySelector('[data-layer="radar"]').disabled = !frames.length;
   document.getElementById("play").addEventListener("click", togglePlay);
 
   for (const b of document.querySelectorAll(".layerswitch button")) {
@@ -520,7 +655,7 @@ function start(index_json, gaugesGeo, deptGeo, today) {
   document.getElementById("layerswitch").hidden = false;
   index = frames.length - 1;
   stageIndex = stage ? stage.days.length - 1 : 0;
-  setMode("stage");               // the daily river is what shows movement
+  setMode(stage ? "stage" : "radar");
 }
 
 for (const b of document.querySelectorAll(".langs button")) {
@@ -541,14 +676,15 @@ Promise.all([
   grab("data/basemap.json"),
 ]).then(([idx, gaugesGeo, deptGeo, today, stageData, baseIdx]) => {
   stage = stageData && stageData.days && stageData.days.length ? stageData : null;
-  if (!idx || !idx.frames || !idx.frames.length) {
+  if (!stage && (!idx?.frames?.length || !idx.bounds)) {
     throw new Error("no map frames");
   }
   for (const g of (today && today.gauges) || []) levels[g.series_id] = g;
-  start(idx, gaugesGeo, deptGeo, today);
+  start(idx?.bounds ? idx : {}, gaugesGeo, deptGeo);
   // After start, which is where the map is created: the satellite needs a
   // pane, and a pane needs a map.
-  if (baseIdx) buildSatellite(baseIdx);
+  satelliteIndex = baseIdx;
+  document.querySelector('[data-base="satellite"]').disabled = !baseIdx?.tiles?.length;
 }).catch((err) => {
   const box = document.getElementById("error");
   box.textContent = "No se pudo cargar el mapa / could not load the map: " + err.message;

@@ -1,0 +1,72 @@
+/* Interactive river explorer */
+body { background:#f4f7f7; color:#102f36; }
+.wrap.wide { padding:0 max(4%, (100% - 1400px)/2); }
+.atlas-title { display:flex; align-items:baseline; gap:8px 24px; flex-wrap:wrap; margin:26px 0 18px; }
+.atlas-title h1 { font:normal clamp(32px,3vw,48px)/1.1 Georgia,serif; letter-spacing:-.04em; margin:0; }
+.atlas-title .sub { margin:0; color:#486267; font-size:16px; }
+.atlas { background:white; border-radius:16px; overflow:hidden; border:1px solid #dbe5e5; box-shadow:0 5px 20px #183e4609; }
+.toolbar,.locations,.date-controls,.transport,#stationInfo,#stageKey,#bands,#radarKey {
+  display:flex; align-items:center; gap:10px;
+}
+.toolbar { justify-content:space-between; padding:14px 18px; flex-wrap:wrap; }
+.atlas :is(button,select) { cursor:pointer; font:600 14px var(--text); color:#10434a; }
+.atlas :is(button,select):disabled { cursor:default; opacity:.5; }
+.atlas :is(.layerswitch,.baseswitch) { margin:0; background:#edf3f3; padding:4px; border-radius:28px; }
+.atlas :is(.layerswitch,.baseswitch) button { padding:8px 16px; min-height:36px; border:0; border-radius:24px; }
+.atlas button[aria-pressed="true"],.atlas .playbtn { color:white; background:#006e65; }
+.atlas button:enabled:hover { background:#10434a; color:white; }
+.atlas select,.atlas #latest,.atlas #resetView,.transport button:not(.playbtn) {
+  min-height:42px; background:white; border:1px solid #cfdddd; padding:0 14px; border-radius:24px;
+}
+.atlas select { max-width:100%; background:#f7fafa; }
+.atlas #resetView { display:grid; place-items:center; padding:0; width:42px; }
+.atlas #map { height:clamp(390px,calc(100svh - 410px),760px); background:#dde9e8; font-size:14px; }
+.atlas .leaflet-popup-content { font:15px/1.6 var(--text); color:#103a41; }
+.atlas .leaflet-popup-content strong { font-size:18px; }
+.atlas .player {
+  display:grid; grid-template-columns:auto minmax(100px,1fr) auto; gap:6px 18px;
+  background:white; padding:14px 20px; margin:0;
+}
+.transport { gap:6px; }
+.transport button:not(.playbtn) { width:42px; padding:0; font:26px/1 Georgia,serif; }
+.transport .playbtn { border-radius:50%; }
+.atlas .player input[type="range"] { width:100%; min-width:0; accent-color:#00766b; margin:0; cursor:pointer; }
+.atlas .player .readout { grid-column:1/-1; display:flex; gap:4px 15px; flex-wrap:wrap; align-items:baseline; text-align:left; white-space:normal; color:#425b61; }
+.atlas .readout b { font-size:16px; color:#113e43; }
+#stationInfo { padding:14px 20px; background:#e1f3ed; font-size:15px; flex-wrap:wrap; gap:6px 18px; }
+#stationValue { margin-left:auto; font-size:20px; }
+#stationRank { color:#00685f; font-weight:600; }
+.atlas .maplegend { padding:15px 20px; margin:0; border-top:1px solid #dde9e8; align-items:center; color:#344d51; }
+#stageKey,#radarKey,#bands { flex-wrap:wrap; }
+#bands { gap:5px; }
+#bands span { border-top:6px solid; padding:2px 6px 0; text-align:center; font-size:13px; }
+.atlas .sw.gauge { background:#073e49; }
+.atlas .sw.dept { background:none; height:6px; border-top:2px dashed #5d5c57; }
+#modeNote,#baseNote { max-width:95ch; font-size:15px; color:#425b61; line-height:1.6; margin:18px 0; }
+#content .notice { margin:20px 0; background:#e5eeee; color:#18383e; padding:18px; border-radius:12px; font-size:15px; }
+@media(max-width:940px) {
+  .locations { order:3; width:100%; }
+  #locationPick { flex:1; min-width:0; }
+  .atlas .player { grid-template-columns:auto minmax(0,1fr); }
+  .date-controls { grid-column:1/-1; }
+  #datePick { flex:1; min-width:0; }
+}
+@media(max-width:640px) {
+  .wrap.wide { padding:0 3%; }
+  .atlas-title { margin:18px 0 14px; }
+  .atlas-title .sub { font-size:14px; }
+  .toolbar,.atlas .player,.atlas .maplegend,#stationInfo { padding:10px; gap:8px; }
+  .atlas :is(.layerswitch,.baseswitch) button { font-size:13px; padding:7px 9px; flex:1; }
+  .atlas .layerswitch { width:100%; }
+  .locations { flex:1; min-width:0; gap:4px; }
+  .atlas select,.atlas #latest { font-size:13px; padding:0 6px; }
+  .atlas #resetView { flex:none; }
+  .atlas #map { height:clamp(315px,46svh,520px); }
+  .atlas .maplegend { gap:10px 16px; }
+  #stationDay { width:100%; order:3; }
+  #bands span { font-size:12px; padding-inline:3px; }
+}
+@media(max-width:440px) {
+  .atlas .baseswitch { width:100%; }
+}
+#imageNotice { margin:0; padding:8px 16px; background:#fff2d5; color:#573808; font-size:14px; }
