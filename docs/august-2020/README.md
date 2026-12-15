@@ -4,6 +4,8 @@
 
 ![Comparación de agua coincidente, detección exclusiva del radar y falta de referencia óptica en la franja Corrientes–Goya](map.svg)
 
+[Comparación posterior con otras once ventanas y cinco umbrales de radar](../vh-check/README.md)
+
 ## Qué se pudo contrastar
 
 En la [serie histórica](../corrientes-goya/history/corridor.csv), la superficie fuera de la máscara permanente pasó de 439,9 km² al 1 de agosto a 664,8 al 13 y 1.031,1 al 25. Bajó a 637,9 al 6 de septiembre. La altura media de Corrientes en los días de adquisición del tercer ciclo fue 1,55 m y la de Goya fue 1,48 m.
