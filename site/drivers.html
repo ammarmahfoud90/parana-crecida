@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aguas arriba · Crecida del Paraná</title>
-<meta name="description" content="Lo que empuja al Paraná: las represas, el aporte del Iguazú y el estado del Niño.">
+<meta name="description" content="Lluvia en las cuencas del Alto Paraná y el Iguazú, caudales de entrada y alturas del Paraná por fecha.">
 <meta name="theme-color" content="#0c1214">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Imbue:opsz,wght@10..100,400&family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="drivers.css">
 <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -27,16 +28,8 @@
       <button type="button" data-lang="en" aria-pressed="false">EN</button>
     </div>
 </header>
-<div class="strip" aria-hidden="true">
-  <div><img src="media/basemap/libertador_posadas.webp" width="2048" height="1848" alt="" decoding="async"></div>
-  <div class="f1"></div>
-  <div><img src="media/basemap/puerto_iguazu_libertador.webp" width="996" height="2048" alt="" decoding="async"></div>
-  <div><img src="media/basemap/posadas_ita_ibate.webp" width="2048" height="664" alt="" decoding="async"></div>
-  <div class="f2"></div>
-  <div><img src="media/basemap/corrientes_goya.webp" width="806" height="2048" alt="" decoding="async"></div>
-</div>
 <div class="wrap">
-  <div class="pagehead">
+  <div class="up-title">
     <h1 data-t="title"></h1>
     <p class="sub" data-t="subtitle"></p>
   </div>
@@ -56,6 +49,43 @@
     <span><span data-t="generatedAt"></span> <b id="genAt"></b></span>
   </div>
 
+  <section id="compare" hidden aria-labelledby="compareTitle">
+    <div class="compare-head">
+      <h2 id="compareTitle" data-t="compareTitle"></h2>
+      <a id="download" download="parana.csv" data-t="download"></a>
+    </div>
+    <div class="compare-tools">
+      <label><span data-t="basin"></span><select id="basin"></select></label>
+      <label><span data-t="flow"></span><select id="flow"></select></label>
+      <label><span data-t="level"></span><select id="level"></select></label>
+    </div>
+    <div class="compare-sub">
+      <div id="periods" role="group" data-t-aria="period">
+        <button type="button" data-period="30" data-t="span30"></button>
+        <button type="button" data-period="90" data-t="span90"></button>
+        <button type="button" data-period="180" data-t="span180"></button>
+      </div>
+      <button type="button" id="lastCommon" data-t="lastCommon"></button>
+    </div>
+    <div class="series-grid">
+      <div class="series-plot">
+        <svg id="seriesChart" role="img" aria-labelledby="seriesTitle"></svg>
+        <input type="range" id="dateCursor" min="0" step="1" data-t-aria="dayPick">
+      </div>
+      <aside class="series-values">
+        <div role="status" id="readings">
+          <strong id="readDate"></strong>
+          <div><span id="rainName"></span><b id="rainValue"></b><small id="week"></small></div>
+          <div><span id="flowName"></span><b id="flowValue"></b></div>
+          <div><span id="levelName"></span><b id="levelValue"></b></div>
+        </div>
+        <button type="button" id="latest" data-t="latest"></button>
+      </aside>
+    </div>
+    <p class="series-note" data-t="guide"></p>
+    <p class="series-note" data-t="caution"></p>
+  </section>
+
   <h2 class="section" data-t="flowsHeading"></h2>
   <div class="drivers" id="drivers"></div>
 
@@ -67,7 +97,7 @@
   <div class="printed" id="printed"></div>
   <p class="cap" data-t="printedNote"></p>
 
-  
+
   <section class="provenance" aria-labelledby="provHeading">
     <h2 class="section" id="provHeading" data-t="provHeading"></h2>
     <dl>
@@ -93,15 +123,36 @@
 
 const T = {
   es: {
+    compareTitle: "Lluvia, caudal y altura del Paraná",
+    download: "Descargar selección en CSV ↓",
+    basin: "Lluvia media · IMERG",
+    flow: "Caudal · INA",
+    level: "Altura del Paraná · INA",
+    period: "Período",
+    lastCommon: "Último día con las tres mediciones",
+    latest: "Ir al último día",
+    dayPick: "Día seleccionado",
+    guide: "Tocá el gráfico o mové el control para recorrer las fechas. Cada serie tiene su propia escala. El sombreado gris indica días sin datos. El acumulado de siete días requiere las siete estimaciones diarias.",
+    caution: "Las series se alinean por fecha. La selección es libre y puede incluir estaciones de distintas cuencas. La coincidencia de picos por sí sola no demuestra una relación causal ni permite calcular el tiempo de viaje.",
+    missing: "Sin dato",
+    rainAxis: "Lluvia · mm/día",
+    flowAxis: "Caudal · m³/s",
+    stageAxis: "Altura · m",
+    weekly: "Acumulado de 7 días",
+    noCommon: "Sin día común en este período",
+    until: "Datos al",
+    span30: "30 días",
+    span90: "90 días",
+    span180: "180 días",
     viewSpace: "Desde el espacio",
     htmlLang: "es", locale: "es-AR",
     title: "Aguas arriba",
-    subtitle: "Lo que empuja al Paraná: las represas, el aporte del Iguazú y El Niño",
+    subtitle: "Cuencas de aporte, represas y estaciones del Paraná",
     langGroup: "Idioma",
     provHeading: "De dónde sale cada número",
     provMeasuredLabel: "Medido", provCalculatedLabel: "Calculado acá", provMissingLabel: "Sin dato",
-    provMeasured: "Los caudales y alturas del INA, y el índice ENSO de la NOAA.",
-    provCalculated: "El percentil de cada estación para el día del año.",
+    provMeasured: "Caudales y alturas publicados por el INA.",
+    provCalculated: "Percentiles de cada estación para la época del año y acumulados de lluvia de siete días por cuenca.",
     provMissing: "La lluvia por subcuenca es una estimación satelital de la NASA (IMERG), no lluvia medida en el suelo: sirve para comparar una subcuenca con otra, no para decir cuántos milímetros cayeron en un lugar.", viewsNav: "Vistas",
     skipLink: "Saltar al contenido", viewToday: "El río hoy", viewWave: "La onda", viewDrivers: "Aguas arriba",
     viewFlood: "Superficie",
@@ -109,8 +160,8 @@ const T = {
     noticeStrong: "Esto no es un sistema de alerta.",
     noticeBody: "Los caudales y los niveles de alerta los publica el Instituto Nacional del Agua.",
     officialLink: "Ver el alerta oficial del INA →",
-    windowLabel: "Período mostrado:", generatedAt: "Generado",
-    flowsHeading: "Caudales de entrada y de las represas",
+    windowLabel: "Registro de caudales y alturas aguas arriba", generatedAt: "Generado",
+    flowsHeading: "Caudales y alturas aguas arriba",
     rainHeading: "Lluvia sobre las cuencas de aporte",
     rainBasins: { alto_parana: "Alto Paraná, sobre Itaipú", iguazu: "Cuenca del Iguazú" },
     rainLast: (n) => `en los últimos ${n} días`,
@@ -120,36 +171,45 @@ const T = {
       `Promedio sobre toda la cuenca, de ${src}. 12 mm sobre un área así no es lo mismo que 12 mm sobre un pueblo. ` +
       `Datos al ${when}` + (stale > 3 ? `, hace ${stale} días.` : "."),
     printedHeading: "Caudales que el INA publica pero no sirve por API",
-    printedNote: "Estos valores salen del reporte diario del INA en PDF. Hay el número de hoy y nada de historia, así que no se los puede comparar con lo normal de la estación.",
-    ensoNote: (season, year) => `Índice Niño Oceánico de la NOAA, trimestre ${season} ${year}. Es contexto de cuenca: explica por qué toda la cuenca está húmeda esta temporada, no el pico de una crecida en particular.`,
-    phases: {
-      el_nino_very_strong: "El Niño muy fuerte",
-      el_nino_strong: "El Niño fuerte",
-      el_nino_moderate: "El Niño moderado",
-      el_nino_weak: "El Niño débil",
-      neutral: "Neutral",
-      la_nina_weak: "La Niña débil",
-      la_nina_moderate: "La Niña moderada",
-      la_nina_strong: "La Niña fuerte",
-      la_nina_very_strong: "La Niña muy fuerte",
-      unknown: "Sin dato",
-    },
+    printedNote: "Cada valor corresponde a la fecha indicada en el informe diario del INA en PDF. Estas estaciones carecen de una serie histórica en este panel.",
+
     inSevenDays: "en 7 días",
     noReference: "sin referencia histórica",
     alertShort: "Alerta", evacShort: "Evac.",
     method: "Caudales diarios de la API a5 del INA. Donde el INA no tiene una serie histórica en la API, el valor del día se toma del reporte diario en PDF y se marca como tal. Las curvas de referencia de cada estación se arman con su propio registro, entre 20 y 143 años según la estación.",
-    credits: "Fuentes: Instituto Nacional del Agua (INA), Argentina; NOAA Climate Prediction Center.",
+    credits: "Fuentes · Instituto Nacional del Agua (Argentina) y NASA GPM IMERG.",
   },
   en: {
+    compareTitle: "Rainfall, discharge and Paraná stage",
+    download: "Download selection as CSV ↓",
+    basin: "Mean rainfall · IMERG",
+    flow: "Discharge · INA",
+    level: "Paraná stage · INA",
+    period: "Time range",
+    lastCommon: "Last day with all three readings",
+    latest: "Go to last day",
+    dayPick: "Selected day",
+    guide: "Tap the chart or use the slider to explore dates. Each series has its own scale. Grey shading marks missing days. Seven-day totals require all seven daily estimates.",
+    caution: "Series are aligned by date. You can choose gauges from different basins. Coincident peaks alone do not establish causation or travel time.",
+    missing: "No data",
+    rainAxis: "Rainfall · mm/day",
+    flowAxis: "Discharge · m³/s",
+    stageAxis: "Stage · m",
+    weekly: "7-day total",
+    noCommon: "No shared day in this period",
+    until: "Data through",
+    span30: "30 days",
+    span90: "90 days",
+    span180: "180 days",
     viewSpace: "From space",
     htmlLang: "en", locale: "en-GB",
     title: "Upstream",
-    subtitle: "What is pushing the Paraná: the dams, the Iguazú inflow and El Niño",
+    subtitle: "Contributing basins, dams and Paraná gauges",
     langGroup: "Language",
     provHeading: "Where each number comes from",
     provMeasuredLabel: "Measured", provCalculatedLabel: "Calculated here", provMissingLabel: "Missing",
-    provMeasured: "INA's flows and levels, and NOAA's ENSO index.",
-    provCalculated: "Each station's percentile for the day of year.",
+    provMeasured: "Flows and stages published by INA.",
+    provCalculated: "Seasonal percentiles for each gauge and seven-day rainfall totals by basin.",
     provMissing: "Rainfall by sub-basin is a NASA satellite estimate (IMERG), not rain measured on the ground: useful for comparing one sub-basin with another, not for saying how many millimetres fell in a place.", viewsNav: "Views",
     skipLink: "Skip to content", viewToday: "The river today", viewWave: "The wave", viewDrivers: "Upstream",
     viewFlood: "Flooded area",
@@ -157,8 +217,8 @@ const T = {
     noticeStrong: "This is not an alert system.",
     noticeBody: "Flows and alert levels are published by Argentina's Instituto Nacional del Agua.",
     officialLink: "See INA's official alert →",
-    windowLabel: "Period shown:", generatedAt: "Generated",
-    flowsHeading: "Inflow and dam discharge",
+    windowLabel: "Upstream flow and stage record", generatedAt: "Generated",
+    flowsHeading: "Upstream flows and levels",
     rainHeading: "Rain over the contributing basins",
     rainBasins: { alto_parana: "Alto Paraná, above Itaipú", iguazu: "Iguazú basin" },
     rainLast: (n) => `over the last ${n} days`,
@@ -168,25 +228,13 @@ const T = {
       `A basin-wide average, from ${src}. 12 mm over an area this size is not the same as 12 mm on one town. ` +
       `Data to ${when}` + (stale > 3 ? `, ${stale} days ago.` : "."),
     printedHeading: "Flows INA publishes but does not serve by API",
-    printedNote: "These come from INA's daily PDF report. There is today's number and no history at all, so they cannot be placed against what is normal for the station.",
-    ensoNote: (season, year) => `NOAA's Oceanic Niño Index for the ${season} ${year} season. This is basin-scale context: it explains why the whole basin is wet this season, not the timing of any one crest.`,
-    phases: {
-      el_nino_very_strong: "Very strong El Niño",
-      el_nino_strong: "Strong El Niño",
-      el_nino_moderate: "Moderate El Niño",
-      el_nino_weak: "Weak El Niño",
-      neutral: "Neutral",
-      la_nina_weak: "Weak La Niña",
-      la_nina_moderate: "Moderate La Niña",
-      la_nina_strong: "Strong La Niña",
-      la_nina_very_strong: "Very strong La Niña",
-      unknown: "No data",
-    },
+    printedNote: "Each reading is dated to its daily INA PDF report. This panel has no historical series for these stations.",
+
     inSevenDays: "in 7 days",
     noReference: "no historical reference",
     alertShort: "Alert", evacShort: "Evac.",
     method: "Daily flows from INA's a5 API. Where INA has no historical series in the API, the day's value is taken from the daily PDF report and marked as such. Each station's reference curves are built from its own record, 20 to 143 years depending on the station.",
-    credits: "Sources: Instituto Nacional del Agua (INA), Argentina; NOAA Climate Prediction Center.",
+    credits: "Sources · Instituto Nacional del Agua (Argentina) and NASA GPM IMERG.",
   },
 };
 
@@ -224,7 +272,7 @@ function setLang(next) {
   for (const b of document.querySelectorAll(".langs button")) {
     b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
   }
-  if (payload) render(payload);
+  if (payload) { render(payload); refreshComparison(); }
 }
 
 function el(name, attrs, text) {
@@ -239,6 +287,179 @@ function dayLabel(iso) {
     .format(new Date(iso + "T12:00:00"));
 }
 
+const ui = id => document.getElementById(id);
+const cursor = ui("dateCursor"), chart = ui("seriesChart");
+const groups = ["basin","flow","level"];
+const sources = { basin:new Map(), flow:new Map(), level:new Map() };
+const ms = 86400000;
+let period = 90, dates = [], rows = [], selected, common, end;
+let move = () => {};
+
+function fullDate(day) {
+  return dayLabel(day) + " " + day.slice(0,4);
+}
+
+function shift(day, n) {
+  return new Date(Date.parse(day) + n * ms).toISOString().slice(0,10);
+}
+
+function addSeries(group, id, name, days, values) {
+  const readings = new Map();
+  days.forEach((day, i) => {
+    if (!Number.isFinite(values[i])) return;
+    readings.set(day, values[i]);
+    if (!end || end < day) end = day;
+  });
+  if (readings.size) sources[group].set(id, {name, readings});
+}
+
+function initComparison(data, stage) {
+  for (const b of data.rainfall?.basins || []) addSeries("basin",b.key,b.key,b.days,b.mm);
+  for (const g of data.gauges || []) {
+    if (g.unit === "m3/s") addSeries("flow",g.series_id,g.name,g.days,g.values);
+  }
+  for (const g of stage?.anchors || []) addSeries("level",g.series_id,g.name,stage.days,g.value);
+  if (!end) return;
+  const defaults = {basin:"alto_parana",flow:"26685",level:"26261"};
+  for (const group of groups) {
+    const select = ui(group);
+    for (const [id, s] of sources[group]) select.add(new Option(s.name,id));
+    select.disabled = !sources[group].size;
+    if (select.disabled) select.add(new Option(T[lang].missing,""));
+    select.value = sources[group].has(defaults[group]) ? defaults[group] : select.options[0].value;
+    select.onchange = refreshComparison;
+  }
+  ui("compare").hidden = false;
+  refreshComparison();
+}
+
+function weeklyTotal(rain, day) {
+  // A missing estimate is not a dry day. Look outside the plot for the first six days.
+  let total = 0;
+  for (let i=0; i<7; i++) {
+    const value = rain?.get(shift(day,-i));
+    if (!Number.isFinite(value)) return null;
+    total += value;
+  }
+  return Math.round(total*100)/100;
+}
+
+function refreshComparison() {
+  if (!end) return;
+  const t = T[lang];
+  for (const group of groups) {
+    const select = ui(group);
+    if (select.disabled) select.options[0].text = t.missing;
+    if (group === "basin" && !select.disabled) {
+      for (const o of select.options) o.text = t.rainBasins[o.value] || o.value;
+    }
+  }
+  const [rain, flow, level] = groups.map(key => sources[key].get(ui(key).value));
+  ui("rainName").textContent = t.rainBasins[rain?.name] || rain?.name || t.basin;
+  ui("flowName").textContent = flow?.name || t.flow;
+  ui("levelName").textContent = level?.name || t.level;
+  for (const b of document.querySelectorAll("[data-period]")) {
+    b.setAttribute("aria-pressed", String(+b.dataset.period === period));
+  }
+  dates = Array.from({length:period}, (_,i) => shift(end, i-period+1));
+  rows = dates.map(day => [rain?.readings.get(day),flow?.readings.get(day),level?.readings.get(day),weeklyTotal(rain?.readings,day)]);
+  common = rows.length - 1;
+  while (common >= 0 && !rows[common].slice(0,3).every(Number.isFinite)) common--;
+  ui("lastCommon").disabled = common < 0;
+  ui("lastCommon").textContent = common < 0 ? t.noCommon : t.lastCommon + " · " + fullDate(dates[common]);
+  cursor.max = String(period-1);
+  const csv = ["day,basin,precip_mm,precip_7d_mm,flow_series_id,flow_m3_s,stage_series_id,stage_m"];
+  rows.forEach(([mm,q,h,week],i) => csv.push([dates[i],ui("basin").value,mm,week,ui("flow").value,q,ui("level").value,h].join(",")));
+  ui("download").href = "data:text/csv;charset=utf-8," + encodeURIComponent(csv.join("\r\n"));
+  ui("download").download = "parana-" + dates[0] + "-" + end + ".csv";
+  drawSeries();
+}
+
+function selectDay(i) {
+  const t = T[lang];
+  selected = dates[i];
+  cursor.value = String(i);
+  const show = (v,d,u) => Number.isFinite(v) ? fmt(v,d) + " " + u : t.missing;
+  const [rain,q,h,week] = rows[i];
+  ui("readDate").textContent = fullDate(selected);
+  ui("rainValue").textContent = show(rain,2,"mm");
+  ui("week").textContent = t.weekly + " · " + show(week,2,"mm");
+  ui("flowValue").textContent = show(q,1,"m³/s");
+  ui("levelValue").textContent = show(h,2,"m");
+  cursor.setAttribute("aria-valuetext",["readDate","rainValue","flowValue","levelValue"].map(id => ui(id).textContent).join(", "));
+  move(i);
+}
+
+function drawSeries() {
+  if (!rows.length) return;
+  const t = T[lang], w = Math.max(240,chart.parentElement.clientWidth);
+  const left = 56, right = w-10, step = (right-left)/period;
+  const x = i => left + (i+.5)*step;
+  chart.replaceChildren(el("title",{id:"seriesTitle"}, [t.compareTitle, fullDate(dates[0]), fullDate(end)].join(" · ")));
+  chart.setAttribute("viewBox","0 0 " + w + " 433");
+  const markers = [t.rainAxis,t.flowAxis,t.stageAxis].map((label,n) => {
+    const color = ["#2e75ae","#00796e","#7546a9"][n];
+    const top = n*135 + 28, bottom = top+94;
+    const data = rows.map(r => r[n]), valid = data.filter(Number.isFinite);
+    const low = valid.length ? Math.min(...valid) : 0, high = valid.length ? Math.max(...valid) : 1;
+    const pad = Math.max((high-low)*.06,n === 2 ? 0.05 : 1);
+    const min = n===0 ? 0 : low-pad, max = high+pad;
+    const y = v => bottom - (v-min)/(max-min)*(bottom-top);
+    chart.append(el("text",{x:left,y:top-12,fill:color,"font-weight":600},label));
+    for (const tick of [min,(min+max)/2,max]) {
+      chart.append(el("line",{x1:left,x2:right,y1:y(tick),y2:y(tick),stroke:"#dce6ea"}),
+        el("text",{x:left-6,y:y(tick)+4,"text-anchor":"end"},fmt(tick,[1,0,2][n])));
+    }
+    let path = "";
+    data.forEach((value,i) => {
+      if (!Number.isFinite(value)) {
+        chart.append(el("rect",{x:x(i)-step/2,width:step,y:top,height:bottom-top,fill:"#d7dfe2"}));
+      } else if (n===0) {
+        chart.append(el("rect",{x:x(i)-step*.41,width:step*.82,y:y(value),height:bottom-y(value),fill:color}));
+      } else {
+        const join = Number.isFinite(data[i-1]);
+        path += (join?"L":"M") + x(i).toFixed(2) + " " + y(value).toFixed(2);
+        if (!join && !Number.isFinite(data[i+1])) chart.append(el("circle",{cx:x(i),cy:y(value),r:2,fill:color}));
+      }
+    });
+    if (path) chart.append(el("path",{d:path,fill:"none",stroke:color,"stroke-width":2.3,"stroke-linejoin":"round"}));
+    const dot = el("circle",{r:4,fill:color,stroke:"white","stroke-width":1.5});
+    chart.append(dot);
+    return i => {
+      dot.setAttribute("visibility",Number.isFinite(data[i])?"visible":"hidden");
+      dot.setAttribute("cx",x(i));
+      if (Number.isFinite(data[i])) dot.setAttribute("cy",y(data[i]));
+    };
+  });
+  const ticks = w < 480 ? 3 : 5;
+  for (let k=0; k<ticks; k++) {
+    const i = Math.round(k*(period-1)/(ticks-1));
+    chart.append(el("text",{x:x(i),y:421,"text-anchor":k===0?"start":k===ticks-1?"end":"middle"},dayLabel(dates[i])));
+  }
+  const guide = el("line",{y1:23,y2:397,stroke:"#17414a","stroke-dasharray":"3 4"});
+  chart.append(guide);
+  move = i => {
+    guide.setAttribute("x1",x(i));
+    guide.setAttribute("x2",x(i));
+    markers.forEach(update => update(i));
+  };
+  chart.onclick = event => {
+    const rect = chart.getBoundingClientRect();
+    const px = (event.clientX-rect.left)*w/rect.width;
+    selectDay(Math.max(0,Math.min(period-1,Math.floor((px-left)/step))));
+  };
+  selectDay(dates.includes(selected) ? dates.indexOf(selected) : common>=0 ? common : period-1);
+}
+
+cursor.oninput = () => selectDay(+cursor.value);
+ui("lastCommon").onclick = () => { if (common>=0) selectDay(common); };
+ui("latest").onclick = () => selectDay(period-1);
+for (const b of document.querySelectorAll("[data-period]")) {
+  b.onclick = () => { period = +b.dataset.period; refreshComparison(); };
+}
+if ("ResizeObserver" in window) new ResizeObserver(drawSeries).observe(chart.parentElement);
+else window.addEventListener("resize", drawSeries);
+
 function sparkline(gauge) {
   const W = 300, H = 48, PAD = 4;
   const svg = document.createElementNS(SVG, "svg");
@@ -248,21 +469,25 @@ function sparkline(gauge) {
   svg.setAttribute("role", "img");
 
   const values = gauge.values;
-  if (!values.length) return svg;
+  const measured = values.filter(Number.isFinite);
+  if (!measured.length) return svg;
   const lines = [gauge.alert, gauge.evacuation].filter((v) => v !== null && v !== undefined);
-  const lo = Math.min(...values, ...lines);
-  const hi = Math.max(...values, ...lines);
+  const lo = Math.min(...measured, ...lines);
+  const hi = Math.max(...measured, ...lines);
   const span = Math.max(hi - lo, 1e-6);
-  const x = (i) => PAD + (i / Math.max(values.length - 1, 1)) * (W - 2 * PAD);
-  const y = (v) => H - PAD - ((v - lo) / span) * (H - 2 * PAD);
-
-  const points = values.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`);
-  svg.appendChild(el("path", {
-    class: "area",
-    d: `M${x(0).toFixed(1)},${(H - PAD).toFixed(1)} L` + points.join(" L") +
-       ` L${x(values.length - 1).toFixed(1)},${(H - PAD).toFixed(1)} Z`,
-  }));
-  svg.appendChild(el("path", { class: "line", d: "M" + points.join(" L") }));
+  const times = gauge.days.map(day => Date.parse(day));
+  const x = i => PAD + (times[i]-times[0]) / Math.max(ms,times.at(-1)-times[0]) * (W-2*PAD);
+  const y = v => H - PAD - ((v-lo)/span)*(H-2*PAD);
+  let path = "";
+  values.forEach((value,i) => {
+    if (!Number.isFinite(value)) return;
+    const connected = Number.isFinite(values[i-1]) && times[i]-times[i-1] === ms;
+    path += (connected ? "L" : "M") + x(i).toFixed(1) + " " + y(value).toFixed(1);
+    if (!connected && (!Number.isFinite(values[i+1]) || times[i+1]-times[i] !== ms)) {
+      svg.appendChild(el("circle",{cx:x(i),cy:y(value),r:2,fill:"currentColor"}));
+    }
+  });
+  svg.appendChild(el("path", {class:"line", d:path, fill:"none"}));
 
   for (const [value, cls] of [[gauge.alert, "alert"], [gauge.evacuation, "evac"]]) {
     if (value === null || value === undefined) continue;
@@ -283,11 +508,16 @@ function driverCard(gauge) {
   const h = document.createElement("h3");
   h.textContent = gauge.name;
   card.appendChild(h);
+  const date = document.createElement("p");
+  date.className = "note";
+  date.textContent = gauge.latest?.day ? t.until + " " + fullDate(gauge.latest.day) : t.missing;
+  card.appendChild(date);
+  if (!Number.isFinite(gauge.latest?.value)) return card;
   const row = document.createElement("div");
   row.className = "row";
   const val = document.createElement("span");
   val.className = "val";
-  val.textContent = fmt(gauge.latest.value, gauge.unit === "m3/s" ? 0 : 2);
+  val.textContent = fmt(gauge.latest.value, gauge.unit === "m3/s" ? 1 : 2);
   const unit = document.createElement("span");
   unit.className = "u";
   unit.textContent = gauge.unit === "m3/s" ? "m³/s" : "m";
@@ -313,51 +543,12 @@ function driverCard(gauge) {
     const d7 = document.createElement("div");
     d7.className = "d7 " + (gauge.change_7d > 0 ? "up" : gauge.change_7d < 0 ? "down" : "");
     const sign = gauge.change_7d > 0 ? "+" : gauge.change_7d < 0 ? "−" : "±";
-    d7.textContent = `${sign}${fmt(Math.abs(gauge.change_7d), 0)} ${t.inSevenDays}`;
+    d7.textContent = `${sign}${fmt(Math.abs(gauge.change_7d), gauge.unit === "m" ? 2 : 1)} ${unit.textContent} ${t.inSevenDays}`;
     card.appendChild(d7);
   }
 
   card.appendChild(sparkline(gauge));
   return card;
-}
-
-// ENSO moved off this page. A quarterly index explains why a whole basin
-// is wet this season; it says nothing about what the river is doing this
-// week, and sitting beside gauge readings it read as though it did. The
-// reasoning is on the method page and the numbers are in the data files.
-function renderEnso(enso) {
-  if (!document.getElementById("ensoVal")) return;
-  const t = T[lang];
-  if (!enso) return;
-  const box = document.getElementById("enso");
-  const value = document.getElementById("ensoVal");
-  value.textContent = (enso.anomaly > 0 ? "+" : "") + fmt(enso.anomaly, 2);
-  value.className = "phase " + (enso.anomaly >= 0.5 ? "warm" : enso.anomaly <= -0.5 ? "cool" : "");
-  document.getElementById("ensoPhase").textContent =
-    t.phases[enso.phase] || t.phases.unknown;
-  document.getElementById("ensoNote").textContent = t.ensoNote(enso.season, enso.year);
-
-  const bars = document.getElementById("ensoBars");
-  bars.replaceChildren();
-  const recent = enso.recent || [];
-  const peak = Math.max(1, ...recent.map((r) => Math.abs(r.anomaly)));
-  for (const reading of recent) {
-    const bar = document.createElement("i");
-    const share = Math.abs(reading.anomaly) / peak;
-    bar.style.height = Math.max(3, share * 50) + "px";
-    if (reading.anomaly >= 1.5) bar.className = "hot";
-    else if (reading.anomaly >= 0.5) bar.className = "warm";
-    else if (reading.anomaly <= -0.5) bar.className = "cool";
-    bar.title = `${reading.season} ${reading.year}: ${reading.anomaly > 0 ? "+" : ""}${fmt(reading.anomaly, 2)}`;
-    bars.appendChild(bar);
-  }
-  if (recent.length) {
-    document.getElementById("ensoFrom").textContent =
-      `${recent[0].season} ${recent[0].year}`;
-    document.getElementById("ensoTo").textContent =
-      `${recent[recent.length - 1].season} ${recent[recent.length - 1].year}`;
-  }
-  box.hidden = false;
 }
 
 function renderRain(rain) {
@@ -366,7 +557,7 @@ function renderRain(rain) {
   const note = document.getElementById("rainNote");
   box.replaceChildren();
   note.textContent = "";
-  if (!rain || !rain.basins || !rain.basins.length) return;
+  if (!rain?.basins?.length) { note.textContent = t.missing; return; }
 
   for (const basin of rain.basins) {
     const card = document.createElement("div");
@@ -383,17 +574,17 @@ function renderRain(rain) {
 
     const tot = document.createElement("div");
     tot.className = "tot";
-    tot.textContent = fmt(basin.recent_mm, 0);
+    tot.textContent = Number.isFinite(basin.recent_mm) ? fmt(basin.recent_mm, 1) : t.missing;
     const u = document.createElement("span");
     u.className = "u";
     u.textContent = "mm " + t.rainLast(basin.recent_days);
-    tot.appendChild(u);
+    if (Number.isFinite(basin.recent_mm)) tot.appendChild(u);
     card.appendChild(tot);
 
     if (basin.wettest_day) {
       const peak = document.createElement("div");
       peak.className = "peak";
-      peak.textContent = t.rainPeak(fmt(basin.wettest_day.mm, 0),
+      peak.textContent = t.rainPeak(fmt(basin.wettest_day.mm, 2),
                                     dayLabel(basin.wettest_day.day));
       card.appendChild(peak);
     }
@@ -407,10 +598,11 @@ function renderRain(rain) {
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     svg.setAttribute("preserveAspectRatio", "none");
     svg.setAttribute("role", "img");
-    const values = basin.mm.map((v) => (v === null ? 0 : v));
-    const peakValue = Math.max(1, ...values);
+    const values = basin.mm;
+    const peakValue = Math.max(1, ...values.filter(Number.isFinite));
     const barW = W / values.length;
     values.forEach((value, i) => {
+      if (!Number.isFinite(value)) return;
       const h = Math.max(value > 0 ? 1 : 0, (value / peakValue) * (H - 2));
       const rect = el("rect", {
         x: (i * barW).toFixed(2), y: (H - h).toFixed(2),
@@ -425,7 +617,7 @@ function renderRain(rain) {
   }
 
   note.textContent = t.rainNote(
-    rain.source || "IMERG", dayLabel(rain.window.end), rain.stale_days || 0);
+    rain.source || "IMERG", fullDate(rain.window.end), rain.stale_days || 0);
   if ((rain.stale_days || 0) > 3) note.classList.add("stalewarn");
   else note.classList.remove("stalewarn");
 }
@@ -434,15 +626,15 @@ function renderPrinted(rows, reportDate) {
   const t = T[lang];
   const box = document.getElementById("printed");
   box.replaceChildren();
-  if (!rows || !rows.length) return;
+  if (!rows || !rows.length) { box.textContent = t.missing; return; }
   const list = document.createElement("ul");
   for (const row of rows) {
     const li = document.createElement("li");
     const left = document.createElement("span");
-    left.textContent = row.station + (reportDate ? ` · ${dayLabel(reportDate)}` : "");
+    left.textContent = row.station + (reportDate ? ` · ${fullDate(reportDate)}` : "");
     const right = document.createElement("span");
     right.className = "v";
-    right.textContent = `${fmt(row.value, 0)} ${row.unit === "m3/s" ? "m³/s" : "m"}`;
+    right.textContent = `${fmt(row.value, row.unit === "m" ? 2 : 0)} ${row.unit === "m3/s" ? "m³/s" : "m"}`;
     li.append(left, right);
     list.appendChild(li);
   }
@@ -456,16 +648,16 @@ function render(data) {
   const spanFmt = new Intl.DateTimeFormat(t.locale, {
     day: "numeric", month: "short", year: "numeric",
   });
-  document.getElementById("windowText").textContent =
-    `${spanFmt.format(new Date(data.window.start + "T12:00:00"))} – ` +
-    `${spanFmt.format(new Date(data.window.end + "T12:00:00"))}`;
+  const observedDays = (data.gauges || []).flatMap(g => g.days.filter((_,i) => Number.isFinite(g.values[i]))).sort();
+  document.getElementById("windowText").textContent = observedDays.length
+    ? [observedDays[0], observedDays.at(-1)].map(d => spanFmt.format(new Date(d + "T12:00:00"))).join(" – ")
+    : t.missing;
   document.getElementById("genAt").textContent =
     new Intl.DateTimeFormat(t.locale, {
       day: "numeric", month: "short", hour: "2-digit", minute: "2-digit",
     }).format(new Date(data.generated_at));
   document.getElementById("meta").hidden = false;
 
-  renderEnso(data.enso);
   document.getElementById("drivers").replaceChildren(
     ...(data.gauges || []).map(driverCard));
   renderRain(data.rainfall);
@@ -480,7 +672,14 @@ setLang(pickLang());
 
 fetch("data/drivers.json", { cache: "no-cache" })
   .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-  .then((data) => { payload = data; render(data); })
+  .then((data) => {
+    payload = data;
+    render(data);
+    return fetch("data/river_stage.json", { cache: "no-cache" })
+      .then(r => r.ok ? r.json() : null)
+      .catch(() => null)
+      .then(stage => initComparison(data,stage));
+  })
   .catch((err) => {
     const box = document.getElementById("error");
     box.textContent = "No se pudieron cargar los datos / could not load data: " + err.message;
