@@ -1,0 +1,32 @@
+name: Diagnose grid area
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/area-probe.yml', 'scripts/area_probe.py']
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    strategy:
+      max-parallel: 3
+      fail-fast: false
+      matrix:
+        mode: [probe]
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e packages/ina-a5 -e '.[gee]' scipy rasterio
+      - name: Measure archived case
+        env:
+          EE_SERVICE_ACCOUNT_KEY: ${{ secrets.EE_SERVICE_ACCOUNT_KEY }}
+          EE_PROJECT: ${{ secrets.EE_PROJECT }}
+        run: |
+          test -n "$EE_SERVICE_ACCOUNT_KEY" || { echo "Earth Engine unavailable"; exit 1; }
+          python -u -m scripts.area_probe
