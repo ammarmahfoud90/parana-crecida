@@ -19,6 +19,8 @@ Como prueba retrospectiva, se ajustó una recta con las 175 ventanas emparejadas
 
 ## Un caso para revisar
 
+[Diagnóstico de agosto de 2020 con mapa, comparación óptica, continuidad y lluvia](../../august-2020/README.md)
+
 La ventana del 14 al 25 de agosto de 2020 tuvo 1.031,1 km² fuera de la máscara permanente con 1,55 m en Corrientes. El 29 de octubre de 2026 la cifra fue 1.043,4 km² con 7,33 m. La semejanza de superficie con alturas tan distintas justifica revisar primero las imágenes de 2020, la coincidencia con agua óptica, la lluvia local y la conexión con el cauce. El dato se mantuvo en el cálculo. Una discrepancia con la escala no demuestra un error del sensor.
 
 ## Cobertura y dos series separadas
