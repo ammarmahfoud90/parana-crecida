@@ -105,6 +105,29 @@
       </table>
     </div>
     <p class="note" data-t="caseLimits"></p>
+    <div id="strata" hidden>
+      <h3 data-t="byCover"></h3>
+      <label><span data-t="opticalDate"></span> <select id="coverDay"></select></label>
+      <label><span data-t="groupBy"></span> <select id="coverType">
+        <option value="prior" data-t="priorLabel"></option>
+        <option value="scene" data-t="sceneLabel"></option>
+      </select></label>
+      <p id="coverSummary"></p>
+      <p class="note" id="coverMethod"></p>
+      <div class="tablewrap" tabindex="0" role="region" data-t-aria="byCover">
+        <table class="legs">
+          <thead><tr>
+            <th data-t="coverClass"></th><th data-t="dryBase"></th>
+            <th data-t="extra"></th><th data-t="falseRate"></th>
+            <th data-t="wetBase"></th><th data-t="missed"></th>
+            <th data-t="missRate"></th><th data-t="difference"></th>
+          </tr></thead>
+          <tbody id="coverRows"></tbody>
+        </table>
+      </div>
+      <p class="note" data-t="coverGuide"></p>
+      <p class="note"><a href="https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_DYNAMICWORLD_V1">Dynamic World</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <span lang="en">This dataset is produced for the Dynamic World Project by Google in partnership with National Geographic Society and the World Resources Institute.</span></p>
+    </div>
     <a href="https://github.com/ammarmahfoud90/parana-crecida/blob/main/docs/RADAR_ERRORS.md" data-t="maps"></a>
   </section>
   <section id="compare" hidden aria-labelledby="compareTitle">
@@ -175,6 +198,18 @@ const T = {
     iouHelp: "Área de agua común dividida por el área marcada como agua por cualquiera de los dos sensores.",
     missHelp: "Del agua que identificó Sentinel-2, esta proporción quedó fuera de la detección radar.",
     extraHelp: "Del agua que marcó el radar, esta proporción quedó fuera de la referencia óptica.",
+    largestCover: (fp,fn) => `Mayor superficie detectada solo por el radar — ${fp}. Mayor superficie detectada solo por el óptico — ${fn}.`,
+    byCover: "¿Cómo cambia el error según la cobertura?",
+    groupBy: "Agrupar por", priorLabel: "Cobertura previa · Dynamic World",
+    sceneLabel: "Escena del día · Sentinel-2", coverClass: "Clase",
+    dryBase: "Sin agua óptica (km²)", extra: "Solo radar (km²)", falseRate: "Falsa detección",
+    wetBase: "Agua óptica (km²)", missed: "Solo óptico (km²)", missRate: "Omisión",
+    priorNames: ["Agua","Árboles","Pastos","Vegetación inundada","Cultivos","Arbustos","Construcciones","Suelo desnudo","Nieve o hielo","Indeterminada"],
+    sceneNames: {4:"Vegetación",5:"Sin vegetación",6:"Agua"},
+    unknownShare: p => `Cobertura indeterminada en el ${p} del área común.`,
+    priorHelp: "Dynamic World usa Sentinel-2. Tomamos la clase que predominó en más de la mitad de los días válidos de los 90 anteriores a la ventana de radar. Sin mayoría o con menos de tres días válidos, la cobertura queda indeterminada.",
+    sceneHelp: "La clasificación de escena (SCL) y el índice de agua (MNDWI) provienen de la misma imagen de Sentinel-2. Pueden discrepar. La clase sin vegetación incluye superficies de distintos tipos.",
+    coverGuide: "La falsa detección divide el área exclusiva del radar por el área sin agua según el óptico. La omisión divide el área exclusiva del óptico por el agua óptica. El guion indica que falta denominador. Con áreas pequeñas, pocos píxeles pueden cambiar mucho la tasa. Estas diferencias muestran asociaciones y no demuestran la causa.",
     historical: "Casos históricos fuera del agua permanente",
     opticalDate: "Fecha óptica",
     commonArea: "Área común (km²)",
@@ -254,6 +289,18 @@ const T = {
     iouHelp: "Shared water area divided by the area mapped as water by either sensor.",
     missHelp: "Share of Sentinel-2 water missed by radar.",
     extraHelp: "Share of radar water outside the optical reference.",
+    largestCover: (fp,fn) => `Largest radar-only area — ${fp}. Largest optical-only area — ${fn}.`,
+    byCover: "How does disagreement vary by land cover?",
+    groupBy: "Group by", priorLabel: "Prior cover · Dynamic World",
+    sceneLabel: "Same-day scene · Sentinel-2", coverClass: "Class",
+    dryBase: "Optical non-water (km²)", extra: "Radar only (km²)", falseRate: "False positive rate",
+    wetBase: "Optical water (km²)", missed: "Optical only (km²)", missRate: "Miss rate",
+    priorNames: ["Water","Trees","Grass","Flooded vegetation","Crops","Shrub and scrub","Built","Bare","Snow or ice","Undetermined"],
+    sceneNames: {4:"Vegetation",5:"Non-vegetated",6:"Water"},
+    unknownShare: p => `Undetermined cover accounts for ${p} of the common area.`,
+    priorHelp: "Dynamic World uses Sentinel-2. We take the class observed on more than half the valid days in the 90 days before the radar window. Fewer than three valid days or no majority leaves the cover undetermined.",
+    sceneHelp: "Scene classification (SCL) and the water index (MNDWI) use the same Sentinel-2 image. They can disagree. The non-vegetated class includes several surface types.",
+    coverGuide: "The false positive rate divides radar-only area by optical non-water area. The miss rate divides optical-only area by optical water area. A dash means there is no denominator. A few pixels can shift rates substantially for small areas. Associations alone cannot establish causes.",
     historical: "Historical cases outside permanent water",
     opticalDate: "Optical date",
     commonArea: "Common area (km²)",
@@ -613,9 +660,45 @@ function selectCycle(i) {
   compare(r.day);
 }
 
+let coverData;
+function showCover() {
+  const t = T[lang], day = ui("coverDay"), type = ui("coverType");
+  const rows = coverData?.scene.filter(([key]) => key === active?.key) || [];
+  ui("strata").hidden = !rows.length;
+  ui("coverRows").replaceChildren();
+  if (!rows.length) return;
+  const selected = day.value;
+  day.replaceChildren();
+  for (const [,date] of rows) day.add(new Option(dateLabel(date), date));
+  day.value = rows.some(r => r[1] === selected) ? selected : rows[rows.length - 1][1];
+  if (!type.value) type.value = "prior";
+  const prior = type.value === "prior";
+  const names = prior ? t.priorNames : t.sceneNames;
+  ui("coverMethod").textContent = prior ? t.priorHelp : t.sceneHelp;
+  const entry = coverData[type.value].find(([key,date]) => key === active.key && date === day.value);
+  const rate = (x,total) => total ? num(100*x/total,2) + "%" : "—";
+  const km = x => x > 0 && x < 0.005 ? "<" + num(0.01,2) : num(x,2);
+  if (prior) {
+    const area = rows => rows.reduce((sum,[,tn,fp,fn,tp]) => sum+tn+fp+fn+tp,0);
+    const unknown = area(entry[2].filter(g => g[0] === 9));
+    ui("coverMethod").textContent = t.unknownShare(rate(unknown,area(entry[2]))) + " " + t.priorHelp;
+  }
+  const largest = column => {
+    const best = entry[2].reduce((a,b) => a[column] >= b[column] ? a : b);
+    return best[column] ? names[best[0]] + " (" + km(best[column]) + " km²)" : "—";
+  };
+  ui("coverSummary").textContent = t.largestCover(largest(2),largest(3));
+  for (const [code,tn,fp,fn,tp] of entry[2]) {
+    tableRow(ui("coverRows"), [names[code],km(tn+fp),km(fp),rate(fp,tn+fp),
+      km(tp+fn),km(fn),rate(fn,tp+fn),num(fp-fn,2)]);
+  }
+}
+for (const id of ["coverDay","coverType"]) ui(id).addEventListener("change",showCover);
+
 function showCases() {
   if (!active) return;
   const t = T[lang];
+  showCover();
   const cases = historical?.rows?.filter(r => r.key === active.key) || [];
   ui("caseBox").hidden = !cases.length;
   ui("caseNote").textContent = historical === undefined ? "…" : cases.length ? t.caseHelp : historical ? t.noCases : t.caseError;
@@ -679,6 +762,11 @@ function resizePlot() {
 }
 if ("ResizeObserver" in window) new ResizeObserver(resizePlot).observe(ui("chart").parentElement);
 else window.addEventListener("resize",resizePlot);
+
+fetch("data/radar_cover.json", {cache:"no-cache"})
+  .then(r => r.ok ? r.json() : null)
+  .then(data => { coverData = data; showCover(); })
+  .catch(() => { coverData = null; ui("strata").hidden = true; });
 
 fetch("data/radar_cases.json", {cache:"no-cache"})
   .then(r => r.ok ? r.json() : null)
