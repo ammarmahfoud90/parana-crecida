@@ -1,0 +1,5 @@
+min_coverage_pct,policy,windows,improved,worse,median_delta_pp,lost_both,removed_radar_only
+20,stage,8,4,4,-0.85403,52.11653,418.14149
+20,joint,8,7,1,0.26788,4.98829,218.01308
+40,stage,8,4,4,-0.85403,52.11653,418.14149
+40,joint,8,7,1,0.26788,4.98829,218.01308

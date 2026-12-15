@@ -4,6 +4,8 @@
 
 ![Cobertura óptica, detecciones exclusivas del radar y coincidencia según el umbral VH](comparison.svg)
 
+[Prueba posterior en fechas nuevas con reglas por altura y ángulo](../vh-holdout/README.md)
+
 ## Dónde se repite el problema
 
 - **Agosto de 2020.** De los 809,8 km² comparables, 802,5 km² aparecieron solo en radar. El 99,3 % de esa discrepancia se clasificó como superficie no vegetada (SCL 5) y el 95,5 % se ubicó en la franja angular de 44° a menos de 45°. Este cruce conjunto de pasadas difiere en 0,5 km² de los 810,3 km² del [desglose anterior por ángulo](../august-2020/README.md). La diferencia exacta queda sin atribuir. Ambos métodos reproducen los 1.031,1 km² originales y dan un 99,1 % de desacuerdo en la parte comparable.
