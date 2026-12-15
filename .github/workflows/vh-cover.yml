@@ -1,0 +1,38 @@
+name: Audit VH by antecedent land cover
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/vh-cover.yml', 'scripts/vh_cover.py']
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    strategy:
+      max-parallel: 4
+      fail-fast: false
+      matrix:
+        mode: ["2020-04-27","2020-08-25","2020-11-17","2021-09-01","2025-10-10","2025-12-09","2026-03-27","2026-11-10"]
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e packages/ina-a5 -e '.[gee]' scipy
+      - name: Measure archived case
+        env:
+          EE_SERVICE_ACCOUNT_KEY: ${{ secrets.EE_SERVICE_ACCOUNT_KEY }}
+          EE_PROJECT: ${{ secrets.EE_PROJECT }}
+        run: |
+          test -n "$EE_SERVICE_ACCOUNT_KEY" || { echo "Earth Engine unavailable"; exit 1; }
+          python -u -m scripts.vh_cover ${{ matrix.mode }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vh-${{ matrix.mode }}
+          path: ${{ matrix.mode }}.json
+          if-no-files-found: error
