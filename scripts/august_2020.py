@@ -59,40 +59,59 @@ def stack(region, reach):
         return im.multiply(0).unmask(0).add(day).mask(im.mask().gt(0)).toByte()
 
     day = raw.map(stamp).mosaic().rename("day")
-    dates = ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED").filterBounds(region).filterDate(
-        "2020-08-09", "2020-08-27").sort("system:time_start").map(optical)
-
-    def rank(im):
-        delta = im.select("opt").toInt().subtract(day)
-        # Absolute nearest date, earlier date first on ties. No water-dependent ranking.
-        score = delta.abs().multiply(-2).subtract(delta.gt(0))
-        return im.addBands(score.rename("score").toInt())
-
-    ref = dates.map(rank).qualityMosaic("score").select(["opt","scl","near","ref"])
     axis = ee.Geometry.LineString(reach.centreline).buffer(500)
     seed = ee.Image.constant(1).clip(axis).rename("seed")
     return ee.Image.cat(radar.rename("water"), fw.permanent_water().rename("perm"),
-                        radar.mask().rename("valid"), seed, day, ref).clip(region).unmask(0, False).toByte()
+                        radar.mask().gt(0).rename("valid"), seed, day).clip(region).unmask(0, False).toByte()
 
 
 def raster(region, reach):
     import ee
     import numpy as np
+    from concurrent.futures import ThreadPoolExecutor
     coords = region.bounds(1).coordinates().getInfo()[0]
     x, y = zip(*coords)
     left, top = math.floor(min(x)/STEP), math.ceil(max(y)/STEP)
     width, height = math.ceil(max(x)/STEP)-left, top-math.floor(min(y)/STEP)
     image = stack(region, reach)
-    tiles = []
-    for i in range(0, height, 640):
-        tile = ee.data.computePixels(dict(expression=image, fileFormat="NUMPY_NDARRAY",
-            grid=dict(dimensions=dict(width=width,height=min(height-i,640)),
-                      crsCode="EPSG:4326",
-                      affineTransform=dict(scaleX=STEP,scaleY=-STEP,shearX=0,shearY=0,
-                                           translateX=left*STEP,translateY=(top-i)*STEP))))
-        tiles.append(tile)
+    collection = (ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED").filterBounds(region)
+                  .filterDate("2020-08-09", "2020-08-27").sort("system:time_start"))
+    dates = sorted(set(collection.aggregate_array("system:time_start").map(
+        lambda t: ee.Date(t).format("yyyy-MM-dd")).getInfo()))
+    print("DATES", json.dumps(dates), flush=True)
+
+    def tile(i):
+        h = min(height-i, 480)
+        grid = dict(dimensions=dict(width=width,height=h), crsCode="EPSG:4326",
+                    affineTransform=dict(scaleX=STEP,scaleY=-STEP,shearX=0,shearY=0,
+                                         translateX=left*STEP,translateY=(top-i)*STEP))
+        def pixels(im):
+            return ee.data.computePixels(dict(expression=im,fileFormat="NUMPY_NDARRAY",grid=grid))
+
+        base = pixels(image)
+        day = base["day"].astype(int)
+        best = np.full(day.shape, 6, dtype=int)
+        out = np.zeros(day.shape, dtype=[(k,"u1") for k in ("opt","scl","near","ref")])
+        for d in dates:
+            when = date.fromisoformat(d)
+            delta = np.abs(day - (when - EPOCH).days - 1)
+            if not np.any(delta < best):
+                continue
+            daily = collection.filterDate(d, str(when + timedelta(days=1))).map(optical)
+            obs = pixels(daily.mosaic().clip(region).unmask(0, False).toByte())
+            use = (obs["opt"] > 0) & (delta < best)
+            best[use] = delta[use]
+            for key in out.dtype.names:
+                out[key][use] = obs[key][use]
         print("Tile", i, width, height, flush=True)
-    return np.concatenate(tiles), left, top
+        result = np.empty(day.shape, dtype=base.dtype.descr + out.dtype.descr)
+        for arr in (base, out):
+            for key in arr.dtype.names:
+                result[key] = arr[key]
+        return result
+
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        return np.concatenate(list(pool.map(tile, range(0, height, 480)))), left, top
 
 
 def linked(water, seed, diagonal):
