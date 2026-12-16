@@ -1,0 +1,5 @@
+# Corrientes–Goya · Protocolo previo
+
+12 cierres de mayo de 2025 a diciembre de 2026. Los dos últimos de la lista del script (agosto 2020 y noviembre 2026) se usan solo como controles históricos. Comparar a 60 m sobre la misma superficie fuera de la referencia permanente con HAND ≤10 m y Sentinel-2 útil dentro de ±3 días. Cobertura primaria de al menos 40 % del dominio común. Mostrar también el conjunto completo con área comparable. Promedios por fecha con igual peso. Informar IoU, precisión, sensibilidad, sesgo y error absoluto de superficie. No desplegar automáticamente.
+
+A usa VH < −25 dB. B usa −26 dB entre 44° inclusive y 45° exclusive, y A en el resto. C usa VH + VV < −42 dB. D usa C y exige suma < −45 dB solo en esa banda angular en cultivos y suelo descubierto previos según Dynamic World. Es una regla experimental sin ajuste a los resultados. Revisar pérdida de agua óptica y dependencia por episodios.
