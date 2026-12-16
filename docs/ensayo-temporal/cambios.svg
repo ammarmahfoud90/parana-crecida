@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="652" viewBox="0 0 900 652" font-family="Arial, sans-serif" fill="#143846">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="23" y="32" font-size="22" fill="#153745" font-weight="700">¿Qué cambia al exigir una caída de señal y reconocer repeticiones?</text>
+<text x="23" y="59" font-size="16" fill="#153745" font-weight="400">Corrientes–Goya   /   Diferencia de IoU frente a VV + VH (C), en puntos porcentuales</text>
+<text x="23" y="98" font-size="14" fill="#153745" font-weight="700">Cierre</text>
+<text x="140" y="98" font-size="14" fill="#153745" font-weight="700">Muestra</text>
+<text x="247" y="98" font-size="14" fill="#153745" font-weight="700">IoU de C</text>
+<text x="360" y="98" font-size="14" fill="#153745" font-weight="700">E · Caída</text>
+<text x="540" y="98" font-size="14" fill="#153745" font-weight="700">F · Recurrencia</text>
+<text x="720" y="98" font-size="14" fill="#153745" font-weight="700">G · Ampliación</text>
+<rect x="14" y="107" width="872" height="32" fill="#f0f5f6"/>
+<text x="23" y="128" font-size="14" fill="#153745" font-weight="400">2025-06-12</text>
+<text x="140" y="128" font-size="14" fill="#153745" font-weight="400">principal</text>
+<text x="247" y="128" font-size="14" fill="#153745" font-weight="400">32,64 %</text>
+<text x="360" y="128" font-size="14" fill="#a04118" font-weight="700">-1,44</text>
+<path stroke="#97afb7" d="M468 114v18"/>
+<path stroke="#a04118" stroke-width="7" d="M468 123h-1.967"/>
+<text x="540" y="128" font-size="14" fill="#007665" font-weight="700">+0,02</text>
+<path stroke="#97afb7" d="M648 114v18"/>
+<path stroke="#007665" stroke-width="7" d="M648 123h0.024"/>
+<text x="720" y="128" font-size="14" fill="#a04118" font-weight="700">-3,52</text>
+<path stroke="#97afb7" d="M828 114v18"/>
+<path stroke="#a04118" stroke-width="7" d="M828 123h-4.800"/>
+<text x="23" y="162" font-size="14" fill="#153745" font-weight="400">2025-07-18</text>
+<text x="140" y="162" font-size="14" fill="#153745" font-weight="400">principal</text>
+<text x="247" y="162" font-size="14" fill="#153745" font-weight="400">38,79 %</text>
+<text x="360" y="162" font-size="14" fill="#a04118" font-weight="700">-0,60</text>
+<path stroke="#97afb7" d="M468 148v18"/>
+<path stroke="#a04118" stroke-width="7" d="M468 157h-0.823"/>
+<text x="540" y="162" font-size="14" fill="#007665" font-weight="700">+0,04</text>
+<path stroke="#97afb7" d="M648 148v18"/>
+<path stroke="#007665" stroke-width="7" d="M648 157h0.048"/>
+<text x="720" y="162" font-size="14" fill="#a04118" font-weight="700">-5,28</text>
+<path stroke="#97afb7" d="M828 148v18"/>
+<path stroke="#a04118" stroke-width="7" d="M828 157h-7.205"/>
+<rect x="14" y="175" width="872" height="32" fill="#f0f5f6"/>
+<text x="23" y="196" font-size="14" fill="#153745" font-weight="400">2025-09-04</text>
+<text x="140" y="196" font-size="14" fill="#153745" font-weight="400">principal</text>
+<text x="247" y="196" font-size="14" fill="#153745" font-weight="400">38,53 %</text>
+<text x="360" y="196" font-size="14" fill="#a04118" font-weight="700">-18,99</text>
+<path stroke="#97afb7" d="M468 182v18"/>
+<path stroke="#a04118" stroke-width="7" d="M468 191h-25.920"/>
+<text x="540" y="196" font-size="14" fill="#a04118" font-weight="700">-0,33</text>
+<path stroke="#97afb7" d="M648 182v18"/>
+<path stroke="#a04118" stroke-width="7" d="M648 191h-0.446"/>
+<text x="720" y="196" font-size="14" fill="#a04118" font-weight="700">-4,69</text>
+<path stroke="#97afb7" d="M828 182v18"/>
+<path stroke="#a04118" stroke-width="7" d="M828 191h-6.407"/>
+<text x="23" y="230" font-size="14" fill="#153745" font-weight="400">2025-10-22</text>
+<text x="140" y="230" font-size="14" fill="#153745" font-weight="400">parcial</text>
+<text x="247" y="230" font-size="14" fill="#153745" font-weight="400">42,36 %</text>
+<text x="360" y="230" font-size="14" fill="#a04118" font-weight="700">-29,46</text>
+<path stroke="#97afb7" d="M468 216v18"/>
+<path stroke="#a04118" stroke-width="7" d="M468 225h-40.220"/>
+<text x="540" y="230" font-size="14" fill="#a04118" font-weight="700">-4,93</text>
+<path stroke="#97afb7" d="M648 216v18"/>
+<path stroke="#a04118" stroke-width="7" d="M648 225h-6.733"/>
+<text x="720" y="230" font-size="14" fill="#a04118" font-weight="700">-6,97</text>
+<path stroke="#97afb7" d="M828 216v18"/>
+<path stroke="#a04118" stroke-width="7" d="M828 225h-9.510"/>
+<rect x="14" y="243" width="872" height="32" fill="#f0f5f6"/>
+<text x="23" y="264" font-size="14" fill="#153745" font-weight="400">2025-11-03</text>
+<text x="140" y="264" font-size="14" fill="#153745" font-weight="400">principal</text>
+<text x="247" y="264" font-size="14" fill="#153745" font-weight="400">42,74 %</text>
+<text x="360" y="264" font-size="14" fill="#a04118" font-weight="700">-22,07</text>
+<path stroke="#97afb7" d="M468 250v18"/>
+<path stroke="#a04118" stroke-width="7" d="M468 259h-30.133"/>
+<text x="540" y="264" font-size="14" fill="#a04118" font-weight="700">-3,59</text>
+<path stroke="#97afb7" d="M648 250v18"/>
+<path stroke="#a04118" stroke-width="7" d="M648 259h-4.896"/>
+<text x="720" y="264" font-size="14" fill="#a04118" font-weight="700">-4,44</text>
+<path stroke="#97afb7" d="M828 250v18"/>
+<path stroke="#a04118" stroke-width="7" d="M828 259h-6.065"/>
+<text x="23" y="298" font-size="14" fill="#153745" font-weight="400">2026-01-14</text>
+<text x="140" y="298" font-size="14" fill="#153745" font-weight="400">principal</text>
+<text x="247" y="298" font-size="14" fill="#153745" font-weight="400">43,95 %</text>
+<text x="360" y="298" font-size="14" fill="#a04118" font-weight="700">-21,00</text>
+<path stroke="#97afb7" d="M468 284v18"/>
+<path stroke="#a04118" stroke-width="7" d="M468 293h-28.667"/>
+<text x="540" y="298" font-size="14" fill="#a04118" font-weight="700">-0,51</text>
+<path stroke="#97afb7" d="M648 284v18"/>
+<path stroke="#a04118" stroke-width="7" d="M648 293h-0.700"/>
+<text x="720" y="298" font-size="14" fill="#a04118" font-weight="700">-1,44</text>
+<path stroke="#97afb7" d="M828 284v18"/>
+<path stroke="#a04118" stroke-width="7" d="M828 293h-1.970"/>
+<rect x="14" y="311" width="872" height="32" fill="#f0f5f6"/>
+<text x="23" y="332" font-size="14" fill="#153745" font-weight="400">2026-02-19</text>
+<text x="140" y="332" font-size="14" fill="#153745" font-weight="400">principal</text>
+<text x="247" y="332" font-size="14" fill="#153745" font-weight="400">49,11 %</text>
+<text x="360" y="332" font-size="14" fill="#a04118" font-weight="700">-24,80</text>
+<path stroke="#97afb7" d="M468 318v18"/>
+<path stroke="#a04118" stroke-width="7" d="M468 327h-33.848"/>
+<text x="540" y="332" font-size="14" fill="#a04118" font-weight="700">-0,87</text>
+<path stroke="#97afb7" d="M648 318v18"/>
+<path stroke="#a04118" stroke-width="7" d="M648 327h-1.187"/>
+<text x="720" y="332" font-size="14" fill="#a04118" font-weight="700">-9,31</text>
+<path stroke="#97afb7" d="M828 318v18"/>
+<path stroke="#a04118" stroke-width="7" d="M828 327h-12.711"/>
+<text x="23" y="366" font-size="14" fill="#153745" font-weight="400">2026-04-08</text>
+<text x="140" y="366" font-size="14" fill="#153745" font-weight="400">principal</text>
+<text x="247" y="366" font-size="14" fill="#153745" font-weight="400">54,65 %</text>
+<text x="360" y="366" font-size="14" fill="#a04118" font-weight="700">-22,30</text>
+<path stroke="#97afb7" d="M468 352v18"/>
+<path stroke="#a04118" stroke-width="7" d="M468 361h-30.448"/>
+<text x="540" y="366" font-size="14" fill="#a04118" font-weight="700">-1,58</text>
+<path stroke="#97afb7" d="M648 352v18"/>
+<path stroke="#a04118" stroke-width="7" d="M648 361h-2.157"/>
+<text x="720" y="366" font-size="14" fill="#a04118" font-weight="700">-1,65</text>
+<path stroke="#97afb7" d="M828 352v18"/>
+<path stroke="#a04118" stroke-width="7" d="M828 361h-2.253"/>
+<rect x="14" y="379" width="872" height="32" fill="#f0f5f6"/>
+<text x="23" y="400" font-size="14" fill="#153745" font-weight="400">2026-05-14</text>
+<text x="140" y="400" font-size="14" fill="#153745" font-weight="400">principal</text>
+<text x="247" y="400" font-size="14" fill="#153745" font-weight="400">43,33 %</text>
+<text x="360" y="400" font-size="14" fill="#a04118" font-weight="700">-16,46</text>
+<path stroke="#97afb7" d="M468 386v18"/>
+<path stroke="#a04118" stroke-width="7" d="M468 395h-22.467"/>
+<text x="540" y="400" font-size="14" fill="#a04118" font-weight="700">-0,93</text>
+<path stroke="#97afb7" d="M648 386v18"/>
+<path stroke="#a04118" stroke-width="7" d="M648 395h-1.270"/>
+<text x="720" y="400" font-size="14" fill="#a04118" font-weight="700">-4,19</text>
+<path stroke="#97afb7" d="M828 386v18"/>
+<path stroke="#a04118" stroke-width="7" d="M828 395h-5.714"/>
+<text x="23" y="434" font-size="14" fill="#153745" font-weight="400">2026-07-25</text>
+<text x="140" y="434" font-size="14" fill="#153745" font-weight="400">parcial</text>
+<text x="247" y="434" font-size="14" fill="#153745" font-weight="400">46,86 %</text>
+<text x="360" y="434" font-size="14" fill="#a04118" font-weight="700">-36,63</text>
+<path stroke="#97afb7" d="M468 420v18"/>
+<path stroke="#a04118" stroke-width="7" d="M468 429h-50.000"/>
+<text x="540" y="434" font-size="14" fill="#a04118" font-weight="700">-0,21</text>
+<path stroke="#97afb7" d="M648 420v18"/>
+<path stroke="#a04118" stroke-width="7" d="M648 429h-0.282"/>
+<text x="720" y="434" font-size="14" fill="#a04118" font-weight="700">-1,25</text>
+<path stroke="#97afb7" d="M828 420v18"/>
+<path stroke="#a04118" stroke-width="7" d="M828 429h-1.710"/>
+<rect x="14" y="447" width="872" height="32" fill="#f0f5f6"/>
+<text x="23" y="468" font-size="14" fill="#153745" font-weight="400">2026-08-30</text>
+<text x="140" y="468" font-size="14" fill="#153745" font-weight="400">principal</text>
+<text x="247" y="468" font-size="14" fill="#153745" font-weight="400">47,57 %</text>
+<text x="360" y="468" font-size="14" fill="#a04118" font-weight="700">-31,05</text>
+<path stroke="#97afb7" d="M468 454v18"/>
+<path stroke="#a04118" stroke-width="7" d="M468 463h-42.393"/>
+<text x="540" y="468" font-size="14" fill="#a04118" font-weight="700">-2,39</text>
+<path stroke="#97afb7" d="M648 454v18"/>
+<path stroke="#a04118" stroke-width="7" d="M648 463h-3.257"/>
+<text x="720" y="468" font-size="14" fill="#a04118" font-weight="700">-2,94</text>
+<path stroke="#97afb7" d="M828 454v18"/>
+<path stroke="#a04118" stroke-width="7" d="M828 463h-4.008"/>
+<text x="23" y="502" font-size="14" fill="#153745" font-weight="400">2026-09-11</text>
+<text x="140" y="502" font-size="14" fill="#153745" font-weight="400">principal</text>
+<text x="247" y="502" font-size="14" fill="#153745" font-weight="400">44,11 %</text>
+<text x="360" y="502" font-size="14" fill="#a04118" font-weight="700">-32,08</text>
+<path stroke="#97afb7" d="M468 488v18"/>
+<path stroke="#a04118" stroke-width="7" d="M468 497h-43.790"/>
+<text x="540" y="502" font-size="14" fill="#a04118" font-weight="700">-1,99</text>
+<path stroke="#97afb7" d="M648 488v18"/>
+<path stroke="#a04118" stroke-width="7" d="M648 497h-2.715"/>
+<text x="720" y="502" font-size="14" fill="#a04118" font-weight="700">-10,02</text>
+<path stroke="#97afb7" d="M828 488v18"/>
+<path stroke="#a04118" stroke-width="7" d="M828 497h-13.675"/>
+<rect x="14" y="515" width="872" height="32" fill="#f0f5f6"/>
+<text x="23" y="536" font-size="14" fill="#153745" font-weight="400">2020-08-25</text>
+<text x="140" y="536" font-size="14" fill="#153745" font-weight="400">control</text>
+<text x="247" y="536" font-size="14" fill="#153745" font-weight="400">0,70 %</text>
+<text x="360" y="536" font-size="14" fill="#a04118" font-weight="700">-0,35</text>
+<path stroke="#97afb7" d="M468 522v18"/>
+<path stroke="#a04118" stroke-width="7" d="M468 531h-0.477"/>
+<text x="540" y="536" font-size="14" fill="#007665" font-weight="700">+0,00</text>
+<path stroke="#97afb7" d="M648 522v18"/>
+<path stroke="#007665" stroke-width="7" d="M648 531h0.002"/>
+<text x="720" y="536" font-size="14" fill="#a04118" font-weight="700">-0,20</text>
+<path stroke="#97afb7" d="M828 522v18"/>
+<path stroke="#a04118" stroke-width="7" d="M828 531h-0.276"/>
+<text x="23" y="570" font-size="14" fill="#153745" font-weight="400">2026-11-10</text>
+<text x="140" y="570" font-size="14" fill="#153745" font-weight="400">control</text>
+<text x="247" y="570" font-size="14" fill="#153745" font-weight="400">61,97 %</text>
+<text x="360" y="570" font-size="14" fill="#a04118" font-weight="700">-5,42</text>
+<path stroke="#97afb7" d="M468 556v18"/>
+<path stroke="#a04118" stroke-width="7" d="M468 565h-7.394"/>
+<text x="540" y="570" font-size="14" fill="#a04118" font-weight="700">-0,53</text>
+<path stroke="#97afb7" d="M648 556v18"/>
+<path stroke="#a04118" stroke-width="7" d="M648 565h-0.726"/>
+<text x="720" y="570" font-size="14" fill="#007665" font-weight="700">+4,94</text>
+<path stroke="#97afb7" d="M828 556v18"/>
+<path stroke="#007665" stroke-width="7" d="M828 565h6.743"/>
+<text x="23" y="632" font-size="14" fill="#153745" font-weight="400">Los controles y las fechas parciales se muestran por separado del promedio principal.</text>
+</svg>
