@@ -1,4 +1,4 @@
-ina thresholds - 2026-12-18T14:46:33-03:00
+ina thresholds - 2026-12-18T19:12:14-03:00
 
   2026-12-18: 2791 KB -> reporte_diario_2026-12-18.pdf
 parsed 25 rows from the report's threshold tables
