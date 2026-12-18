@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-17T19:16:48-03:00",
+ "generated_at": "2026-12-17T22:37:58-03:00",
  "last_data_day": "2026-12-16",
  "data_age_days": 1,
  "freshness": "1 day behind",
@@ -760,10 +760,10 @@
    "river_km": 334.2
   },
   "water": {
-   "km2": 10461.5,
-   "day": "2026-12-04",
-   "ratio": 2.2,
-   "flood_km2": 5777.9,
+   "km2": 9610.8,
+   "day": "2026-12-16",
+   "ratio": 2.1,
+   "flood_km2": 5050.8,
    "driest_day": "2026-04-08",
    "driest_km2": 4684.7,
    "driest_over": [
