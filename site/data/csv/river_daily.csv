@@ -1977,7 +1977,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-18,26684,Yacyreta afluente,main,,37100.0,m3/s,100.0,flow regulated
 2026-12-19,26684,Yacyreta afluente,main,,38100.0,m3/s,100.0,flow regulated
 2026-12-20,26684,Yacyreta afluente,main,,38800.0,m3/s,100.0,flow regulated
-2026-12-21,26684,Yacyreta afluente,main,,38900.0,m3/s,100.0,flow regulated
+2026-12-21,26684,Yacyreta afluente,main,,39200.0,m3/s,100.0,flow regulated
 2026-06-25,26685,Yacyreta efluente,main,,11100.0,m3/s,34.4,flow regulated
 2026-06-26,26685,Yacyreta efluente,main,,10700.0,m3/s,28.1,flow regulated
 2026-06-27,26685,Yacyreta efluente,main,,10500.0,m3/s,25.0,flow regulated
@@ -2157,7 +2157,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-18,26685,Yacyreta efluente,main,,38400.0,m3/s,100.0,flow regulated
 2026-12-19,26685,Yacyreta efluente,main,,37900.0,m3/s,100.0,flow regulated
 2026-12-20,26685,Yacyreta efluente,main,,34800.0,m3/s,100.0,flow regulated
-2026-12-21,26685,Yacyreta efluente,main,,37900.0,m3/s,100.0,flow regulated
+2026-12-21,26685,Yacyreta efluente,main,,37200.0,m3/s,100.0,flow regulated
 2026-06-25,26690,Confluencia,main,,9390.53,m3/s,25.1,bad_snap flow
 2026-06-26,26690,Confluencia,main,,9307.11,m3/s,24.3,bad_snap flow
 2026-06-27,26690,Confluencia,main,,10212.1,m3/s,42.0,bad_snap flow
@@ -2332,12 +2332,12 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-13,26690,Confluencia,main,,25395.1,m3/s,97.7,bad_snap flow
 2026-12-14,26690,Confluencia,main,,25774.7,m3/s,98.2,bad_snap flow
 2026-12-15,26690,Confluencia,main,,26225.8,m3/s,98.8,bad_snap flow
-2026-12-16,26690,Confluencia,main,,29976.1,m3/s,100.0,bad_snap flow
-2026-12-17,26690,Confluencia,main,,32337.4,m3/s,100.0,bad_snap flow
-2026-12-18,26690,Confluencia,main,,32567.0,m3/s,100.0,bad_snap flow
-2026-12-19,26690,Confluencia,main,,32932.3,m3/s,100.0,bad_snap flow
-2026-12-20,26690,Confluencia,main,,35370.9,m3/s,100.0,bad_snap flow
-2026-12-21,26690,Confluencia,main,,34709.1,m3/s,100.0,bad_snap flow
+2026-12-16,26690,Confluencia,main,,29994.6,m3/s,100.0,bad_snap flow
+2026-12-17,26690,Confluencia,main,,32393.5,m3/s,100.0,bad_snap flow
+2026-12-18,26690,Confluencia,main,,32331.3,m3/s,100.0,bad_snap flow
+2026-12-19,26690,Confluencia,main,,32661.9,m3/s,100.0,bad_snap flow
+2026-12-20,26690,Confluencia,main,,35766.9,m3/s,100.0,bad_snap flow
+2026-12-21,26690,Confluencia,main,,35400.1,m3/s,100.0,bad_snap flow
 2026-06-25,26261,Corrientes,main,659.8,2.47,m,22.7,
 2026-06-26,26261,Corrientes,main,659.8,2.67,m,27.8,
 2026-06-27,26261,Corrientes,main,659.8,2.8,m,31.9,
@@ -7008,7 +7008,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-18,26294,San Fernando,estuary,,1.28,m,63.2,tide_affected unrouted
 2026-12-19,26294,San Fernando,estuary,,1.42,m,73.3,tide_affected unrouted
 2026-12-20,26294,San Fernando,estuary,,0.72,m,11.2,tide_affected unrouted
-2026-12-21,26294,San Fernando,estuary,,1.15,m,50.0,tide_affected unrouted
+2026-12-21,26294,San Fernando,estuary,,1.13,m,47.7,tide_affected unrouted
 2026-06-25,26296,Olivos,estuary,,0.9,m,58.3,tide_affected unrouted
 2026-06-26,26296,Olivos,estuary,,0.5,m,25.0,tide_affected unrouted
 2026-06-27,26296,Olivos,estuary,,0.4,m,17.5,tide_affected unrouted
@@ -8440,9 +8440,9 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-13,26605,Andresito,tributary,,1735.13,m3/s,61.0,flow
 2026-12-14,26605,Andresito,tributary,,2287.69,m3/s,77.8,flow
 2026-12-15,26605,Andresito,tributary,,2708.83,m3/s,83.0,flow
-2026-12-16,26605,Andresito,tributary,,4429.06,m3/s,94.9,flow
-2026-12-17,26605,Andresito,tributary,,4585.42,m3/s,95.9,flow
-2026-12-18,26605,Andresito,tributary,,3433.02,m3/s,92.2,flow
-2026-12-19,26605,Andresito,tributary,,3304.3,m3/s,93.0,flow
-2026-12-20,26605,Andresito,tributary,,6161.85,m3/s,100.0,flow
+2026-12-16,26605,Andresito,tributary,,4447.6,m3/s,95.0,flow
+2026-12-17,26605,Andresito,tributary,,4641.47,m3/s,96.1,flow
+2026-12-18,26605,Andresito,tributary,,3197.26,m3/s,91.5,flow
+2026-12-19,26605,Andresito,tributary,,3033.89,m3/s,91.6,flow
+2026-12-20,26605,Andresito,tributary,,6557.89,m3/s,100.0,flow
 2026-12-21,26605,Andresito,tributary,,4909.14,m3/s,100.0,flow
