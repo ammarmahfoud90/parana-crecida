@@ -1,6 +1,7 @@
-ina thresholds - 2026-12-23T20:15:47-03:00
+ina thresholds - 2026-12-23T23:35:42-03:00
 
-  2026-12-23: 2764 KB -> reporte_diario_2026-12-23.pdf
+  2026-12-24: HTTP 404, 195 bytes
+  2026-12-23: 2744 KB -> reporte_diario_2026-12-23.pdf
 parsed 25 rows from the report's threshold tables
 
 15 gauges in scope have official levels:

@@ -1,4 +1,4 @@
-export - 2026-12-23T20:16:36-03:00
+export - 2026-12-23T23:36:25-03:00
 
   [ok  ] rows_present: 19742 observation rows
   [ok  ] no_null_fields: 0 rows with a null field
