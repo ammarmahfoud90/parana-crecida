@@ -1,5 +1,6 @@
-ina thresholds - 2026-12-24T20:06:05-03:00
+ina thresholds - 2026-12-24T23:32:19-03:00
 
+  2026-12-25: HTTP 404, 195 bytes
   2026-12-24: HTTP 404, 195 bytes
   2026-12-23: 2744 KB -> reporte_diario_2026-12-23.pdf
 parsed 25 rows from the report's threshold tables
