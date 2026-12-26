@@ -1,6 +1,6 @@
-export - 2026-12-26T14:47:05-03:00
+export - 2026-12-26T19:05:29-03:00
 
-  [ok  ] rows_present: 19838 observation rows
+  [ok  ] rows_present: 19883 observation rows
   [ok  ] no_null_fields: 0 rows with a null field
   [ok  ] values_are_finite: 0 rows that are NaN or infinite
   [ok  ] no_duplicate_days: no gauge has two rows for one day
@@ -19,10 +19,10 @@ export - 2026-12-26T14:47:05-03:00
   [ok  ] river_measured_over_the_union: the whole river is measured over the dissolved corridor union
 
 8 stretches of water surface -> site/data/floodwater.json
-8403 rows -> site/data/csv/river_daily.csv
+8448 rows -> site/data/csv/river_daily.csv
 248 rows -> site/data/csv/flooded_area.csv
 12 rows -> site/data/csv/travel_times.csv
-0 arrival projections -> site/data/track.json
+1 arrival projections -> site/data/track.json
 22 anchors on the river line -> site/data/river_stage.json
 7 driver gauges -> site/data/drivers.json
 24 chain gauges -> site/data/wave.json
