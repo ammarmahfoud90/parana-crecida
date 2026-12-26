@@ -8084,8 +8084,8 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-19,26442,Puerto Formosa,tributary,,8.6,m,100.0,bad_snap
 2026-12-20,26442,Puerto Formosa,tributary,,8.86,m,100.0,bad_snap
 2026-12-21,26442,Puerto Formosa,tributary,,9.12,m,100.0,bad_snap
-2026-12-22,26442,Puerto Formosa,tributary,,9.21,m,100.0,bad_snap
-2026-12-23,26442,Puerto Formosa,tributary,,8.85,m,97.2,bad_snap
+2026-12-22,26442,Puerto Formosa,tributary,,9.32,m,100.0,bad_snap
+2026-12-23,26442,Puerto Formosa,tributary,,9.53,m,100.0,bad_snap
 2026-12-24,26442,Puerto Formosa,tributary,,9.74,m,100.0,bad_snap
 2026-06-28,26300,Bermejo,tributary,,3.35,m,23.6,
 2026-06-29,26300,Bermejo,tributary,,3.35,m,23.3,
