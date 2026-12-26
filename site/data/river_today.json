@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated_at": "2026-12-25T23:20:34-03:00",
- "last_data_day": "2026-12-24",
+ "generated_at": "2026-12-26T14:47:05-03:00",
+ "last_data_day": "2026-12-25",
  "data_age_days": 1,
  "freshness": "1 day behind",
  "official_source_url": "https://alerta.ina.gob.ar/",
@@ -703,9 +703,9 @@
     "unrouted"
    ],
    "unit": "m",
-   "day": "2026-12-24",
-   "value": 1.21,
-   "change": 0.09,
+   "day": "2026-12-25",
+   "value": 1.5,
+   "change": 0.29,
    "change_days": 1,
    "alert": null,
    "evacuation": null,
