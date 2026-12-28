@@ -1,5 +1,4 @@
 day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
-2026-06-30,26251,Puerto Iguazu,main,0.0,14.8,m,75.7,regulated
 2026-07-01,26251,Puerto Iguazu,main,0.0,16.0,m,79.8,regulated
 2026-07-02,26251,Puerto Iguazu,main,0.0,18.0,m,86.6,regulated
 2026-07-03,26251,Puerto Iguazu,main,0.0,19.0,m,90.0,regulated
@@ -179,7 +178,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-24,26251,Puerto Iguazu,main,0.0,33.0,m,100.0,regulated
 2026-12-25,26251,Puerto Iguazu,main,0.0,31.55,m,100.0,regulated
 2026-12-26,26251,Puerto Iguazu,main,0.0,31.6,m,100.0,regulated
-2026-06-30,26252,Libertad,main,48.4,14.3,m,69.4,regulated
+2026-12-27,26251,Puerto Iguazu,main,0.0,30.4,m,100.0,regulated
 2026-07-01,26252,Libertad,main,48.4,16.6,m,80.4,regulated
 2026-07-02,26252,Libertad,main,48.4,16.2,m,79.0,regulated
 2026-07-03,26252,Libertad,main,48.4,17.9,m,86.1,regulated
@@ -359,7 +358,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-24,26252,Libertad,main,48.4,31.6,m,100.0,regulated
 2026-12-25,26252,Libertad,main,48.4,29.9,m,100.0,regulated
 2026-12-26,26252,Libertad,main,48.4,29.9,m,100.0,regulated
-2026-06-30,26253,El Dorado,main,117.7,10.05,m,58.0,regulated
+2026-12-27,26252,Libertad,main,48.4,29.45,m,100.0,regulated
 2026-07-01,26253,El Dorado,main,117.7,11.47,m,72.8,regulated
 2026-07-02,26253,El Dorado,main,117.7,12.15,m,77.1,regulated
 2026-07-03,26253,El Dorado,main,117.7,12.95,m,81.3,regulated
@@ -539,7 +538,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-24,26253,El Dorado,main,117.7,23.45,m,100.0,regulated
 2026-12-25,26253,El Dorado,main,117.7,25.1,m,100.0,regulated
 2026-12-26,26253,El Dorado,main,117.7,22.45,m,100.0,regulated
-2026-06-30,26254,Libertador,main,187.7,8.34,m,75.8,regulated
+2026-12-27,26253,El Dorado,main,117.7,22.1,m,100.0,regulated
 2026-07-01,26254,Libertador,main,187.7,9.21,m,81.9,regulated
 2026-07-02,26254,Libertador,main,187.7,9.71,m,85.9,regulated
 2026-07-03,26254,Libertador,main,187.7,10.31,m,90.3,regulated
@@ -718,7 +717,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-24,26254,Libertador,main,187.7,18.7,m,100.0,regulated
 2026-12-25,26254,Libertador,main,187.7,18.54,m,100.0,regulated
 2026-12-26,26254,Libertador,main,187.7,18.06,m,100.0,regulated
-2026-06-30,26255,Santa Ana,main,296.3,7.62,m,55.0,regulated
+2026-12-27,26254,Libertador,main,187.7,17.6,m,100.0,regulated
 2026-07-01,26255,Santa Ana,main,296.3,7.72,m,62.1,regulated
 2026-07-02,26255,Santa Ana,main,296.3,7.9,m,75.0,regulated
 2026-07-03,26255,Santa Ana,main,296.3,7.92,m,75.3,regulated
@@ -898,7 +897,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-24,26255,Santa Ana,main,296.3,10.16,m,100.0,regulated
 2026-12-25,26255,Santa Ana,main,296.3,10.3,m,100.0,regulated
 2026-12-26,26255,Santa Ana,main,296.3,10.3,m,100.0,regulated
-2026-06-30,26256,Posadas,main,334.2,10.22,m,90.2,regulated
+2026-12-27,26255,Santa Ana,main,296.3,10.18,m,100.0,regulated
 2026-07-01,26256,Posadas,main,334.2,10.11,m,86.5,regulated
 2026-07-02,26256,Posadas,main,334.2,10.13,m,87.6,regulated
 2026-07-03,26256,Posadas,main,334.2,10.15,m,88.3,regulated
@@ -1078,7 +1077,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-24,26256,Posadas,main,334.2,10.17,m,88.4,regulated
 2026-12-25,26256,Posadas,main,334.2,10.29,m,93.9,regulated
 2026-12-26,26256,Posadas,main,334.2,10.25,m,91.7,regulated
-2026-06-30,26257,Ituzaingo,main,,1.7,m,57.1,regulated unrouted
+2026-12-27,26256,Posadas,main,334.2,10.27,m,92.5,regulated
 2026-07-01,26257,Ituzaingo,main,,1.7,m,57.1,regulated unrouted
 2026-07-02,26257,Ituzaingo,main,,1.75,m,60.7,regulated unrouted
 2026-07-03,26257,Ituzaingo,main,,1.8,m,64.1,regulated unrouted
@@ -1258,7 +1257,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-24,26257,Ituzaingo,main,,4.77,m,100.0,regulated unrouted
 2026-12-25,26257,Ituzaingo,main,,4.86,m,100.0,regulated unrouted
 2026-12-26,26257,Ituzaingo,main,,4.84,m,100.0,regulated unrouted
-2026-06-30,26258,Ita Ibate,main,493.3,2.12,m,57.1,regulated
+2026-12-27,26257,Ituzaingo,main,,4.83,m,100.0,regulated unrouted
 2026-07-01,26258,Ita Ibate,main,493.3,2.34,m,64.7,regulated
 2026-07-02,26258,Ita Ibate,main,493.3,2.66,m,75.0,regulated
 2026-07-03,26258,Ita Ibate,main,493.3,3.05,m,82.2,regulated
@@ -1438,7 +1437,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-24,26258,Ita Ibate,main,493.3,7.0,m,100.0,regulated
 2026-12-25,26258,Ita Ibate,main,493.3,7.0,m,100.0,regulated
 2026-12-26,26258,Ita Ibate,main,493.3,7.0,m,100.0,regulated
-2026-06-30,26259,Itati,main,585.0,2.82,m,37.7,regulated
+2026-12-27,26258,Ita Ibate,main,493.3,7.1,m,100.0,regulated
 2026-07-01,26259,Itati,main,585.0,3.31,m,51.9,regulated
 2026-07-02,26259,Itati,main,585.0,3.64,m,60.0,regulated
 2026-07-03,26259,Itati,main,585.0,4.02,m,69.3,regulated
@@ -1618,7 +1617,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-24,26259,Itati,main,585.0,8.86,m,100.0,regulated
 2026-12-25,26259,Itati,main,585.0,8.83,m,100.0,regulated
 2026-12-26,26259,Itati,main,585.0,8.81,m,100.0,regulated
-2026-06-30,26260,Paso de la Patria,main,629.8,2.9,m,24.4,regulated
+2026-12-27,26259,Itati,main,585.0,8.94,m,100.0,regulated
 2026-07-01,26260,Paso de la Patria,main,629.8,3.12,m,31.6,regulated
 2026-07-02,26260,Paso de la Patria,main,629.8,3.51,m,46.2,regulated
 2026-07-03,26260,Paso de la Patria,main,629.8,3.8,m,55.1,regulated
@@ -1798,7 +1797,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-24,26260,Paso de la Patria,main,629.8,8.66,m,100.0,regulated
 2026-12-25,26260,Paso de la Patria,main,629.8,8.69,m,100.0,regulated
 2026-12-26,26260,Paso de la Patria,main,629.8,8.71,m,100.0,regulated
-2026-06-30,26684,Yacyreta afluente,main,,14600.0,m3/s,76.6,flow regulated
+2026-12-27,26260,Paso de la Patria,main,629.8,8.78,m,100.0,regulated
 2026-07-01,26684,Yacyreta afluente,main,,16100.0,m3/s,80.3,flow regulated
 2026-07-02,26684,Yacyreta afluente,main,,17300.0,m3/s,83.5,flow regulated
 2026-07-03,26684,Yacyreta afluente,main,,18000.0,m3/s,85.8,flow regulated
@@ -1978,7 +1977,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-24,26684,Yacyreta afluente,main,,38500.0,m3/s,100.0,flow regulated
 2026-12-25,26684,Yacyreta afluente,main,,38500.0,m3/s,100.0,flow regulated
 2026-12-26,26684,Yacyreta afluente,main,,37100.0,m3/s,100.0,flow regulated
-2026-06-30,26685,Yacyreta efluente,main,,14600.0,m3/s,75.0,flow regulated
+2026-12-27,26684,Yacyreta afluente,main,,36100.0,m3/s,100.0,flow regulated
 2026-07-01,26685,Yacyreta efluente,main,,16100.0,m3/s,80.0,flow regulated
 2026-07-02,26685,Yacyreta efluente,main,,16800.0,m3/s,82.4,flow regulated
 2026-07-03,26685,Yacyreta efluente,main,,16700.0,m3/s,82.4,flow regulated
@@ -2158,7 +2157,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-24,26685,Yacyreta efluente,main,,37400.0,m3/s,100.0,flow regulated
 2026-12-25,26685,Yacyreta efluente,main,,37600.0,m3/s,100.0,flow regulated
 2026-12-26,26685,Yacyreta efluente,main,,37400.0,m3/s,100.0,flow regulated
-2026-06-30,26690,Confluencia,main,,15696.6,m3/s,84.7,bad_snap flow
+2026-12-27,26685,Yacyreta efluente,main,,36500.0,m3/s,100.0,flow regulated
 2026-07-01,26690,Confluencia,main,,15266.0,m3/s,84.2,bad_snap flow
 2026-07-02,26690,Confluencia,main,,17832.0,m3/s,91.2,bad_snap flow
 2026-07-03,26690,Confluencia,main,,14385.5,m3/s,81.3,bad_snap flow
@@ -2338,7 +2337,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-24,26690,Confluencia,main,,35001.7,m3/s,100.0,bad_snap flow
 2026-12-25,26690,Confluencia,main,,32758.2,m3/s,100.0,bad_snap flow
 2026-12-26,26690,Confluencia,main,,31510.9,m3/s,100.0,bad_snap flow
-2026-06-30,26261,Corrientes,main,659.8,2.95,m,36.9,
+2026-12-27,26690,Confluencia,main,,30126.5,m3/s,99.9,bad_snap flow
 2026-07-01,26261,Corrientes,main,659.8,3.2,m,44.3,
 2026-07-02,26261,Corrientes,main,659.8,3.45,m,51.7,
 2026-07-03,26261,Corrientes,main,659.8,3.73,m,58.5,
@@ -2518,7 +2517,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-24,26261,Corrientes,main,659.8,8.13,m,100.0,
 2026-12-25,26261,Corrientes,main,659.8,8.15,m,100.0,
 2026-12-26,26261,Corrientes,main,659.8,8.16,m,100.0,
-2026-06-30,26263,Empedrado,main,717.2,2.75,m,40.7,
+2026-12-27,26261,Corrientes,main,659.8,8.23,m,100.0,
 2026-07-01,26263,Empedrado,main,717.2,2.87,m,45.4,
 2026-07-02,26263,Empedrado,main,717.2,2.9,m,46.4,
 2026-07-03,26263,Empedrado,main,717.2,3.3,m,59.2,
@@ -2698,7 +2697,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-24,26263,Empedrado,main,717.2,6.68,m,100.0,
 2026-12-25,26263,Empedrado,main,717.2,6.74,m,100.0,
 2026-12-26,26263,Empedrado,main,717.2,6.75,m,100.0,
-2026-06-30,26264,Bella Vista,main,786.0,3.0,m,26.8,
+2026-12-27,26263,Empedrado,main,717.2,6.78,m,100.0,
 2026-07-01,26264,Bella Vista,main,786.0,3.05,m,27.7,
 2026-07-02,26264,Bella Vista,main,786.0,3.16,m,31.3,
 2026-07-03,26264,Bella Vista,main,786.0,3.42,m,41.5,
@@ -2878,7 +2877,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-24,26264,Bella Vista,main,786.0,6.85,m,100.0,
 2026-12-25,26264,Bella Vista,main,786.0,6.98,m,100.0,
 2026-12-26,26264,Bella Vista,main,786.0,6.98,m,100.0,
-2026-06-30,26265,Goya,main,869.5,2.99,m,33.6,
+2026-12-27,26264,Bella Vista,main,786.0,7.0,m,100.0,
 2026-07-01,26265,Goya,main,869.5,3.04,m,34.9,
 2026-07-02,26265,Goya,main,869.5,3.04,m,34.9,
 2026-07-03,26265,Goya,main,869.5,3.22,m,40.4,
@@ -3058,7 +3057,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-24,26265,Goya,main,869.5,6.11,m,100.0,
 2026-12-25,26265,Goya,main,869.5,6.38,m,100.0,
 2026-12-26,26265,Goya,main,869.5,6.43,m,100.0,
-2026-06-30,26267,Esquina,main,1000.8,2.56,m,13.2,
+2026-12-27,26265,Goya,main,869.5,6.55,m,100.0,
 2026-07-01,26267,Esquina,main,1000.8,2.6,m,14.6,
 2026-07-02,26267,Esquina,main,1000.8,2.64,m,15.7,
 2026-07-03,26267,Esquina,main,1000.8,2.69,m,17.0,
@@ -3238,7 +3237,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-24,26267,Esquina,main,1000.8,5.39,m,99.0,
 2026-12-25,26267,Esquina,main,1000.8,5.55,m,100.0,
 2026-12-26,26267,Esquina,main,1000.8,5.61,m,100.0,
-2026-06-30,26268,La Paz,main,1085.9,3.08,m,30.0,
+2026-12-27,26267,Esquina,main,1000.8,5.8,m,100.0,
 2026-07-01,26268,La Paz,main,1085.9,3.14,m,31.7,
 2026-07-02,26268,La Paz,main,1085.9,3.18,m,32.9,
 2026-07-03,26268,La Paz,main,1085.9,3.22,m,33.9,
@@ -3418,7 +3417,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-24,26268,La Paz,main,1085.9,6.08,m,100.0,
 2026-12-25,26268,La Paz,main,1085.9,6.13,m,100.0,
 2026-12-26,26268,La Paz,main,1085.9,6.12,m,100.0,
-2026-06-30,26269,Santa Elena,main,1112.5,3.03,m,17.1,
+2026-12-27,26268,La Paz,main,1085.9,6.2,m,100.0,
 2026-07-01,26269,Santa Elena,main,1112.5,3.09,m,18.0,
 2026-07-02,26269,Santa Elena,main,1112.5,3.1,m,17.7,
 2026-07-03,26269,Santa Elena,main,1112.5,3.14,m,18.3,
@@ -3598,7 +3597,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-24,26269,Santa Elena,main,1112.5,6.02,m,100.0,
 2026-12-25,26269,Santa Elena,main,1112.5,6.11,m,100.0,
 2026-12-26,26269,Santa Elena,main,1112.5,6.11,m,100.0,
-2026-06-30,26270,Hernandarias,main,1149.9,2.61,m,18.2,
+2026-12-27,26269,Santa Elena,main,1112.5,6.2,m,100.0,
 2026-07-01,26270,Hernandarias,main,1149.9,2.63,m,18.1,
 2026-07-02,26270,Hernandarias,main,1149.9,2.67,m,18.4,
 2026-07-03,26270,Hernandarias,main,1149.9,2.73,m,19.2,
@@ -3773,7 +3772,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-24,26270,Hernandarias,main,1149.9,5.89,m,98.5,
 2026-12-25,26270,Hernandarias,main,1149.9,5.94,m,98.8,
 2026-12-26,26270,Hernandarias,main,1149.9,5.98,m,98.8,
-2026-06-30,26271,Parana,main,1229.3,2.14,m,24.6,
+2026-12-27,26270,Hernandarias,main,1149.9,6.12,m,99.8,
 2026-07-01,26271,Parana,main,1229.3,2.19,m,26.1,
 2026-07-02,26271,Parana,main,1229.3,2.22,m,26.9,
 2026-07-03,26271,Parana,main,1229.3,2.25,m,28.0,
@@ -3953,7 +3952,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-24,26271,Parana,main,1229.3,5.42,m,100.0,
 2026-12-25,26271,Parana,main,1229.3,5.5,m,100.0,
 2026-12-26,26271,Parana,main,1229.3,5.52,m,100.0,
-2026-06-30,26273,Diamante,main,1287.9,2.48,m,24.6,
+2026-12-27,26271,Parana,main,1229.3,5.59,m,100.0,
 2026-07-01,26273,Diamante,main,1287.9,2.52,m,25.8,
 2026-07-02,26273,Diamante,main,1287.9,2.57,m,27.4,
 2026-07-03,26273,Diamante,main,1287.9,2.6,m,28.3,
@@ -4133,7 +4132,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-24,26273,Diamante,main,1287.9,5.69,m,100.0,
 2026-12-25,26273,Diamante,main,1287.9,5.73,m,100.0,
 2026-12-26,26273,Diamante,main,1287.9,5.76,m,100.0,
-2026-06-30,26275,San Lorenzo,main,1369.1,2.13,m,11.9,
+2026-12-27,26273,Diamante,main,1287.9,5.77,m,100.0,
 2026-07-01,26275,San Lorenzo,main,1369.1,2.15,m,12.1,
 2026-07-02,26275,San Lorenzo,main,1369.1,2.21,m,13.0,
 2026-07-03,26275,San Lorenzo,main,1369.1,2.33,m,15.3,
@@ -4313,7 +4312,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-24,26275,San Lorenzo,main,1369.1,5.24,m,93.6,
 2026-12-25,26275,San Lorenzo,main,1369.1,5.36,m,95.6,
 2026-12-26,26275,San Lorenzo,main,1369.1,5.38,m,95.9,
-2026-06-30,26276,Rosario,main,1390.5,2.0,m,20.5,
+2026-12-27,26275,San Lorenzo,main,1369.1,5.38,m,95.7,
 2026-07-01,26276,Rosario,main,1390.5,2.03,m,21.2,
 2026-07-02,26276,Rosario,main,1390.5,2.06,m,21.9,
 2026-07-03,26276,Rosario,main,1390.5,2.09,m,22.7,
@@ -4493,7 +4492,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-24,26276,Rosario,main,1390.5,4.95,m,97.4,
 2026-12-25,26276,Rosario,main,1390.5,5.01,m,97.9,
 2026-12-26,26276,Rosario,main,1390.5,5.01,m,97.6,
-2026-06-30,26277,Villa Constitucion,main,1440.5,1.5,m,9.1,
+2026-12-27,26276,Rosario,main,1390.5,5.0,m,97.3,
 2026-07-01,26277,Villa Constitucion,main,1440.5,1.57,m,10.1,
 2026-07-02,26277,Villa Constitucion,main,1440.5,1.56,m,9.4,
 2026-07-03,26277,Villa Constitucion,main,1440.5,1.93,m,18.1,
@@ -4673,7 +4672,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-24,26277,Villa Constitucion,main,1440.5,4.15,m,91.3,
 2026-12-25,26277,Villa Constitucion,main,1440.5,4.15,m,91.1,
 2026-12-26,26277,Villa Constitucion,main,1440.5,4.17,m,91.2,
-2026-06-30,26274,Victoria,victoria,,3.03,m,19.5,
+2026-12-27,26277,Villa Constitucion,main,1440.5,4.17,m,91.0,
 2026-07-01,26274,Victoria,victoria,,3.03,m,19.5,
 2026-07-02,26274,Victoria,victoria,,3.03,m,19.6,
 2026-07-03,26274,Victoria,victoria,,3.04,m,19.8,
@@ -4853,7 +4852,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-24,26274,Victoria,victoria,,5.15,m,89.8,
 2026-12-25,26274,Victoria,victoria,,5.18,m,90.3,
 2026-12-26,26274,Victoria,victoria,,5.76,m,100.0,
-2026-06-30,26278,San Nicolas,main,,1.32,m,9.8,bad_snap
+2026-12-27,26274,Victoria,victoria,,5.3,m,92.3,
 2026-07-01,26278,San Nicolas,main,,1.42,m,11.8,bad_snap
 2026-07-02,26278,San Nicolas,main,,1.38,m,10.0,bad_snap
 2026-07-03,26278,San Nicolas,main,,1.79,m,20.3,bad_snap
@@ -5033,7 +5032,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-24,26278,San Nicolas,main,,3.84,m,96.9,bad_snap
 2026-12-25,26278,San Nicolas,main,,3.89,m,97.6,bad_snap
 2026-12-26,26278,San Nicolas,main,,3.87,m,96.9,bad_snap
-2026-06-30,26279,Ramallo,main,,1.04,m,8.8,bad_snap
+2026-12-27,26278,San Nicolas,main,,3.85,m,96.1,bad_snap
 2026-07-01,26279,Ramallo,main,,1.22,m,12.5,bad_snap
 2026-07-02,26279,Ramallo,main,,1.09,m,8.8,bad_snap
 2026-07-03,26279,Ramallo,main,,1.63,m,21.1,bad_snap
@@ -5213,7 +5212,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-24,26279,Ramallo,main,,3.5,m,96.2,bad_snap
 2026-12-25,26279,Ramallo,main,,3.52,m,96.9,bad_snap
 2026-12-26,26279,Ramallo,main,,3.55,m,97.3,bad_snap
-2026-06-30,26280,San Pedro,main,,0.89,m,8.2,bad_snap
+2026-12-27,26279,Ramallo,main,,3.54,m,96.7,bad_snap
 2026-07-01,26280,San Pedro,main,,1.1,m,13.6,bad_snap
 2026-07-02,26280,San Pedro,main,,1.15,m,15.6,bad_snap
 2026-07-03,26280,San Pedro,main,,1.66,m,39.1,bad_snap
@@ -5393,7 +5392,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-24,26280,San Pedro,main,,2.91,m,96.8,bad_snap
 2026-12-25,26280,San Pedro,main,,2.99,m,99.2,bad_snap
 2026-12-26,26280,San Pedro,main,,2.99,m,100.0,bad_snap
-2026-06-30,26281,Baradero,tributary,,0.7,m,7.5,unrouted
+2026-12-27,26280,San Pedro,main,,3.0,m,100.0,bad_snap
 2026-07-01,26281,Baradero,tributary,,1.0,m,18.3,unrouted
 2026-07-02,26281,Baradero,tributary,,0.8,m,10.0,unrouted
 2026-07-03,26281,Baradero,tributary,,1.4,m,38.2,unrouted
@@ -5573,7 +5572,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-24,26281,Baradero,tributary,,2.68,m,95.9,unrouted
 2026-12-25,26281,Baradero,tributary,,2.69,m,96.0,unrouted
 2026-12-26,26281,Baradero,tributary,,2.77,m,98.1,unrouted
-2026-06-30,26282,Zarate,palmas,,0.42,m,19.0,bad_snap tide_affected
+2026-12-27,26281,Baradero,tributary,,2.8,m,99.0,unrouted
 2026-07-01,26282,Zarate,palmas,,0.26,m,8.0,bad_snap tide_affected
 2026-07-02,26282,Zarate,palmas,,1.59,m,90.0,bad_snap tide_affected
 2026-07-03,26282,Zarate,palmas,,1.04,m,70.2,bad_snap tide_affected
@@ -5751,7 +5750,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-24,26282,Zarate,palmas,,0.68,m,33.0,bad_snap tide_affected
 2026-12-25,26282,Zarate,palmas,,1.25,m,78.0,bad_snap tide_affected
 2026-12-26,26282,Zarate,palmas,,1.41,m,86.1,bad_snap tide_affected
-2026-06-30,26283,Campana,palmas,,0.0,m,0.0,tide_affected unrouted
+2026-12-27,26282,Zarate,palmas,,1.48,m,90.6,bad_snap tide_affected
 2026-07-01,26283,Campana,palmas,,0.1,m,5.0,tide_affected unrouted
 2026-07-02,26283,Campana,palmas,,1.2,m,83.6,tide_affected unrouted
 2026-07-03,26283,Campana,palmas,,0.6,m,45.0,tide_affected unrouted
@@ -5931,7 +5930,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-24,26283,Campana,palmas,,0.8,m,50.0,tide_affected unrouted
 2026-12-25,26283,Campana,palmas,,1.0,m,66.7,tide_affected unrouted
 2026-12-26,26283,Campana,palmas,,1.2,m,80.0,tide_affected unrouted
-2026-06-30,26284,Escobar,palmas,,0.3,m,17.5,tide_affected unrouted
+2026-12-27,26283,Campana,palmas,,1.3,m,85.0,tide_affected unrouted
 2026-07-01,26284,Escobar,palmas,,0.3,m,17.5,tide_affected unrouted
 2026-07-02,26284,Escobar,palmas,,0.9,m,75.0,tide_affected unrouted
 2026-07-03,26284,Escobar,palmas,,1.4,m,100.0,tide_affected unrouted
@@ -6111,7 +6110,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-24,26284,Escobar,palmas,,1.0,m,66.7,tide_affected unrouted
 2026-12-25,26284,Escobar,palmas,,1.0,m,66.7,tide_affected unrouted
 2026-12-26,26284,Escobar,palmas,,1.4,m,90.0,tide_affected unrouted
-2026-06-30,26286,Canal Nuevo,ibicuy,1696.6,1.5,m,38.5,tide_affected
+2026-12-27,26284,Escobar,palmas,,1.4,m,90.0,tide_affected unrouted
 2026-07-01,26286,Canal Nuevo,ibicuy,1696.6,1.6,m,48.1,tide_affected
 2026-07-02,26286,Canal Nuevo,ibicuy,1696.6,1.84,m,71.2,tide_affected
 2026-07-03,26286,Canal Nuevo,ibicuy,1696.6,2.22,m,95.5,tide_affected
@@ -6291,7 +6290,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-24,26286,Canal Nuevo,ibicuy,1696.6,2.0,m,75.5,tide_affected
 2026-12-25,26286,Canal Nuevo,ibicuy,1696.6,2.2,m,82.5,tide_affected
 2026-12-26,26286,Canal Nuevo,ibicuy,1696.6,2.3,m,86.2,tide_affected
-2026-06-30,26287,Ibicuy,ibicuy,1628.4,0.0,m,2.5,tide_affected
+2026-12-27,26286,Canal Nuevo,ibicuy,1696.6,2.38,m,89.2,tide_affected
 2026-07-01,26287,Ibicuy,ibicuy,1628.4,0.25,m,14.3,tide_affected
 2026-07-02,26287,Ibicuy,ibicuy,1628.4,0.6,m,32.1,tide_affected
 2026-07-03,26287,Ibicuy,ibicuy,1628.4,0.8,m,46.4,tide_affected
@@ -6471,7 +6470,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-24,26287,Ibicuy,ibicuy,1628.4,1.7,m,91.2,tide_affected
 2026-12-25,26287,Ibicuy,ibicuy,1628.4,1.8,m,95.0,tide_affected
 2026-12-26,26287,Ibicuy,ibicuy,1628.4,1.8,m,95.0,tide_affected
-2026-06-30,26290,Guazucito,guazu,,0.85,m,43.8,tide_affected
+2026-12-27,26287,Ibicuy,ibicuy,1628.4,1.9,m,98.8,tide_affected
 2026-07-01,26290,Guazucito,guazu,,0.9,m,50.0,tide_affected
 2026-07-02,26290,Guazucito,guazu,,1.9,m,100.0,tide_affected
 2026-07-03,26290,Guazucito,guazu,,1.6,m,98.3,tide_affected
@@ -6650,7 +6649,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-24,26290,Guazucito,guazu,,1.4,m,75.0,tide_affected
 2026-12-25,26290,Guazucito,guazu,,1.8,m,93.3,tide_affected
 2026-12-26,26290,Guazucito,guazu,,1.8,m,95.0,tide_affected
-2026-06-30,26291,Tigre,estuary,,0.8,m,41.7,tide_affected unrouted
+2026-12-27,26290,Guazucito,guazu,,1.85,m,97.5,tide_affected
 2026-07-01,26291,Tigre,estuary,,0.4,m,10.0,tide_affected unrouted
 2026-07-02,26291,Tigre,estuary,,2.2,m,100.0,tide_affected unrouted
 2026-07-03,26291,Tigre,estuary,,0.8,m,41.7,tide_affected unrouted
@@ -6830,7 +6829,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-24,26291,Tigre,estuary,,1.0,m,31.2,tide_affected unrouted
 2026-12-25,26291,Tigre,estuary,,1.1,m,38.6,tide_affected unrouted
 2026-12-26,26291,Tigre,estuary,,1.4,m,59.6,tide_affected unrouted
-2026-06-30,26294,San Fernando,estuary,,1.14,m,69.7,tide_affected unrouted
+2026-12-27,26291,Tigre,estuary,,1.5,m,70.8,tide_affected unrouted
 2026-07-01,26294,San Fernando,estuary,,1.17,m,71.7,tide_affected unrouted
 2026-07-02,26294,San Fernando,estuary,,1.86,m,100.0,tide_affected unrouted
 2026-07-03,26294,San Fernando,estuary,,1.17,m,73.0,tide_affected unrouted
@@ -7010,7 +7009,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-24,26294,San Fernando,estuary,,1.21,m,57.6,tide_affected unrouted
 2026-12-25,26294,San Fernando,estuary,,1.5,m,78.0,tide_affected unrouted
 2026-12-26,26294,San Fernando,estuary,,1.29,m,63.2,tide_affected unrouted
-2026-06-30,26296,Olivos,estuary,,0.9,m,62.5,tide_affected unrouted
+2026-12-27,26294,San Fernando,estuary,,2.01,m,97.5,tide_affected unrouted
 2026-07-01,26296,Olivos,estuary,,0.4,m,17.5,tide_affected unrouted
 2026-07-02,26296,Olivos,estuary,,1.1,m,75.0,tide_affected unrouted
 2026-07-03,26296,Olivos,estuary,,0.9,m,58.3,tide_affected unrouted
@@ -7187,7 +7186,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-24,26296,Olivos,estuary,,0.7,m,21.2,tide_affected unrouted
 2026-12-25,26296,Olivos,estuary,,1.0,m,38.5,tide_affected unrouted
 2026-12-26,26296,Olivos,estuary,,1.1,m,50.0,tide_affected unrouted
-2026-06-30,26262,Barranqueras,tributary,,2.88,m,23.8,bad_snap
+2026-12-27,26296,Olivos,estuary,,1.6,m,80.7,tide_affected unrouted
 2026-07-01,26262,Barranqueras,tributary,,3.11,m,30.4,bad_snap
 2026-07-02,26262,Barranqueras,tributary,,3.37,m,38.8,bad_snap
 2026-07-03,26262,Barranqueras,tributary,,3.64,m,48.2,bad_snap
@@ -7367,7 +7366,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-24,26262,Barranqueras,tributary,,7.91,m,100.0,bad_snap
 2026-12-25,26262,Barranqueras,tributary,,7.92,m,100.0,bad_snap
 2026-12-26,26262,Barranqueras,tributary,,7.96,m,100.0,bad_snap
-2026-06-30,26266,Reconquista,tributary,,2.69,m,14.2,
+2026-12-27,26262,Barranqueras,tributary,,8.01,m,100.0,bad_snap
 2026-07-01,26266,Reconquista,tributary,,2.72,m,15.2,
 2026-07-02,26266,Reconquista,tributary,,2.75,m,16.0,
 2026-07-03,26266,Reconquista,tributary,,2.85,m,19.5,
@@ -7547,7 +7546,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-24,26266,Reconquista,tributary,,5.81,m,100.0,
 2026-12-25,26266,Reconquista,tributary,,6.01,m,100.0,
 2026-12-26,26266,Reconquista,tributary,,6.09,m,100.0,
-2026-06-30,26272,Santa Fe,tributary,,2.38,m,13.8,bad_snap
+2026-12-27,26266,Reconquista,tributary,,6.24,m,100.0,
 2026-07-01,26272,Santa Fe,tributary,,2.38,m,13.7,bad_snap
 2026-07-02,26272,Santa Fe,tributary,,2.38,m,13.7,bad_snap
 2026-07-03,26272,Santa Fe,tributary,,2.45,m,15.5,bad_snap
@@ -7727,7 +7726,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-24,26272,Santa Fe,tributary,,5.5,m,97.0,bad_snap
 2026-12-25,26272,Santa Fe,tributary,,5.61,m,98.8,bad_snap
 2026-12-26,26272,Santa Fe,tributary,,5.63,m,99.1,bad_snap
-2026-06-30,26652,Puerto Pilcomayo,tributary,,2884.11,m3/s,22.0,flow
+2026-12-27,26272,Santa Fe,tributary,,5.72,m,100.0,bad_snap
 2026-07-01,26652,Puerto Pilcomayo,tributary,,2869.83,m3/s,21.9,flow
 2026-07-02,26652,Puerto Pilcomayo,tributary,,2862.71,m3/s,22.0,flow
 2026-07-03,26652,Puerto Pilcomayo,tributary,,2862.71,m3/s,22.1,flow
@@ -7907,7 +7906,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-24,26652,Puerto Pilcomayo,tributary,,12763.0,m3/s,100.0,flow
 2026-12-25,26652,Puerto Pilcomayo,tributary,,13004.8,m3/s,100.0,flow
 2026-12-26,26652,Puerto Pilcomayo,tributary,,13071.2,m3/s,100.0,flow
-2026-06-30,26442,Puerto Formosa,tributary,,4.65,m,42.8,bad_snap
+2026-12-27,26652,Puerto Pilcomayo,tributary,,13316.0,m3/s,100.0,flow
 2026-07-01,26442,Puerto Formosa,tributary,,4.65,m,42.7,bad_snap
 2026-07-02,26442,Puerto Formosa,tributary,,4.66,m,42.7,bad_snap
 2026-07-03,26442,Puerto Formosa,tributary,,4.68,m,42.7,bad_snap
@@ -8087,7 +8086,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-24,26442,Puerto Formosa,tributary,,9.74,m,100.0,bad_snap
 2026-12-25,26442,Puerto Formosa,tributary,,9.94,m,99.3,bad_snap
 2026-12-26,26442,Puerto Formosa,tributary,,10.12,m,99.0,bad_snap
-2026-06-30,26300,Bermejo,tributary,,3.38,m,22.8,
+2026-12-27,26442,Puerto Formosa,tributary,,10.28,m,98.9,bad_snap
 2026-07-01,26300,Bermejo,tributary,,3.5,m,25.5,
 2026-07-02,26300,Bermejo,tributary,,3.65,m,28.2,
 2026-07-03,26300,Bermejo,tributary,,3.6,m,28.1,
@@ -8267,7 +8266,7 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-24,26300,Bermejo,tributary,,8.13,m,100.0,
 2026-12-25,26300,Bermejo,tributary,,8.39,m,100.0,
 2026-12-26,26300,Bermejo,tributary,,8.35,m,100.0,
-2026-06-30,26605,Andresito,tributary,,6016.65,m3/s,94.0,flow
+2026-12-27,26300,Bermejo,tributary,,8.44,m,100.0,
 2026-07-01,26605,Andresito,tributary,,5412.95,m3/s,93.3,flow
 2026-07-02,26605,Andresito,tributary,,7756.0,m3/s,99.6,flow
 2026-07-03,26605,Andresito,tributary,,4257.54,m3/s,90.6,flow
@@ -8447,3 +8446,4 @@ day,series_id,gauge,branch,river_km,value,unit,percentile_for_day_of_year,flags
 2026-12-24,26605,Andresito,tributary,,2566.66,m3/s,92.1,flow
 2026-12-25,26605,Andresito,tributary,,1864.19,m3/s,79.5,flow
 2026-12-26,26605,Andresito,tributary,,1609.89,m3/s,72.9,flow
+2026-12-27,26605,Andresito,tributary,,1488.46,m3/s,67.4,flow
