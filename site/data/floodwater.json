@@ -172,7 +172,7 @@
   }
  },
  "skill_floor": 0.45,
- "fetched_on": "2026-12-29",
+ "fetched_on": "2026-12-30",
  "corridor_km2": 55836,
  "corridor_note": "river[] is measured once over the dissolved union of the publishing corridors, not summed from the stretches. The corridors are 20 km buffers that meet at a gauge, so neighbours overlap by 1,328-1,651 km2 each - 9,889 km2 in all, 17.7% of their summed area, every km2 of it channel. union_corridor_km2 is the area of that union; the stretches' own corridor_km2 must not be added together.",
  "river_km": 1477.3,
@@ -186,30 +186,6 @@
    "river_km": 191.5,
    "corridor_km2": 6896,
    "observation": [
-    {
-     "window_start": "2025-12-10",
-     "window_end": "2025-12-21",
-     "seen_km2": 6881.2,
-     "coverage": 0.998,
-     "acq_days": [
-      "2025-12-10",
-      "2025-12-11",
-      "2025-12-16",
-      "2025-12-17"
-     ],
-     "scenes": 6,
-     "orbits": [
-      68,
-      141
-     ],
-     "passes": [
-      "DESCENDING"
-     ],
-     "platforms": [
-      "A",
-      "C"
-     ]
-    },
     {
      "window_start": "2025-12-22",
      "window_end": "2026-01-02",
@@ -914,6 +890,29 @@
       "C",
       "D"
      ]
+    },
+    {
+     "window_start": "2026-12-17",
+     "window_end": "2026-12-28",
+     "seen_km2": 6881.2,
+     "coverage": 0.998,
+     "acq_days": [
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-25"
+     ],
+     "scenes": 4,
+     "orbits": [
+      68,
+      141
+     ],
+     "passes": [
+      "DESCENDING"
+     ],
+     "platforms": [
+      "C",
+      "D"
+     ]
     }
    ],
    "gaps": [],
@@ -922,24 +921,6 @@
  ],
  "stage_correlation_note": "How each stretch's water area moves with the stage at the gauge below it, over the published cycles. Context, not validation: extent at a given stage depends on topography, connectivity, vegetation and whether the wave is rising or falling, so a weak correlation is expected. A negative one means the reach is measuring something that is not the river.",
  "river": [
-  {
-   "day": "2025-12-09",
-   "window_start": "2025-11-28",
-   "water_km2": 5374.5,
-   "flood_km2": 944.6,
-   "seen_km2": 55672.3,
-   "coverage": 0.997,
-   "stretches": [
-    "corrientes_goya",
-    "goya_la_paz",
-    "ita_ibate_corrientes",
-    "la_paz_parana",
-    "libertador_posadas",
-    "parana_villa_constitucion",
-    "posadas_ita_ibate",
-    "puerto_iguazu_libertador"
-   ]
-  },
   {
    "day": "2025-12-21",
    "window_start": "2025-12-10",
@@ -1479,6 +1460,24 @@
     "posadas_ita_ibate",
     "puerto_iguazu_libertador"
    ]
+  },
+  {
+   "day": "2026-12-28",
+   "window_start": "2026-12-17",
+   "water_km2": 11529.9,
+   "flood_km2": 6885.6,
+   "seen_km2": 55673.6,
+   "coverage": 0.997,
+   "stretches": [
+    "corrientes_goya",
+    "goya_la_paz",
+    "ita_ibate_corrientes",
+    "la_paz_parana",
+    "libertador_posadas",
+    "parana_villa_constitucion",
+    "posadas_ita_ibate",
+    "puerto_iguazu_libertador"
+   ]
   }
  ],
  "river_unavailable": null,
@@ -1490,10 +1489,10 @@
   }
  ],
  "latest": {
-  "day": "2026-12-16",
-  "window_start": "2026-12-05",
-  "water_km2": 9610.8,
-  "flood_km2": 5050.8,
+  "day": "2026-12-28",
+  "window_start": "2026-12-17",
+  "water_km2": 11529.9,
+  "flood_km2": 6885.6,
   "seen_km2": 55673.6,
   "coverage": 0.997,
   "stretches": [
@@ -1518,13 +1517,13 @@
   ]
  },
  "highest": {
-  "day": "2026-12-04",
-  "water_km2": 10461.5,
-  "flood_km2": 5777.9,
+  "day": "2026-11-22",
+  "water_km2": 10586.0,
+  "flood_km2": 5946.6,
   "over_cycles": [
    "2026-11-22",
    "2026-12-04",
-   "2026-12-16"
+   "2026-12-28"
   ]
  },
  "stretches": [
@@ -1537,7 +1536,6 @@
    "river_km": 189.3,
    "corridor_km2": 7979,
    "days": [
-    "2025-12-21",
     "2026-01-02",
     "2026-01-14",
     "2026-01-26",
@@ -1567,10 +1565,10 @@
     "2026-11-10",
     "2026-11-22",
     "2026-12-04",
-    "2026-12-16"
+    "2026-12-16",
+    "2026-12-28"
    ],
    "water_km2": [
-    227.1,
     220.2,
     214.8,
     223.1,
@@ -1600,10 +1598,10 @@
     227.0,
     216.0,
     204.0,
-    215.5
+    215.5,
+    225.9
    ],
    "flood_km2": [
-    21.0,
     18.8,
     17.4,
     18.3,
@@ -1633,31 +1631,10 @@
     23.0,
     18.1,
     17.8,
-    20.4
+    20.4,
+    23.6
    ],
    "observation": [
-    {
-     "window_start": "2025-12-10",
-     "window_end": "2025-12-21",
-     "seen_km2": 7950.0,
-     "coverage": 0.996,
-     "acq_days": [
-      "2025-12-12",
-      "2025-12-16"
-     ],
-     "scenes": 4,
-     "orbits": [
-      61,
-      170
-     ],
-     "passes": [
-      "ASCENDING",
-      "DESCENDING"
-     ],
-     "platforms": [
-      "C"
-     ]
-    },
     {
      "window_start": "2025-12-22",
      "window_end": "2026-01-02",
@@ -2316,13 +2293,35 @@
      "platforms": [
       "C"
      ]
+    },
+    {
+     "window_start": "2026-12-17",
+     "window_end": "2026-12-28",
+     "seen_km2": 7950.0,
+     "coverage": 0.996,
+     "acq_days": [
+      "2026-12-18",
+      "2026-12-26"
+     ],
+     "scenes": 4,
+     "orbits": [
+      61,
+      170
+     ],
+     "passes": [
+      "ASCENDING",
+      "DESCENDING"
+     ],
+     "platforms": [
+      "C"
+     ]
     }
    ],
    "gaps": [],
    "iou": 0.83,
    "recall": 0.84,
    "precision": 0.98,
-   "stage_correlation": 0.3
+   "stage_correlation": 0.38
   },
   {
    "key": "libertador_posadas",
@@ -2333,7 +2332,6 @@
    "river_km": 149.6,
    "corridor_km2": 6625,
    "days": [
-    "2025-12-21",
     "2026-01-02",
     "2026-01-14",
     "2026-01-26",
@@ -2363,10 +2361,10 @@
     "2026-11-10",
     "2026-11-22",
     "2026-12-04",
-    "2026-12-16"
+    "2026-12-16",
+    "2026-12-28"
    ],
    "water_km2": [
-    342.0,
     333.8,
     336.9,
     342.5,
@@ -2396,10 +2394,10 @@
     361.6,
     348.9,
     349.5,
-    343.0
+    343.0,
+    373.8
    ],
    "flood_km2": [
-    8.7,
     8.4,
     8.2,
     8.5,
@@ -2429,36 +2427,10 @@
     23.0,
     12.6,
     14.3,
-    28.4
+    28.4,
+    34.7
    ],
    "observation": [
-    {
-     "window_start": "2025-12-10",
-     "window_end": "2025-12-21",
-     "seen_km2": 6602.6,
-     "coverage": 0.997,
-     "acq_days": [
-      "2025-12-11",
-      "2025-12-12",
-      "2025-12-16",
-      "2025-12-17",
-      "2025-12-18"
-     ],
-     "scenes": 6,
-     "orbits": [
-      61,
-      68,
-      170
-     ],
-     "passes": [
-      "ASCENDING",
-      "DESCENDING"
-     ],
-     "platforms": [
-      "A",
-      "C"
-     ]
-    },
     {
      "window_start": "2025-12-22",
      "window_end": "2026-01-02",
@@ -3204,13 +3176,37 @@
      "platforms": [
       "C"
      ]
+    },
+    {
+     "window_start": "2026-12-17",
+     "window_end": "2026-12-28",
+     "seen_km2": 6602.6,
+     "coverage": 0.997,
+     "acq_days": [
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-26"
+     ],
+     "scenes": 4,
+     "orbits": [
+      61,
+      68,
+      170
+     ],
+     "passes": [
+      "ASCENDING",
+      "DESCENDING"
+     ],
+     "platforms": [
+      "C"
+     ]
     }
    ],
    "gaps": [],
    "iou": 0.9,
    "recall": 0.9,
    "precision": 0.99,
-   "stage_correlation": 0.16
+   "stage_correlation": 0.21
   },
   {
    "key": "posadas_ita_ibate",
@@ -3221,7 +3217,6 @@
    "river_km": 163.3,
    "corridor_km2": 7551,
    "days": [
-    "2025-12-09",
     "2025-12-21",
     "2026-01-02",
     "2026-01-14",
@@ -3251,10 +3246,10 @@
     "2026-11-10",
     "2026-11-22",
     "2026-12-04",
-    "2026-12-16"
+    "2026-12-16",
+    "2026-12-28"
    ],
    "water_km2": [
-    1802.4,
     1772.2,
     1860.5,
     1759.1,
@@ -3284,10 +3279,10 @@
     2167.1,
     1997.0,
     1873.1,
-    1759.6
+    1759.6,
+    2480.2
    ],
    "flood_km2": [
-    82.0,
     54.1,
     144.4,
     41.6,
@@ -3317,36 +3312,10 @@
     438.2,
     270.6,
     148.4,
-    148.8
+    148.8,
+    749.6
    ],
    "observation": [
-    {
-     "window_start": "2025-11-28",
-     "window_end": "2025-12-09",
-     "seen_km2": 7524.6,
-     "coverage": 0.997,
-     "acq_days": [
-      "2025-11-29",
-      "2025-11-30",
-      "2025-12-04",
-      "2025-12-05",
-      "2025-12-06"
-     ],
-     "scenes": 6,
-     "orbits": [
-      61,
-      68,
-      170
-     ],
-     "passes": [
-      "ASCENDING",
-      "DESCENDING"
-     ],
-     "platforms": [
-      "A",
-      "C"
-     ]
-    },
     {
      "window_start": "2025-12-10",
      "window_end": "2025-12-21",
@@ -4098,6 +4067,30 @@
      "platforms": [
       "C"
      ]
+    },
+    {
+     "window_start": "2026-12-17",
+     "window_end": "2026-12-28",
+     "seen_km2": 7524.6,
+     "coverage": 0.997,
+     "acq_days": [
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-26"
+     ],
+     "scenes": 4,
+     "orbits": [
+      61,
+      68,
+      170
+     ],
+     "passes": [
+      "ASCENDING",
+      "DESCENDING"
+     ],
+     "platforms": [
+      "C"
+     ]
     }
    ],
    "gaps": [
@@ -4112,7 +4105,7 @@
    "iou": 0.87,
    "recall": 0.92,
    "precision": 0.94,
-   "stage_correlation": 0.66
+   "stage_correlation": 0.71
   },
   {
    "key": "ita_ibate_corrientes",
@@ -4123,7 +4116,6 @@
    "river_km": 169.5,
    "corridor_km2": 7781,
    "days": [
-    "2025-12-09",
     "2025-12-21",
     "2026-01-02",
     "2026-01-14",
@@ -4153,10 +4145,10 @@
     "2026-11-10",
     "2026-11-22",
     "2026-12-04",
-    "2026-12-16"
+    "2026-12-16",
+    "2026-12-28"
    ],
    "water_km2": [
-    734.7,
     702.6,
     891.6,
     692.6,
@@ -4186,10 +4178,10 @@
     1295.9,
     1091.2,
     992.1,
-    954.5
+    954.5,
+    1722.6
    ],
    "flood_km2": [
-    118.1,
     92.5,
     276.6,
     87.7,
@@ -4219,32 +4211,10 @@
     659.8,
     462.1,
     359.7,
-    323.7
+    323.7,
+    1083.4
    ],
    "observation": [
-    {
-     "window_start": "2025-11-28",
-     "window_end": "2025-12-09",
-     "seen_km2": 7754.0,
-     "coverage": 0.997,
-     "acq_days": [
-      "2025-11-28",
-      "2025-11-29",
-      "2025-12-05"
-     ],
-     "scenes": 3,
-     "orbits": [
-      68,
-      141
-     ],
-     "passes": [
-      "DESCENDING"
-     ],
-     "platforms": [
-      "A",
-      "C"
-     ]
-    },
     {
      "window_start": "2025-12-10",
      "window_end": "2025-12-21",
@@ -4908,6 +4878,27 @@
      "platforms": [
       "C"
      ]
+    },
+    {
+     "window_start": "2026-12-17",
+     "window_end": "2026-12-28",
+     "seen_km2": 7754.0,
+     "coverage": 0.997,
+     "acq_days": [
+      "2026-12-19",
+      "2026-12-24"
+     ],
+     "scenes": 2,
+     "orbits": [
+      68,
+      141
+     ],
+     "passes": [
+      "DESCENDING"
+     ],
+     "platforms": [
+      "C"
+     ]
     }
    ],
    "gaps": [
@@ -4922,7 +4913,7 @@
    "iou": 0.64,
    "recall": 0.76,
    "precision": 0.8,
-   "stage_correlation": 0.81
+   "stage_correlation": 0.84
   },
   {
    "key": "corrientes_goya",
@@ -4933,7 +4924,6 @@
    "river_km": 212.4,
    "corridor_km2": 9474,
    "days": [
-    "2025-12-21",
     "2026-01-02",
     "2026-01-14",
     "2026-01-26",
@@ -4963,10 +4953,10 @@
     "2026-11-10",
     "2026-11-22",
     "2026-12-04",
-    "2026-12-16"
+    "2026-12-16",
+    "2026-12-28"
    ],
    "water_km2": [
-    718.3,
     751.4,
     731.8,
     747.8,
@@ -4996,10 +4986,10 @@
     2047.6,
     1653.5,
     1346.2,
-    1422.9
+    1422.9,
+    2146.4
    ],
    "flood_km2": [
-    97.3,
     128.1,
     114.1,
     121.2,
@@ -5029,32 +5019,10 @@
     1388.9,
     1008.8,
     694.1,
-    771.7
+    771.7,
+    1486.7
    ],
    "observation": [
-    {
-     "window_start": "2025-12-10",
-     "window_end": "2025-12-21",
-     "seen_km2": 9441.8,
-     "coverage": 0.997,
-     "acq_days": [
-      "2025-12-10",
-      "2025-12-11",
-      "2025-12-17"
-     ],
-     "scenes": 7,
-     "orbits": [
-      68,
-      141
-     ],
-     "passes": [
-      "DESCENDING"
-     ],
-     "platforms": [
-      "A",
-      "C"
-     ]
-    },
     {
      "window_start": "2025-12-22",
      "window_end": "2026-01-02",
@@ -5752,13 +5720,36 @@
       "C",
       "D"
      ]
+    },
+    {
+     "window_start": "2026-12-17",
+     "window_end": "2026-12-28",
+     "seen_km2": 9443.0,
+     "coverage": 0.997,
+     "acq_days": [
+      "2026-12-19",
+      "2026-12-24",
+      "2026-12-25"
+     ],
+     "scenes": 6,
+     "orbits": [
+      68,
+      141
+     ],
+     "passes": [
+      "DESCENDING"
+     ],
+     "platforms": [
+      "C",
+      "D"
+     ]
     }
    ],
    "gaps": [],
    "iou": 0.48,
    "recall": 0.69,
    "precision": 0.61,
-   "stage_correlation": 0.84
+   "stage_correlation": 0.87
   },
   {
    "key": "goya_la_paz",
@@ -5769,7 +5760,6 @@
    "river_km": 218.2,
    "corridor_km2": 9501,
    "days": [
-    "2025-12-21",
     "2026-01-02",
     "2026-01-14",
     "2026-01-26",
@@ -5799,10 +5789,10 @@
     "2026-11-10",
     "2026-11-22",
     "2026-12-04",
-    "2026-12-16"
+    "2026-12-16",
+    "2026-12-28"
    ],
    "water_km2": [
-    720.7,
     710.6,
     672.7,
     724.6,
@@ -5832,10 +5822,10 @@
     2340.5,
     2831.2,
     2256.9,
-    1985.9
+    1985.9,
+    2372.8
    ],
    "flood_km2": [
-    99.1,
     92.7,
     96.5,
     105.9,
@@ -5865,33 +5855,10 @@
     1675.1,
     2148.8,
     1578.3,
-    1307.8
+    1307.8,
+    1691.7
    ],
    "observation": [
-    {
-     "window_start": "2025-12-10",
-     "window_end": "2025-12-21",
-     "seen_km2": 9472.3,
-     "coverage": 0.997,
-     "acq_days": [
-      "2025-12-10",
-      "2025-12-11",
-      "2025-12-16",
-      "2025-12-17"
-     ],
-     "scenes": 8,
-     "orbits": [
-      68,
-      141
-     ],
-     "passes": [
-      "DESCENDING"
-     ],
-     "platforms": [
-      "A",
-      "C"
-     ]
-    },
     {
      "window_start": "2025-12-22",
      "window_end": "2026-01-02",
@@ -6620,13 +6587,37 @@
       "C",
       "D"
      ]
+    },
+    {
+     "window_start": "2026-12-17",
+     "window_end": "2026-12-28",
+     "seen_km2": 9473.5,
+     "coverage": 0.997,
+     "acq_days": [
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-24",
+      "2026-12-25"
+     ],
+     "scenes": 7,
+     "orbits": [
+      68,
+      141
+     ],
+     "passes": [
+      "DESCENDING"
+     ],
+     "platforms": [
+      "C",
+      "D"
+     ]
     }
    ],
    "gaps": [],
    "iou": 0.53,
    "recall": 0.7,
    "precision": 0.69,
-   "stage_correlation": 0.85
+   "stage_correlation": 0.87
   },
   {
    "key": "la_paz_parana",
@@ -6637,7 +6628,6 @@
    "river_km": 153.6,
    "corridor_km2": 7103,
    "days": [
-    "2025-12-21",
     "2026-01-02",
     "2026-01-14",
     "2026-01-26",
@@ -6667,10 +6657,10 @@
     "2026-11-10",
     "2026-11-22",
     "2026-12-04",
-    "2026-12-16"
+    "2026-12-16",
+    "2026-12-28"
    ],
    "water_km2": [
-    570.5,
     555.1,
     594.6,
     528.5,
@@ -6700,10 +6690,10 @@
     1054.1,
     1951.4,
     2050.5,
-    1757.6
+    1757.6,
+    1627.8
    ],
    "flood_km2": [
-    66.8,
     56.3,
     92.3,
     57.2,
@@ -6733,33 +6723,10 @@
     494.0,
     1360.4,
     1435.6,
-    1151.2
+    1151.2,
+    1071.2
    ],
    "observation": [
-    {
-     "window_start": "2025-12-10",
-     "window_end": "2025-12-21",
-     "seen_km2": 7084.0,
-     "coverage": 0.997,
-     "acq_days": [
-      "2025-12-10",
-      "2025-12-11",
-      "2025-12-16",
-      "2025-12-17"
-     ],
-     "scenes": 8,
-     "orbits": [
-      68,
-      141
-     ],
-     "passes": [
-      "DESCENDING"
-     ],
-     "platforms": [
-      "A",
-      "C"
-     ]
-    },
     {
      "window_start": "2025-12-22",
      "window_end": "2026-01-02",
@@ -7464,13 +7431,36 @@
       "C",
       "D"
      ]
+    },
+    {
+     "window_start": "2026-12-17",
+     "window_end": "2026-12-28",
+     "seen_km2": 7083.7,
+     "coverage": 0.997,
+     "acq_days": [
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-25"
+     ],
+     "scenes": 6,
+     "orbits": [
+      68,
+      141
+     ],
+     "passes": [
+      "DESCENDING"
+     ],
+     "platforms": [
+      "C",
+      "D"
+     ]
     }
    ],
    "gaps": [],
    "iou": 0.67,
    "recall": 0.8,
    "precision": 0.8,
-   "stage_correlation": 0.83
+   "stage_correlation": 0.85
   },
   {
    "key": "parana_villa_constitucion",
@@ -7481,7 +7471,6 @@
    "river_km": 221.4,
    "corridor_km2": 9621,
    "days": [
-    "2025-12-21",
     "2026-01-02",
     "2026-01-14",
     "2026-01-26",
@@ -7511,10 +7500,10 @@
     "2026-11-10",
     "2026-11-22",
     "2026-12-04",
-    "2026-12-16"
+    "2026-12-16",
+    "2026-12-28"
    ],
    "water_km2": [
-    912.2,
     713.0,
     779.9,
     708.3,
@@ -7544,10 +7533,10 @@
     1357.1,
     2239.8,
     2988.6,
-    2617.9
+    2617.9,
+    2271.8
    ],
    "flood_km2": [
-    299.7,
     112.3,
     175.8,
     116.6,
@@ -7577,33 +7566,10 @@
     687.8,
     1567.3,
     2274.6,
-    1906.3
+    1906.3,
+    1631.2
    ],
    "observation": [
-    {
-     "window_start": "2025-12-10",
-     "window_end": "2025-12-21",
-     "seen_km2": 9599.2,
-     "coverage": 0.998,
-     "acq_days": [
-      "2025-12-10",
-      "2025-12-11",
-      "2025-12-16",
-      "2025-12-17"
-     ],
-     "scenes": 7,
-     "orbits": [
-      68,
-      141
-     ],
-     "passes": [
-      "DESCENDING"
-     ],
-     "platforms": [
-      "A",
-      "C"
-     ]
-    },
     {
      "window_start": "2025-12-22",
      "window_end": "2026-01-02",
@@ -8308,13 +8274,36 @@
       "C",
       "D"
      ]
+    },
+    {
+     "window_start": "2026-12-17",
+     "window_end": "2026-12-28",
+     "seen_km2": 9599.0,
+     "coverage": 0.998,
+     "acq_days": [
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-25"
+     ],
+     "scenes": 4,
+     "orbits": [
+      68,
+      141
+     ],
+     "passes": [
+      "DESCENDING"
+     ],
+     "platforms": [
+      "C",
+      "D"
+     ]
     }
    ],
    "gaps": [],
    "iou": 0.61,
    "recall": 0.79,
    "precision": 0.72,
-   "stage_correlation": 0.88
+   "stage_correlation": 0.89
   }
  ]
 }

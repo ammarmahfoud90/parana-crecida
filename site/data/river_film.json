@@ -14,7 +14,7 @@
  ],
  "window_days": 12,
  "px": 1400,
- "generated_for": "2026-12-18",
+ "generated_for": "2026-12-30",
  "stretches": [
   {
    "key": "puerto_iguazu_libertador",
@@ -67,12 +67,6 @@
  ],
  "river_km": 1477.3,
  "frames": [
-  {
-   "start": "2025-12-10",
-   "end": "2025-12-21",
-   "water_km2": 5067.4,
-   "still": "media/film/frame_2025-12-21.webp"
-  },
   {
    "start": "2025-12-22",
    "end": "2026-01-02",
@@ -252,6 +246,12 @@
    "end": "2026-12-16",
    "water_km2": 9610.8,
    "still": "media/film/frame_2026-12-16.webp"
+  },
+  {
+   "start": "2026-12-17",
+   "end": "2026-12-28",
+   "water_km2": 11529.9,
+   "still": "media/film/frame_2026-12-28.webp"
   }
  ]
 }
